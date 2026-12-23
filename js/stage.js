@@ -55,7 +55,11 @@ void main(){
  vec4 h=her(F,mix(litA,litB,mixT),mix(shA,shB,mixT))*(1.-mix(o0,o1,m));
  gl_FragColor=vec4(a*(1.-h.a)+h.rgb,1.);}`;
 
-  const load = src => new Promise((ok, no) => { const i = new Image(); i.onload = () => (i.decode ? i.decode().catch(() => {}) : Promise.resolve()).then(() => ok(i)); i.onerror = no; i.src = src; });
+  // Fetched first, so the pictures can still be used in WebGL when the page runs inside a sandboxed frame.
+  const load = src => fetch(src).then(r => { if (!r.ok) throw new Error(src); return r.blob(); }).then(b => URL.createObjectURL(b), () => src).then(url => new Promise((ok, no) => {
+    const i = new Image(), done = () => { if (url !== src) URL.revokeObjectURL(url); };
+    i.onload = () => (i.decode ? i.decode().catch(() => {}) : Promise.resolve()).then(() => { done(); ok(i); }); i.onerror = e => { done(); no(e); }; i.src = url;
+  }));
   function texture(img, { alpha = false, mip = false } = {}) {
     const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, alpha); gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE);
     const f = alpha ? gl.RGBA : gl.RGB; gl.texImage2D(gl.TEXTURE_2D, 0, f, f, gl.UNSIGNED_BYTE, img);
