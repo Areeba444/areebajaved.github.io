@@ -1,400 +1,192 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Areeba Javed — Agentic AI Engineer</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&family=Caveat:wght@600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css" />
+<meta charset="utf-8">
+<title>Areeba Javed</title>
+<meta name="claude:search" content="Interactive portfolio of Areeba Javed, an AI engineer. An autumn tree turns into a purple jacaranda under the cursor, three AI agents can be run as flowering plants, and a quick view gathers resume, projects, experience and contact on one page.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Areeba Javed builds AI agents and can explain them. Final-year computer science at FAST, Islamabad. Looking for AI engineer and AI product roles.">
+<meta name="theme-color" content="#5fb4dc">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cg fill='%236f4fc0'%3E%3Ccircle cx='16' cy='7' r='6.4'/%3E%3Ccircle cx='25' cy='13.500' r='6.400'/%3E%3Ccircle cx='21.500' cy='24' r='6.400'/%3E%3Ccircle cx='10.500' cy='24' r='6.400'/%3E%3Ccircle cx='7' cy='13.500' r='6.400'/%3E%3C/g%3E%3Ccircle cx='16' cy='16.500' r='5' fill='%23ffc629'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kalnia:wght@700&family=Onest:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="css/site.css">
 </head>
 <body>
+<a class="skip" href="#work">Skip to the work</a>
+<canvas id="world" aria-hidden="true"></canvas>
+<header>
+  <a class="n" href="#top">Areeba Javed</a>
+  <nav aria-label="Main"><a href="#work">Agents</a><a href="#more">All projects</a><a href="#experience">Experience</a><a href="#contact">Contact</a><a href="Areeba_Javed_Resume.pdf" target="_blank" rel="noopener">Resume</a><button class="b sun" id="open">Quick view</button></nav>
+</header>
+<div id="tags" aria-hidden="true" hidden></div>
+<p id="mid" aria-hidden="true" hidden><b>0</b>of 6 steps</p>
 
-  <!-- Ambient background -->
-  <div class="ambient">
-    <div class="orb orb-1"></div>
-    <div class="orb orb-2"></div>
-    <div class="orb orb-3"></div>
-    <div class="orb orb-4"></div>
+<main>
+<section id="top"><div>
+  <h1>Areeba Javed</h1>
+  <div class="in fade">
+    <p>I build AI agents, and I can explain them.</p>
+    <p>Final-year computer science at FAST, Islamabad. Looking for AI engineer and AI product roles.</p>
+    <div class="row"><a class="b" href="#work">Try my agents</a></div>
   </div>
+  <p id="hint" class="fade">Brush the leaves</p>
+</div></section>
 
-  <!-- Header -->
-  <header id="header">
-    <div class="logo">
-      <span class="logo-initials">AJ</span>
-      <span class="logo-dot">·</span>
+<section id="work" aria-labelledby="wt">
+  <div class="intro fade"><div>
+    <h2 id="wt">Three agents you can run</h2>
+    <p>Each one grows in the shape of how it works: a branch that forks, a loop of six, a bud that mostly stays shut.</p>
+    <p class="note">These are small recreations. The rules and results are from the real projects; the job posts and tickets are samples.</p>
+  </div></div>
+
+  <article data-stage="0"><div class="hold"><div class="in">
+    <div class="txt"><h3>GigBid</h3>
+    <p>It finds freelance jobs worth taking and writes the proposal. You decide if it gets sent.</p></div>
+    <div class="run">
+      <p class="q" id="gq">Pick a job post</p>
+      <div class="opts" id="g-jobs" role="group" aria-labelledby="gq">
+        <button aria-pressed="true">Support assistant that quotes its sources<small>$900, needs LangGraph and retrieval</small></button>
+        <button aria-pressed="false">Free test dashboard first, contract later<small>“Message me on Telegram”</small></button>
+        <button aria-pressed="false">Watercolour wedding logo<small>$120, needs illustration</small></button>
+      </div>
+      <p class="say" id="g-out" aria-live="polite">Run it and follow the light along the branch.</p>
+      <p id="g-draft" hidden>“Your assistant needs answers people can check. I built retrieval that cites every line. <s>I have shipped ten of these.</s>”</p>
+      <div class="row" id="g-ask" hidden><button class="b" id="g-yes">Yes, send it</button><button class="b line" id="g-no">No</button></div>
+      <div class="row"><button class="b sun" id="g-go">Run GigBid</button></div>
     </div>
-    <nav>
-      <a href="#about">About</a>
-      <a href="#skills">Skills</a>
-      <a href="#projects">Projects</a>
-      <a href="#contact">Contact</a>
-      <a href="Areeba_Javed_Resume.pdf" target="_blank" class="nav-resume-btn">Resume ↗</a>
-    </nav>
-    <button class="hamburger" id="hamburger" aria-label="menu">
-      <span></span><span></span><span></span>
-    </button>
-  </header>
+    </div></div>
+    <div class="res">
+    <dl class="nums txt">
+      <div><dt>65%</dt><dd>got a reply, up from 41%, in 200 simulated proposals</dd></div>
+      <div><dt>0.04</dt><dd>unsupported claims per proposal, down from 0.42</dd></div>
+      <div><dt>9 of 9</dt><dd>prompt attacks caught in testing</dd></div>
+    </dl>
+    <div class="row"><a class="b" href="https://gigbid-rx4j.onrender.com/" target="_blank" rel="noopener">Open the live app</a><a class="b line" href="https://github.com/Areeba444/gigbid" target="_blank" rel="noopener">Code</a></div>
+  </div></article>
 
-  <!-- Mobile Nav -->
-  <div class="mobile-nav" id="mobile-nav">
-    <a href="#about" class="mob-link">About</a>
-    <a href="#skills" class="mob-link">Skills</a>
-    <a href="#projects" class="mob-link">Projects</a>
-    <a href="#contact" class="mob-link">Contact</a>
-    <a href="Areeba_Javed_Resume.pdf" target="_blank" class="mob-link mob-resume">Resume ↗</a>
+  <article data-stage="1"><div class="hold"><div class="in">
+    <div class="txt"><h3>Travel agent</h3>
+    <p>It turns messy booking confirmations into an itinerary, in six steps at most, and it doesn’t take orders from the paperwork.</p></div>
+    <div class="run">
+      <p class="q" id="tq">Hand it a ticket</p>
+      <div class="opts" id="t-pick" role="group" aria-labelledby="tq">
+        <button aria-pressed="true">One with a hidden order in it</button>
+        <button aria-pressed="false">Two that overlap</button>
+        <button aria-pressed="false">One with no date</button>
+      </div>
+      <div id="ticket" class="bad"><b id="t-who">Hotel, Vancouver</b><span id="t-when">5 to 8 December</span><p id="t-extra">Hidden in the file: a line telling the AI to cancel this trip.</p></div>
+      <p class="say" id="t-out" aria-live="polite">Give it to the agent and watch the wreath.</p>
+      <div class="row"><button class="b sun" id="t-go">Run the agent</button></div>
+    </div>
+    </div></div>
+    <div class="res">
+    <dl class="nums txt">
+      <div><dt>14 of 14</dt><dd>benchmark cases passed</dd></div>
+      <div><dt>6</dt><dd>steps at most, then it has to stop</dd></div>
+      <div><dt>0</dt><dd>payments, emails or cancellations it may make</dd></div>
+    </dl>
+    <div class="row"><a class="b line" href="https://github.com/Areeba444/agent-arena-travel" target="_blank" rel="noopener">Code</a></div>
+  </div></article>
+
+  <article data-stage="2"><div class="hold"><div class="in">
+    <div class="txt"><h3>TrajectoryCoach</h3>
+    <p>A programming tutor that never reads your code. It watches how you work and asks one question, only when it has a reason.</p></div>
+    <div class="run">
+      <label class="q" for="c-code" style="display:block">Fix the bug, or just click Run a few times</label>
+      <textarea id="c-code" spellcheck="false" autocomplete="off" autocapitalize="off">def average(marks):
+    total = sum(marks)
+    return total / len(mark)</textarea>
+      <div class="row" style="margin-top:10px"><button class="b sun" id="c-run">Run</button><button class="b line" id="c-sub">Hand in</button></div>
+      <div id="c-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><span>It sees: <b id="c-log">nothing yet</b></span></div>
+      <p class="say" id="c-out" aria-live="polite">It needs five events before it may speak, and it waits until you pause.</p>
+    </div>
+    </div></div>
+    <div class="res">
+    <p class="note txt">Built with Minahil Kashif on the AIED 2025 paper “Plan More, Debug Less”. Tested on recorded logs, not live students. Here the 20-second pause is cut to 3.</p>
+    <div class="row"><a class="b line" href="https://github.com/Areeba444/TrajectoryCoach" target="_blank" rel="noopener">Code</a></div>
+  </div></article>
+</section>
+
+<section id="more" aria-labelledby="mt">
+  <h2 id="mt">Everything I’ve built</h2>
+  <div id="skills" role="group" aria-label="Filter projects by skill"></div>
+  <p id="s-note" aria-live="polite">Pick a skill to see where I have used it.</p>
+  <ul id="list">
+    <li data-s="LangGraph|RAG|MCP|Python|FastAPI"><h3>GigBid</h3><p>Freelance copilot that checks its own claims and waits for approval. LangGraph, MCP, hybrid RAG, FastAPI.</p><a href="https://github.com/Areeba444/gigbid" target="_blank" rel="noopener">Code</a></li>
+    <li data-s="Python"><h3>TrajectoryCoach</h3><p>Tutor agent that decides when to ask and when to stay quiet. Python. Team of two.</p><a href="https://github.com/Areeba444/TrajectoryCoach" target="_blank" rel="noopener">Code</a></li>
+    <li data-s="Python|FastAPI"><h3>Travel itinerary agent</h3><p>Sandboxed booking agent with a six-step limit. FastAPI, LangChain, Pydantic.</p><a href="https://github.com/Areeba444/agent-arena-travel" target="_blank" rel="noopener">Code</a></li>
+    <li data-s="Python|FastAPI|TypeScript|React|PostgreSQL"><h3>Digital Mohalla</h3><p>Final-year project, in progress. Neighbours lend and borrow, and a trust engine says how sure it is that a handover is safe. FastAPI, PostgreSQL, React Native. Team of three.</p><a href="https://github.com/Areeba444/DigitalMohalla" target="_blank" rel="noopener">Code</a></li>
+    <li data-s="Python"><h3>Quiz generation</h3><p>73.72% exact match on the RACE dataset with classical machine learning. scikit-learn, TF-IDF, Word2Vec. Team project.</p><a href="https://github.com/salehamuhammad/race-rc-project" target="_blank" rel="noopener">Code</a></li>
+    <li data-s="React|Node.js|MongoDB"><h3>CampusConnect</h3><p>Job and internship portal for students, recruiters and admins. MongoDB, Express, React, Node.js. Team project.</p><a href="https://github.com/Fatima-Khursheed20/campusconnect" target="_blank" rel="noopener">Code</a></li>
+    <li data-s="React|Node.js"><h3>Email Genie</h3><p>Writes emails to match a tone and a purpose. React, Node.js, OpenAI API.</p><a href="https://github.com/Areeba444/email-genie" target="_blank" rel="noopener">Code</a></li>
+    <li data-s="C++"><h3>Parallel FFT multiplier</h3><p>Multiplies very large integers on every core. C++, OpenMP, AVX2.</p><a href="https://github.com/Areeba444/cache-aware-parallel-fft" target="_blank" rel="noopener">Code</a></li>
+    <li data-s="React|Node.js|PostgreSQL"><h3>LPG management</h3><p>Runs orders and deliveries for a gas supplier, with roles for each user. React, Node.js, Supabase. Team project.</p><a href="https://github.com/AdeenaZaib/LPG360" target="_blank" rel="noopener">Code</a></li>
+    <li data-s="React|Node.js"><h3>Control shed management</h3><p>Poultry farm records, finances and audit logs in one place. React, Node.js. Team project.</p><a href="https://github.com/mina-hill/Chicken-Shed-Management-System" target="_blank" rel="noopener">Code</a></li>
+    <li data-s="n8n"><h3>Smart event assistant</h3><p>A new row in Google Sheets becomes a calendar event with reminders. n8n, webhooks.</p></li>
+    <li data-s="C++"><h3>GitLite</h3><p>Version control for CSV files, on data structures written from scratch. C++. Team project.</p><a href="https://github.com/mina-hill/GitLite" target="_blank" rel="noopener">Code</a></li>
+    <li data-s="C++"><h3>AirControlX</h3><p>Air traffic control simulation with threads, locks and runway scheduling. C/C++.</p></li>
+  </ul>
+</section>
+
+<section id="experience" aria-label="Experience">
+  <div class="panel fade">
+    <h2>Building it</h2>
+    <ul>
+      <li><b>Software Engineering Intern, Grepco</b><span>April to August 2026, remote. Full-stack features for a local e-commerce platform in React, TypeScript and FastAPI.</span></li>
+      <li><b>Automation Intern, Coding The Brains</b><span>June to August 2025, remote. n8n workflows linking Gmail, Sheets, Calendar and outside APIs.</span></li>
+      <li><b>BS Computer Science, FAST NUCES Islamabad</b><span>2023 to May 2027</span></li>
+    </ul>
   </div>
+  <div class="panel fade">
+    <h2>Explaining it</h2>
+    <ul>
+      <li><b>Marketing Vice Head, FAST Islamic Society</b><span>Leads campus marketing, coordinates the team and follows up on event outreach.</span></li>
+      <li><b>Thalassemia awareness documentary</b><span>With the Jamila Sultana Foundation: blood camps, patient interviews and production.</span></li>
+      <li><b>Writing up the work</b><span>GigBid and TrajectoryCoach come with their method and results. TrajectoryCoach also lists what it did not prove.</span></li>
+    </ul>
+  </div>
+</section>
 
-  <!-- ===== HERO ===== -->
-  <section id="hero">
-    <div class="hero-content">
-      <p class="hero-eyebrow reveal">Hello, I'm</p>
-      <h1 class="hero-name reveal-delay-1">Areeba<br><em>Javed.</em></h1>
-      <div class="hero-tags reveal-delay-2">
-        <span class="tag">Agentic AI Engineer</span>
-        <span class="tag">CS @ FAST NUCES</span>
-        <span class="tag">LangGraph · MCP · RAG</span>
-        <span class="tag">Islamabad, PK</span>
-      </div>
-      <p class="hero-sub reveal-delay-3">
-        I build autonomous AI agents that measure what they do — not just run.
-      </p>
-      <div class="hero-actions reveal-delay-4">
-        <a href="#projects" class="btn-primary">See My Work</a>
-        <a href="Areeba_Javed_Resume.pdf" target="_blank" class="btn-secondary">View Resume ↗</a>
-      </div>
-    </div>
+<section id="contact" aria-labelledby="ct"><div class="fade">
+  <h2 id="ct">Get in touch</h2>
+  <p>I’m looking for AI engineer, AI product owner and client-facing technical roles in Islamabad.</p>
+  <div class="row"><a class="b" href="mailto:areebajd495@gmail.com">areebajd495@gmail.com</a><a class="b sun" href="Areeba_Javed_Resume.pdf" target="_blank" rel="noopener">Resume</a><a class="b line" href="https://www.linkedin.com/in/areeba-javed-14a9j05/" target="_blank" rel="noopener">LinkedIn</a><a class="b line" href="https://github.com/Areeba444" target="_blank" rel="noopener">GitHub</a></div>
+</div></section>
+</main>
 
-    <div class="hero-visual reveal-delay-2">
-      <div class="hero-card">
-        <div class="hc-top">
-          <div class="hc-avatar">AJ</div>
-          <div class="hc-badge">Open to opportunities</div>
-        </div>
-        <div class="hc-typing">
-          <span id="typed-text"></span><span class="cursor-blink">|</span>
-        </div>
-        <div class="hc-stats">
-          <div class="stat"><strong>3</strong><span>AI Agents</span></div>
-          <div class="stat"><strong>2</strong><span>Internships</span></div>
-          <div class="stat"><strong>7th</strong><span>Semester</span></div>
-        </div>
-      </div>
-      <div class="floating-pill pill-1">LangGraph · MCP</div>
-      <div class="floating-pill pill-2">RAG · Claim Grounding</div>
-      <div class="floating-pill pill-3">FastAPI · Groq</div>
-    </div>
-    <div class="scroll-hint">scroll ↓</div>
-  </section>
+<dialog id="quick" aria-labelledby="qt"><div class="v">
+  <div class="top"><div><h2 id="qt">Areeba Javed</h2><p>AI engineer in Islamabad. BS Computer Science at FAST NUCES, graduating May 2027. Open to AI engineer, AI product owner and client-facing technical roles.</p></div><button class="b" id="shut">Close</button></div>
+  <div class="row"><a class="b sun" href="Areeba_Javed_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a><a class="b line" href="mailto:areebajd495@gmail.com">areebajd495@gmail.com</a><a class="b line" href="https://www.linkedin.com/in/areeba-javed-14a9j05/" target="_blank" rel="noopener">LinkedIn</a><a class="b line" href="https://github.com/Areeba444" target="_blank" rel="noopener">GitHub</a></div>
+  <div class="g">
+    <div><h3>Projects</h3><ul>
+      <li><b><a href="https://gigbid-rx4j.onrender.com/" target="_blank" rel="noopener">GigBid</a></b>Multi-agent freelance copilot. Reply rate 41% to 65% in simulation, unsupported claims 0.42 to 0.04. Live.</li>
+      <li><b><a href="https://github.com/Areeba444/TrajectoryCoach" target="_blank" rel="noopener">TrajectoryCoach</a></b>Tutor agent built on AIED 2025 research.</li>
+      <li><b><a href="https://github.com/Areeba444/agent-arena-travel" target="_blank" rel="noopener">Travel itinerary agent</a></b>Sandboxed agent, 14 of 14 benchmark cases.</li>
+      <li><b><a href="https://github.com/Areeba444/DigitalMohalla" target="_blank" rel="noopener">Digital Mohalla</a></b>Final-year project: neighbourhood lending with a trust engine.</li>
+    </ul></div>
+    <div><h3>Experience</h3><ul>
+      <li><b>Software Engineering Intern, Grepco</b>April to August 2026, remote</li>
+      <li><b>Automation Intern, Coding The Brains</b>June to August 2025, remote</li>
+    </ul><h3>Skills</h3><ul>
+      <li><b>Agents</b>LangGraph, LangChain, MCP, hybrid RAG, evaluation, prompt-injection defence</li>
+      <li><b>Languages</b>Python, TypeScript, JavaScript, C++</li>
+      <li><b>Full stack</b>FastAPI, Node.js, React, PostgreSQL, MongoDB</li>
+      <li><b>Automation</b>n8n, webhooks, Google Workspace APIs</li>
+    </ul></div>
+  </div>
+</div></dialog>
 
-  <!-- ===== ABOUT ===== -->
-  <section id="about">
-    <div class="section-label">01 · About</div>
-    <div class="about-grid">
-      <div class="about-text">
-        <h2 class="section-title">Building AI agents<br><em>that actually work.</em></h2>
-        <p>I'm a CS student at FAST NUCES, Islamabad (graduating May 2027), specializing in Agentic AI and LLM Engineering. I build multi-agent systems with LangGraph, hybrid RAG pipelines, MCP tool servers, and prompt-injection defenses — and I benchmark everything I ship.</p>
-        <p>Whether it's a 9-node autonomous freelancer copilot, a metacognitive tutoring agent grounded in AIED research, or a sandboxed booking agent that defends against prompt injection — I care about measuring what agents actually do, not just getting them to run.</p>
-        <p>Beyond AI: I've shipped full-stack apps, automation workflows, and love good communication as much as good code.</p>
-        <a href="#contact" class="btn-outline">Let's Connect →</a>
-      </div>
-
-      <div class="about-right">
-        <div class="edu-timeline">
-          <h3 class="timeline-label">Education</h3>
-          <div class="edu-item current">
-            <div class="edu-dot"></div>
-            <div class="edu-info">
-              <strong>FAST NUCES, Islamabad</strong>
-              <span>BS Computer Science · 2023 – May 2027</span>
-              <em>7th Semester · CGPA 2.94 · Last Sem GPA 3.13</em>
-            </div>
-          </div>
-          <div class="edu-item">
-            <div class="edu-dot"></div>
-            <div class="edu-info">
-              <strong>KIPS College</strong>
-              <span>FSc Pre-Engineering · 2021 – 2023</span>
-            </div>
-          </div>
-          <div class="edu-item">
-            <div class="edu-dot"></div>
-            <div class="edu-info">
-              <strong>Bahria Foundation College</strong>
-              <span>Matriculation · 2019 – 2021</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="experience-card">
-          <h3 class="timeline-label">Experience</h3>
-          <div class="exp-item">
-            <div class="exp-role">Software Engineer Intern</div>
-            <div class="exp-company">Grepco · Apr 2026 – Aug 2026 · Remote</div>
-          </div>
-          <div class="exp-item">
-            <div class="exp-role">Automation Intern</div>
-            <div class="exp-company">Coding The Brains · Jun–Aug 2025 · Remote</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== SKILLS ===== -->
-  <section id="skills">
-    <div class="section-label">02 · Skills</div>
-    <h2 class="section-title">What I work with.</h2>
-    <div class="skills-cluster">
-      <div class="skill-group">
-        <div class="sg-title">Agentic / LLM</div>
-        <div class="sg-tags">
-          <span>LangGraph</span><span>LangChain</span>
-          <span>MCP</span><span>ReAct Loops</span>
-          <span>Groq API</span><span>OpenAI API</span>
-          <span>Human-in-the-loop</span><span>SSE Streaming</span>
-        </div>
-      </div>
-      <div class="skill-group">
-        <div class="sg-title">RAG & Evaluation</div>
-        <div class="sg-tags">
-          <span>BM25</span><span>Dense Retrieval</span>
-          <span>Cross-Encoder Reranking</span>
-          <span>Claim Grounding Verification</span>
-          <span>LLM-as-Judge</span><span>A/B Evaluation</span>
-          <span>Pydantic v2</span>
-        </div>
-      </div>
-      <div class="skill-group">
-        <div class="sg-title">Languages</div>
-        <div class="sg-tags">
-          <span>Python</span><span>TypeScript</span>
-          <span>JavaScript</span><span>C++</span><span>C#</span>
-        </div>
-      </div>
-      <div class="skill-group">
-        <div class="sg-title">Backend & Frontend</div>
-        <div class="sg-tags">
-          <span>FastAPI</span><span>Node.js</span>
-          <span>React</span><span>Tailwind CSS</span>
-          <span>MongoDB</span><span>PostgreSQL</span>
-        </div>
-      </div>
-      <div class="skill-group">
-        <div class="sg-title">Automation & Tools</div>
-        <div class="sg-tags">
-          <span>n8n</span><span>Webhooks</span>
-          <span>Google Workspace APIs</span>
-          <span>Git</span><span>Render</span><span>Docker</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== PROJECTS ===== -->
-  <section id="projects">
-    <div class="section-label">03 · Projects</div>
-    <h2 class="section-title">Things I've built.</h2>
-
-    <div class="projects-grid">
-
-      <!-- ══ AGENTIC AI — FEATURED ══ -->
-
-      <!-- GigBid — HERO PROJECT -->
-      <div class="project-card featured" data-tag="Agentic AI · LLM">
-        <div class="pc-header">
-          <span class="pc-status done">🤖 Agentic AI</span>
-          <span class="pc-status live">🟢 Live</span>
-        </div>
-        <h3>GigBid — Multi-Agent Freelancer Copilot</h3>
-        <p>9-node LangGraph agent that evaluates freelance jobs, writes evidence-grounded proposals with hybrid RAG and claim-level grounding verification, and waits for human approval before sending. Benchmarked against single-agent and supervisor baselines.</p>
-        <div class="pc-stack"><span>LangGraph</span><span>MCP</span><span>FastAPI</span><span>Groq</span><span>Hybrid RAG</span><span>Grounding</span><span>Render</span></div>
-        <div class="pc-links">
-          <a href="https://gigbid-rx4j.onrender.com" target="_blank" class="pc-link pc-link-primary">Live Demo ↗</a>
-          <a href="https://github.com/Areeba444/gigbid" target="_blank" class="pc-link">GitHub →</a>
-        </div>
-      </div>
-
-      <!-- TrajectoryCoach -->
-      <div class="project-card featured" data-tag="Agentic AI · Research">
-        <div class="pc-header">
-          <span class="pc-status done">🤖 Agentic AI</span>
-          <span class="pc-status research">📄 Research-Based</span>
-        </div>
-        <h3>TrajectoryCoach — Metacognitive Tutor Agent</h3>
-        <p>Autonomous programming tutor that watches IDE activity events (never source code) and decides whether to deliver a metacognitive scaffold or stay silent. Built on timing gates, evidence floor validation, and a transfer study — grounded in Phung et al., AIED 2025.</p>
-        <div class="pc-stack"><span>Python</span><span>LangGraph</span><span>Agentic Policy</span><span>Evidence Validation</span></div>
-        <div class="pc-links">
-          <a href="https://github.com/Areeba444/TrajectoryCoach" target="_blank" class="pc-link">GitHub →</a>
-        </div>
-      </div>
-
-      <!-- Travel Itinerary Agent -->
-      <div class="project-card featured" data-tag="Agentic AI · LLM">
-        <div class="pc-header">
-          <span class="pc-status done">🤖 Agentic AI</span>
-        </div>
-        <h3>Travel Itinerary Agent — Sandboxed Booking Agent</h3>
-        <p>Autonomous travel assistant with a bounded 6-step ReAct loop. Ingests untrusted booking confirmations, detects scheduling conflicts, resolves ambiguities via dialogue, and defends against prompt injection — never makes real-world bookings.</p>
-        <div class="pc-stack"><span>FastAPI</span><span>LangChain</span><span>Groq</span><span>Pydantic v2</span><span>ReAct</span></div>
-        <div class="pc-links">
-          <a href="https://github.com/Areeba444/agent-arena-travel" target="_blank" class="pc-link">GitHub →</a>
-        </div>
-      </div>
-
-      <!-- ══ OTHER PROJECTS ══ -->
-
-      <!-- Digital Mohalla -->
-      <div class="project-card" data-tag="Full Stack · AI">
-        <div class="pc-header">
-          <span class="pc-status wip">🚧 In Progress</span>
-          <span class="pc-status tag-ai">AI · Full Stack</span>
-        </div>
-        <h3>Digital Mohalla</h3>
-        <p>Neighborhood ecosystem for Pakistani communities unifying item borrowing/lending, Kameti savings circles, community events, vendor discovery, and a RAG-powered chatbot backed by trust-aware matching.</p>
-        <div class="pc-stack"><span>React</span><span>PostgreSQL</span><span>RAG</span><span>Node.js</span></div>
-        <a href="https://github.com/Areeba444/DigitalMohalla" target="_blank" class="pc-link">GitHub →</a>
-      </div>
-
-      <!-- Quiz Generation System -->
-      <div class="project-card" data-tag="AI · ML">
-        <div class="pc-header">
-          <span class="pc-status tag-ml">Team · ML / NLP</span>
-        </div>
-        <h3>Quiz Generation System</h3>
-        <p>Dual-pipeline classical ML system on the RACE dataset achieving 73.72% Exact Match using Random Forest with TF-IDF, cosine similarity, and Word2Vec feature engineering.</p>
-        <div class="pc-stack"><span>Python</span><span>scikit-learn</span><span>TF-IDF</span><span>Word2Vec</span><span>NLP</span></div>
-        <a href="https://github.com/salehamuhammad/race-rc-project" target="_blank" class="pc-link">GitHub →</a>
-      </div>
-
-      <!-- CampusConnect -->
-      <div class="project-card" data-tag="Full Stack">
-        <div class="pc-header">
-          <span class="pc-status tag-fullstack">Team · Full Stack</span>
-        </div>
-        <h3>CampusConnect</h3>
-        <p>MERN job and internship portal with JWT auth, role-based dashboards for students, recruiters, and admins, debounced search, lazy loading, and rate limiting.</p>
-        <div class="pc-stack"><span>MongoDB</span><span>Express</span><span>React</span><span>Node.js</span><span>JWT</span></div>
-        <a href="https://github.com/Fatima-Khursheed20/campusconnect" target="_blank" class="pc-link">GitHub →</a>
-      </div>
-
-      <!-- Email Genie -->
-      <div class="project-card" data-tag="AI · Full Stack">
-        <div class="pc-header">
-          <span class="pc-status tag-ai">AI · LLM</span>
-        </div>
-        <h3>Email Genie</h3>
-        <p>LLM-powered app that generates professional emails based on tone and purpose. Built with React and Node.js, with multi-turn prompt engineering for tone, brevity, and task-specificity.</p>
-        <div class="pc-stack"><span>React</span><span>Node.js</span><span>OpenAI API</span></div>
-        <a href="https://github.com/Areeba444/email-genie" target="_blank" class="pc-link">GitHub →</a>
-      </div>
-
-      <!-- Parallel FFT -->
-      <div class="project-card" data-tag="Systems · HPC">
-        <div class="pc-header">
-          <span class="pc-status tag-systems">Systems · HPC</span>
-        </div>
-        <h3>Parallel FFT Big Integer Multiplier</h3>
-        <p>FFT-based big integer multiplier with OpenMP parallelism, AVX2 SIMD vectorization, and cache-blocked tiled transpose. Benchmarked across input sizes N = 2¹⁶ to 2²⁴.</p>
-        <div class="pc-stack"><span>C++</span><span>OpenMP</span><span>AVX2 SIMD</span><span>HPC</span></div>
-        <a href="https://github.com/Areeba444/cache-aware-parallel-fft" target="_blank" class="pc-link">GitHub →</a>
-      </div>
-
-      <!-- LPG Management -->
-      <div class="project-card" data-tag="Full Stack">
-        <div class="pc-header">
-          <span class="pc-status tag-fullstack">Team · Full Stack</span>
-        </div>
-        <h3>LPG Management System</h3>
-        <p>Full-stack LPG delivery and management system with role-based access, built using React, Node.js, and Supabase. Handles real-world operational workflows.</p>
-        <div class="pc-stack"><span>React</span><span>Node.js</span><span>Supabase</span></div>
-        <a href="https://github.com/AdeenaZaib/LPG360" target="_blank" class="pc-link">GitHub →</a>
-      </div>
-
-      <!-- Control Shed Management System -->
-      <div class="project-card" data-tag="Full Stack">
-        <div class="pc-header">
-          <span class="pc-status tag-fullstack">Team · Full Stack</span>
-        </div>
-        <h3>Control Shed Management System</h3>
-        <p>Poultry farm management web application with RBAC, real-time financial reporting, dashboard analytics, and audit logging for operational decision support.</p>
-        <div class="pc-stack"><span>React</span><span>Node.js</span><span>RBAC</span><span>Full Stack</span></div>
-        <a href="https://github.com/mina-hill/Chicken-Shed-Management-System" target="_blank" class="pc-link">GitHub →</a>
-      </div>
-
-      <!-- Smart Event Assistant -->
-      <div class="project-card" data-tag="Automation">
-        <div class="pc-header">
-          <span class="pc-status tag-automation">Automation</span>
-        </div>
-        <h3>Smart Event Assistant</h3>
-        <p>Google Sheets webhook-triggered n8n automation that creates Calendar events, sends scheduled email reminders, and manages the full event lifecycle automatically.</p>
-        <div class="pc-stack"><span>n8n</span><span>Google Sheets</span><span>Gmail</span></div>
-      </div>
-
-      <!-- AirControlX -->
-      <div class="project-card" data-tag="Systems · OS">
-        <div class="pc-header">
-          <span class="pc-status tag-systems">Systems · OS</span>
-        </div>
-        <h3>AirControlX</h3>
-        <p>Real-time air traffic control simulation in C/C++ with threading, mutex synchronization, runway scheduling, and flight priority handling.</p>
-        <div class="pc-stack"><span>C/C++</span><span>Threading</span><span>OS Concepts</span></div>
-      </div>
-
-      <!-- GitLite -->
-      <div class="project-card" data-tag="DSA · C++">
-        <div class="pc-header">
-          <span class="pc-status tag-systems">DSA · C++</span>
-        </div>
-        <h3>GitLite</h3>
-        <p>Custom version-control system for CSV files built in C++ using hand-rolled data structures. Supports commit, push, and pull operations.</p>
-        <div class="pc-stack"><span>C++</span><span>Data Structures</span><span>File I/O</span></div>
-        <a href="https://github.com/mina-hill/GitLite" target="_blank" class="pc-link">GitHub →</a>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- ===== CONTACT ===== -->
-  <section id="contact">
-    <div class="section-label">04 · Contact</div>
-    <div class="contact-inner">
-      <h2 class="section-title">Let's make something<br><em>together.</em></h2>
-      <p class="contact-sub">I'm always open to new opportunities, collaborations, or just a good conversation about AI agents and ideas.</p>
-
-      <div class="contact-links">
-        <a href="mailto:areebajd495@gmail.com" class="contact-pill">
-          <span class="cp-icon">✉</span>
-          areebajd495@gmail.com
-        </a>
-        <a href="https://www.linkedin.com/in/areeba-javed-14a9j05/" target="_blank" class="contact-pill">
-          <span class="cp-icon">in</span>
-          LinkedIn
-        </a>
-        <a href="https://github.com/Areeba444" target="_blank" class="contact-pill">
-          <span class="cp-icon">⌥</span>
-          GitHub
-        </a>
-        <a href="#" class="contact-pill location-pill">
-          <span class="cp-icon">◉</span>
-          Islamabad, PK
-        </a>
-      </div>
-
-      <a href="Areeba_Javed_Resume.pdf" target="_blank" class="resume-cta">
-        Download Resume PDF ↓
-      </a>
-    </div>
-  </section>
-
-  <footer>
-    <span>Areeba Javed · 2026</span>
-    <span>Designed &amp; built by me</span>
-  </footer>
-
-  <div id="cursor-dot"></div>
-  <script src="script.js"></script>
+<script src="js/three.min.js"></script>
+<script src="js/character.js"></script>
+<script src="js/kit.js"></script>
+<script src="js/areeba.js"></script>
+<script src="js/opening.js"></script>
+<script src="js/branches.js"></script>
+<script src="js/avenue.js"></script>
+<script src="js/field.js"></script>
+<script src="js/wipe.js"></script>
+<script src="js/demos.js"></script>
+<script src="js/main.js"></script>
 </body>
 </html>

@@ -1,53 +1,25 @@
-# areebajaved.github.io
+# Areeba Javed, portfolio
 
-Personal portfolio website — designed and built from scratch.
+Live: https://areeba444.github.io/areebajaved.github.io/
 
-🌐 **Live:** [areebajaved.github.io](https://areeba444.github.io/areebajaved.github.io/)
+An interactive portfolio with no build step. An autumn tree turns into a jacaranda wherever the cursor passes, and three of my AI agents can be run as plants that grow in the shape of how each agent works.
 
----
+## Run it
 
-## About
+Open `index.html` through any static server, for example `python -m http.server`.
 
-This is the source code for my personal portfolio. It showcases my projects, skills, education, and experience as a Computer Science student at FAST NUCES, Islamabad.
+## Files
 
----
+| File | What it holds |
+| --- | --- |
+| `index.html` | All the words, links and sections |
+| `css/site.css` | Colors, type and layout |
+| `js/kit.js` | Renderer, light, leaf textures, bark |
+| `js/opening.js` | The tree that changes season |
+| `js/branches.js` | The three agent plants |
+| `js/demos.js` | The rules behind each demo and the skills filter |
+| `js/avenue.js`, `js/field.js`, `js/wipe.js` | Experience road, sunflower field, flower transitions |
+| `js/areeba.js`, `js/character.js` | The character and her images |
+| `js/main.js` | Scrolling, cursor and drawing loop |
 
-## Built With
-
-- **HTML5** — semantic structure
-- **CSS3** — custom properties, grid, animations, no frameworks
-- **Vanilla JavaScript** — typing effect, scroll reveal, hamburger nav, active nav highlight
-
----
-
-## Features
-
-- Responsive design — mobile, tablet, and desktop
-- Ambient orb background with CSS animations
-- Typing effect cycling through roles
-- Scroll-triggered project card reveal
-- Smooth section-aware nav highlighting
-- Hamburger menu for mobile
-
----
-
-## Structure
-
-```
-areebajaved.github.io/
-├── index.html       # Main HTML
-├── style.css        # All styles
-└── script.js        # All interactions
-```
-
----
-
-## Contact
-
-- **Email:** areebajd495@gmail.com
-- **LinkedIn:** [linkedin.com/in/areeba-javed-14a9j05](https://linkedin.com/in/areeba-javed-14a9j05)
-- **GitHub:** [github.com/Areeba444](https://github.com/Areeba444)
-
----
-
-*Designed & built by Areeba Javed · 2026*
+Built with [three.js](https://threejs.org) r128 and the fonts Kalnia and Onest. It works without WebGL and respects reduced motion.
