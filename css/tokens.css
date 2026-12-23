@@ -1,0 +1,37 @@
+/* Design tokens. Type scale, spacing, radii, shadows and timing come from the
+   ui-design-system token generator (style: classic, brand colour #2f5d5e).
+   Neutral background and font pairing come from the ui-ux-pro-max portfolio system.
+   The generator's light tints were too bright, so the tile tones are muted by hand. */
+:root {
+  --ink: #142525;
+  --ink-soft: #465655;
+  --brand-900: #142525;
+  --brand-700: #203738;
+  --brand-600: #2e4a4b;
+  --brand: #2f5d5e;
+  --ground: #fafafa;
+  --surface: #ffffff;
+  --rule: #dfe4e2;
+  --rule-strong: #b9c4c1;
+
+  --tone-1: #c3ced2;
+  --tone-2: #2e4a4b;
+  --tone-3: #dccdc8;
+  --tone-4: #c8d1c3;
+
+  --display: "Archivo", Helvetica, Arial, sans-serif;
+  --text: "Archivo", Helvetica, Arial, sans-serif;
+  --data: "Space Grotesk", "Archivo", Helvetica, Arial, sans-serif;
+
+  --t-sm: 15px;  --t-base: 17px; --t-lg: 20px; --t-xl: 25px;
+  --t-2xl: 31px; --t-3xl: 39px;  --t-4xl: 49px; --t-5xl: 61px;
+
+  --s-1: 4px;  --s-2: 8px;  --s-3: 12px; --s-4: 16px; --s-6: 24px; --s-7: 32px;
+  --s-8: 40px; --s-9: 48px; --s-11: 64px; --s-14: 96px; --s-16: 128px;
+
+  --r: 4px; --r-lg: 8px;
+  --fast: 150ms; --base: 250ms; --slow: 350ms;
+  --axis: 44%;
+  --gutter: clamp(20px, 4vw, 64px);
+  --bar: 64px;
+}

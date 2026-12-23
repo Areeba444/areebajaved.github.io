@@ -1,25 +1,9 @@
 # Areeba Javed, portfolio
 
-Live: https://areeba444.github.io/areebajaved.github.io/
+A static site with no build step. Open `index.html`, or serve the folder.
 
-An interactive portfolio with no build step. An autumn tree turns into a jacaranda wherever the cursor passes, and three of my AI agents can be run as plants that grow in the shape of how each agent works.
-
-## Run it
-
-Open `index.html` through any static server, for example `python -m http.server`.
-
-## Files
-
-| File | What it holds |
-| --- | --- |
-| `index.html` | All the words, links and sections |
-| `css/site.css` | Colors, type and layout |
-| `js/kit.js` | Renderer, light, leaf textures, bark |
-| `js/opening.js` | The tree that changes season |
-| `js/branches.js` | The three agent plants |
-| `js/demos.js` | The rules behind each demo and the skills filter |
-| `js/avenue.js`, `js/field.js`, `js/wipe.js` | Experience road, sunflower field, flower transitions |
-| `js/areeba.js`, `js/character.js` | The character and her images |
-| `js/main.js` | Scrolling, cursor and drawing loop |
-
-Built with [three.js](https://threejs.org) r128 and the fonts Kalnia and Onest. It works without WebGL and respects reduced motion.
+- `index.html` holds all the content.
+- `css/tokens.css` holds colours, type scale, spacing and timing. `css/site.css` holds the layout.
+- `js/site.js` moves the project board while you scroll, and runs the menu, the project filter and the copy button.
+- `img/` holds screenshots of the projects running.
+- `Areeba_Javed_Resume.pdf` is the resume that every Resume link opens.
