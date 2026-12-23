@@ -24,9 +24,9 @@ addEventListener('resize', queue);
 // ---------- things in the scene that say what they stand for. Positions are pixels in the 1920 x 1080 picture.
 const SPOTS = {
   s2: [[1230, 470, 300, 'Reads each job post and checks its risk and fit'], [1055, 625, 70, 'A person approves before anything is sent'], [1149, 690, 70, 'All 9 attacks were caught in a 10-case test']],
-  s3: [[966, 610, 90, 'Waits for a 20 second pause'], [1113, 555, 130, 'Sees IDE events, never source code'], [1337, 560, 95, 'Asks one question, or stays silent']],
+  s3: [[966, 610, 90, 'Waits for a 20 second pause'], [1113, 555, 130, 'Sees IDE events, never source code'], [1337, 612, 95, 'Asks one question, or stays silent']],
   s4: [[1011, 200, 190, 'Never makes a real booking'], [1304, 380, 170, 'At most 6 steps for each request'], [1073, 700, 170, 'Checks bookings for overlaps']],
-  s5: [[933, 665, 90, 'Item borrowing and lending'], [1119, 715, 60, 'Kameti savings circles'], [1310, 700, 70, 'Community events'], [1036, 470, 190, 'Vendor discovery']],
+  s5: [[950, 684, 90, 'Item borrowing and lending'], [1119, 715, 60, 'Kameti savings circles'], [1290, 716, 70, 'Community events'], [1030, 572, 180, 'Vendor discovery']],
   s6: [['quiz', 1034, 426], ['campus', 1190, 425], ['genie', 1348, 424], ['fft', 1034, 574], ['lpg', 1190, 574], ['hen', 1348, 575], ['event', 1034, 722], ['air', 1190, 724], ['git', 1348, 725]]
     .map(([k, x, y]) => [x, y, 78, $(`[data-prop="${k}"] h3`).textContent, k]),
   s8: [[1093, 545, 110, 'BS Computer Science, graduating May 2027'], [1315, 700, 110, 'Thalassemia awareness documentary']]
@@ -47,7 +47,7 @@ function setSpots(id) {
 }
 function place() {
   const edge = innerWidth > 900 ? $('.panel').getBoundingClientRect().right + 26 : 26;
-  shown.forEach(s => { const [x, y] = Stage.toScreen(s.at[0], s.at[1]); s.el.hidden = x < edge || x > innerWidth - 26 || y < 100 || (innerWidth <= 900 && y > innerHeight * .9); s.el.style.left = x + 'px'; s.el.style.top = y + 'px'; });
+  shown.forEach(s => { const [x, y] = Stage.toScreen(s.at[0], s.at[1]); s.el.hidden = x < edge || x > innerWidth - 26 || y < 100 || (innerWidth <= 900 && y > innerHeight * .9); s.el.classList.toggle('below', y < 190); s.el.style.left = x + 'px'; s.el.style.top = y + 'px'; });
   const b = Stage.herBox(); Object.assign(her.style, { left: b.x + 'px', top: b.y + 'px', width: b.w + 'px', height: b.h + 'px' });
 }
 $$('[data-prop]').forEach(li => { const s = on => { const o = shown.find(x => x.key === li.dataset.prop); if (o && !o.el.hidden) tell(o, on); }; li.onpointerenter = () => s(true); li.onpointerleave = () => s(false); });
