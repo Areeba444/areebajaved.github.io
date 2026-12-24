@@ -72,7 +72,7 @@ body.opening .top { opacity: 0; transform: translateY(-14px); }
 
 /* Opening things */
 .opened { position: fixed; inset: 0 auto 0 0; width: var(--room); height: 100vh; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 24px; border: 0; background: none; color: var(--inkbrown); overflow: auto; overscroll-behavior: contain; font: 500 20px/1.55 var(--book); }
-.opened[open] { display: grid; place-items: center; }
+.opened[open] { display: grid; place-items: safe center center; }
 .opened::backdrop { background: rgba(14, 12, 20, .12); }
 .opened > :is(div, figure) { position: relative; animation: rise .62s cubic-bezier(.2, .85, .25, 1.05) both; }
 .opened.out > :is(div, figure) { animation: sink .28s ease-in both; }
