@@ -182,7 +182,8 @@ def s7(tall=False):  # Experience and skills: the autumn avenue
     b = Vector((.1, 5.7, 0)) if not tall else Vector((.98, 5.5, 0)); g = Matrix.Rotation(.22, 3, 'Z'); D = lambda x, y, z: tuple(b+Vector((x, y, z)))
     at(bench, b, .22); at(satchel, D(-.28, -.1, .45), .32, 1.45); at(lambda c: books(c, 3, 4, .24), D(.26, .02, .45), .25); at(mug, D(.52, .02, .45), .8, 1.1)
     T = (.98, 5.0, .01) if not tall else (.62, 3.95, .01); at(toolbox, T, -.18, 1.12)
-    k2 = lambda x, y: keep(x, y) and (boxout((-.65, .85, 5.4, 6.0)) if not tall else boxout((.25, 1.75, 5.2, 5.85), (.25, 1.0, 3.7, 4.25)))(x, y); grass('meadow', keep=k2, pal=('#76874b', '#a3a963', '#cfc88c')); fallen('autumn', 620, .05, 'meadow'); air('autumn', 34, ((-2.4, 3.2), (4.2, 11), (.9, 3.6)), .055)
+    ca, sa = math.cos(math.radians(7)), math.sin(math.radians(7)); on = keep if not tall else lambda x, y: keep(x*ca-y*sa, x*sa+y*ca)  # the path was turned, so ask where it was
+    k2 = lambda x, y: on(x, y) and (boxout((-.65, .85, 5.4, 6.0)) if not tall else boxout((.25, 1.75, 5.2, 5.85), (.25, 1.0, 3.7, 4.25)))(x, y); grass('meadow', keep=k2, pal=('#76874b', '#a3a963', '#cfc88c')); fallen('autumn', 620, .05, 'meadow'); air('autumn', 34, ((-2.4, 3.2), (4.2, 11), (.9, 3.6)), .055)
 def megaphone(c):
     p, q = PAINT('#c9786c', .35), CREAM(); lathe([(.035, 0), (.045, .02), (.05, .08), (.075, .17), (.125, .27), (.15, .30), (.155, .30), (.128, .262), (.07, .16), (.03, .06)], (.17, 0, .135), p, 48, (0, -math.pi/2+.12, 0), col=c)
     lathe([(.148, .285), (.158, .300), (.150, .308), (.140, .292)], (.17, 0, .135), q, 48, (0, -math.pi/2+.12, 0), col=c); lathe([(.028, -.045), (.042, -.045), (.036, 0), (.04, .02), (.02, .02)], (.17, 0, .135), q, 32, (0, -math.pi/2+.12, 0), col=c)
@@ -200,6 +201,10 @@ def s8(tall=False):  # Education and leadership: spring
     ST = lambda: mat('stone', '#d8d3c6', .9, col2='#e6e2d6', noise=6, bump=.2)
     at(lambda c: books(c, 5, 3, .34), (PX, PY, z), .15); at(gradcap, (PX, PY, z+.205), .1, 1.25); at(lambda c: cyl(.26, .4, (0, 0, 0), ST(), .03, col=c), (CX, CY, 0)); at(clapper, (CX, CY-.02, .4), -.15, 1.35)
     at(lambda c: cyl(.21, .30, (0, 0, 0), ST(), .03, col=c), (MX, MY, 0)); at(megaphone, (MX, MY, .30), .5, 1.3); at(lambda c: pot(c, 5, '#c99a7c', 'blossom'), (-.80, 6.3, 0) if not tall else (.15, 6.6, 0), 0, 1.3)
+    bunting((-3.0, 8.6, 3.0), (.9, 9.2, 2.85), 14, .3); bunting((.9, 9.2, 2.85), (4.4, 8.6, 3.0), 14, .3)
+    clear = boxout((.1, .75, 5.1, 5.75), (-.52, -.04, 5.1, 5.6), (.92, 1.44, 5.4, 6), (-1.02, -.58, 6.05, 6.55)) if not tall else boxout((.18, .82, 5.2, 5.85), (.40, .86, 3.52, 3.98), (1.10, 1.62, 5.45, 6.05), (-.07, .37, 6.35, 6.85))
+    ca, sa = math.cos(math.radians(7)), math.sin(math.radians(7)); on = keep if not tall else lambda x, y: keep(x*ca-y*sa, x*sa+y*ca)  # the path was turned, so ask where it was
+    k2 = lambda x, y: on(x, y) and clear(x, y); grass('meadow', keep=k2, pal=('#66894f', '#90ae6b', '#bdcf92')); flowers('meadow', 420, k2, seed=37); fallen('blossom', 330, .022, 'meadow'); air('blossom', 60, ((-2.4, 3.2), (3.4, 11), (.8, 3.6)), .024)
 def s9(tall=False):  # Contact: the same lake at dusk, with paper lanterns
     light(('#1f5a80', '#7fb0b8', '#ffbd8c'), ('#ffb27a', 1.2, 10, -40), ('#a8b4ac', 40, 620, .8), .8, .34); valley('lake', ('#5f7f58', '#86986a')); lake('#5f8a96'); mountains((('#4d7278', 185, 34, 1), ('#65878d', 260, 56, 2), ('#8aa3a5', 350, 80, 3)))
     put(tree('blossom', 2, 4.6, 1.15), (4.9, 9.4, -.1), .4, 1.2); trees([(-15, 24, 'green', 1.0), (-22, 27, 'autumn', 1.2), (-10.5, 21, 'olive', .8), (17, 25, 'green', 1.2)], 'lake'); far_trees(['green', 'olive', 'autumn', 'blossom', 'green'])
