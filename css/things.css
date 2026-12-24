@@ -101,7 +101,7 @@
 .shutter { position: absolute; left: 13.9%; top: 13.8%; width: 36.1%; height: 70.8%; background: url(../img/art/shutter.webp) center / 100% 100%; transform-origin: 0 50%; animation: opens 1.1s .55s cubic-bezier(.5, .05, .25, 1) both; pointer-events: none; }
 .shutter.two { left: 50%; transform-origin: 100% 50%; animation-name: opens2; scale: 1; background-image: url(../img/art/shutter.webp); }
 @keyframes opens { from { transform: rotateY(0); } to { transform: rotateY(-152deg); } } @keyframes opens2 { from { transform: rotateY(0); } to { transform: rotateY(152deg); } }
-.from { margin-top: 10px; text-align: center; color: var(--cream); font-size: 18px; text-shadow: 0 1px 5px rgba(0, 0, 0, .8); }
+.from { width: fit-content; margin: 10px auto 0; padding: 3px 14px 5px; border-radius: 5px 8px 4px 9px; text-align: center; text-wrap: balance; color: var(--cream); font-size: 18px; background: rgba(28, 18, 10, .62); }
 
 .charpai { --ar: 1800 / 1240; background-image: url(../img/art/charpai.webp); font-size: clamp(18px, 2.2cqw, 26px); line-height: 1.36; }
 .slip { position: absolute; padding: 1.1em 1.2em 1.15em; background: url(../img/art/page.webp) center / 106% 108%; box-shadow: 0 7px 14px rgba(40, 24, 10, .45); animation: dealt .5s cubic-bezier(.2, .85, .3, 1.1) both; } .charpai p.slip { margin: 0; }
@@ -130,6 +130,8 @@
 .cells h4 { margin: 0 0 .5em .1em; font-size: clamp(20px, 2.35cqw, 28px); line-height: 1.1; color: #f3dfb4; text-shadow: 0 2px 4px rgba(0, 0, 0, .45); }
 .cells ul { display: flex; flex-wrap: wrap; gap: .42em .4em; font-size: clamp(16px, 1.7cqw, 21px); line-height: 1.15; } .cells > li:nth-child(n + 3) ul { font-size: clamp(17px, 2.05cqw, 25px); } .cells ul li { padding: .3em .62em .36em; background: #ecd3a6; color: var(--inkdark); border-radius: 3px 6px 4px 7px; box-shadow: 0 3px 5px rgba(10, 20, 18, .45); animation: dealt .45s .4s both; }
 .cells ul li:nth-child(odd) { rotate: -.9deg; } .cells ul li:nth-child(3n) { rotate: 1deg; background: #f3e2c0; } .cells > li:nth-child(n + 3) ul li { animation-delay: .55s; }
+@media (min-width: 761px) and (max-aspect-ratio: 6/5) { .tray { --ar: 1.24; } }
+@container (max-width: 800px) { .cells > li { padding: 1.1cqw 1.2cqw 0; } .cells h4 { margin-bottom: .35em; font-size: 19px; } .cells ul, .cells > li:nth-child(n + 3) ul { gap: .3em; font-size: 16px; } .cells ul li { padding: .18em .42em .24em; } }
 
 /* Education: a certificate */
 .diploma { width: min(calc(var(--room) - 60px), calc((100vh - 60px) * 1.36), 900px); padding: clamp(40px, 7.5vh, 66px) clamp(48px, 6vw, 84px); text-align: center; font-size: clamp(18px, 2.9vh, 25px); line-height: 1.45; }
