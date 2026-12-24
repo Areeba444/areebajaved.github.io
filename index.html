@@ -5,18 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Areeba Javed, Agentic AI Engineer</title>
 <meta name="description" content="Areeba Javed is an agentic AI engineer in Islamabad. She builds autonomous AI agents that measure what they do. Projects, experience, skills and contact.">
-<meta name="theme-color" content="#a9cfe0">
+<meta name="theme-color" content="#7f9c4c">
 <meta property="og:title" content="Areeba Javed, Agentic AI Engineer">
 <meta property="og:description" content="I build autonomous AI agents that measure what they do, not just run.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://areeba444.github.io/areebajaved.github.io/img/film/still-s1.webp">
-<link rel="preload" as="image" href="img/film/still-s1.webp">
+<meta property="og:image" content="https://areeba444.github.io/areebajaved.github.io/img/share.jpg">
+<link rel="preload" as="image" href="img/film/still-s1.webp" media="(min-aspect-ratio: 6/5)">
+<link rel="preload" as="image" href="img/film/still-s1p.webp" media="not all and (min-aspect-ratio: 6/5)">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23295c60'/%3E%3Ctext x='16' y='21.5' font-family='Arial' font-weight='600' font-size='14' fill='%23fff' text-anchor='middle'%3EAJ%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&family=Varela+Round&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,500;0,700;1,500&family=Berkshire+Swash&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&family=Varela+Round&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/tokens.css">
 <link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/places.css">
+<noscript><style>dialog { display: block; position: static; }</style></noscript>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -31,7 +34,8 @@
   <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
 </svg>
 
-<div id="stage" aria-hidden="true"><img src="img/film/still-s1.webp" alt=""><canvas></canvas></div>
+<div id="stage" aria-hidden="true"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><canvas></canvas></div>
+<canvas id="air" aria-hidden="true"></canvas>
 <header class="top">
   <div class="bar">
     <a class="mark" href="#intro">Areeba Javed</a>
@@ -51,37 +55,29 @@
 
 <main id="main">
 
-  <section id="intro" class="chapter s1 open" data-scene="s1">
-    <div class="panel">
-      <h1>Areeba Javed</h1>
-      <p class="role">Agentic AI Engineer</p>
-      <p class="lead">I build autonomous AI agents that measure what they do, not just run.</p>
-      <div class="actions">
-        <a class="btn" href="Areeba_Javed_Resume.pdf" target="_blank" rel="noopener"><svg><use href="#i-down"/></svg>View resume</a>
-        <a class="btn line" href="mailto:areebajd495@gmail.com"><svg><use href="#i-mail"/></svg>Email me</a>
+  <!-- The main page: a name on old paper, hung from the tree. Everything you can tap stands in the scene itself. -->
+  <section id="intro" class="place s1" data-scene="s1">
+    <div class="banner">
+      <div class="sheet"><img src="img/art/banner.webp" width="1500" height="1192" alt="">
+        <div class="ink">
+          <h1>Areeba Javed</h1>
+          <p class="role">Agentic AI Engineer</p>
+          <p class="lead">I build autonomous AI agents that measure what they do, not just run.</p>
+        </div>
       </div>
-      <dl class="facts">
-        <div><dt>Studying</dt><dd>Computer Science at FAST NUCES, 7th semester, graduating May 2027</dd></div>
-        <div><dt>Built</dt><dd>3 AI agents, using LangGraph, MCP and RAG</dd></div>
-        <div><dt>Worked</dt><dd>2 internships, in software engineering and automation</dd></div>
-        <div><dt>Based in</dt><dd>Islamabad, Pakistan. Open to opportunities</dd></div>
-      </dl>
+      <img class="roll" src="img/art/roll.webp" width="1500" height="198" alt="">
     </div>
+    <nav class="boards" aria-label="Signpost"><a href="#about">About</a><a href="#gigbid">Projects</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav>
+    <p class="hint">Scroll, or tap the signpost</p>
   </section>
 
-  <section id="about" class="chapter s1 close" data-scene="s1">
-    <div class="panel">
-      <h2>About</h2>
-      <p>I'm a CS student at FAST NUCES, Islamabad (graduating May 2027), specializing in Agentic AI and LLM Engineering. I build multi-agent systems with LangGraph, hybrid RAG pipelines, MCP tool servers and prompt-injection defenses, and I benchmark everything I ship.</p>
-      <p>Whether it's a 9-node autonomous freelancer copilot, a metacognitive tutoring agent grounded in AIED research, or a sandboxed booking agent that defends against prompt injection, I care about measuring what agents actually do, not just getting them to run.</p>
-      <p>Beyond AI, I've shipped full-stack apps and automation workflows, and I love good communication as much as good code.</p>
-      <nav class="jump" aria-label="Main projects">
-        <a href="#gigbid"><b>GigBid</b><span>Multi-agent freelancer copilot</span></a>
-        <a href="#trajectorycoach"><b>TrajectoryCoach</b><span>Metacognitive tutor agent</span></a>
-        <a href="#travel"><b>Travel Itinerary Agent</b><span>Sandboxed booking agent</span></a>
-        <a href="#mohalla"><b>Digital Mohalla</b><span>Neighborhood platform for Pakistani communities</span></a>
-      </nav>
-    </div>
+  <!-- The About page: a bookshop at dusk. Each thing opens in front of you. -->
+  <section id="about" class="place sa" data-scene="sa">
+    <h2 class="unseen">About Areeba</h2>
+    <button type="button" class="thing" data-open="slate"><span>At a glance</span></button>
+    <button type="button" class="thing" data-open="book"><span>About me</span></button>
+    <button type="button" class="thing" data-open="shelf"><span>Main projects</span></button>
+    <button type="button" class="thing" data-open="letter"><span>Write to me</span></button>
   </section>
 
   <article id="gigbid" class="chapter s2" data-scene="s2">
@@ -294,9 +290,56 @@
 <button id="her" type="button" aria-label="Areeba, drawn as an animated character. Press to say hello."></button>
 <div id="spots" aria-hidden="true"></div>
 
+<!-- What opens in the bookshop -->
+<dialog id="book" class="opened" aria-labelledby="book-t">
+  <div class="tome"><button type="button" class="shut" aria-label="Close the book"><svg><use href="#i-x"/></svg></button>
+    <div class="page left">
+      <h3 id="book-t">About me</h3>
+      <p>I'm a CS student at FAST NUCES, Islamabad (graduating May 2027), specializing in Agentic AI and LLM Engineering. I build multi-agent systems with LangGraph, hybrid RAG pipelines, MCP tool servers and prompt-injection defenses, and I benchmark everything I ship.</p>
+    </div>
+    <div class="page right">
+      <p>Whether it's a 9-node autonomous freelancer copilot, a metacognitive tutoring agent grounded in AIED research, or a sandboxed booking agent that defends against prompt injection, I care about measuring what agents actually do, not just getting them to run.</p>
+      <p>Beyond AI, I've shipped full-stack apps and automation workflows, and I love good communication as much as good code.</p>
+    </div>
+    <div class="cover" aria-hidden="true"></div>
+  </div>
+</dialog>
+<dialog id="slate" class="opened" aria-labelledby="slate-t">
+  <div class="board"><button type="button" class="shut" aria-label="Close the board"><svg><use href="#i-x"/></svg></button>
+    <h3 id="slate-t">At a glance</h3>
+    <dl>
+      <div><dt>Studying</dt><dd>Computer Science at FAST NUCES, 7th semester, graduating May 2027</dd></div>
+      <div><dt>Built</dt><dd>3 AI agents, using LangGraph, MCP and RAG</dd></div>
+      <div><dt>Worked</dt><dd>2 internships, in software engineering and automation</dd></div>
+      <div><dt>Based in</dt><dd>Islamabad, Pakistan. Open to opportunities</dd></div>
+    </dl>
+  </div>
+</dialog>
+<dialog id="shelf" class="opened" aria-labelledby="shelf-t">
+  <h3 id="shelf-t" class="unseen">Main projects</h3>
+  <div class="row"><button type="button" class="shut" aria-label="Close the books"><svg><use href="#i-x"/></svg></button>
+    <a class="vol gigbid" href="#gigbid"><i></i><b>GigBid</b><span>Multi-agent freelancer copilot</span></a>
+    <a class="vol coach" href="#trajectorycoach"><i></i><b>Trajectory&shy;Coach</b><span>Metacognitive tutor agent</span></a>
+    <a class="vol travel" href="#travel"><i></i><b>Travel Itinerary Agent</b><span>Sandboxed booking agent</span></a>
+    <a class="vol mohalla" href="#mohalla"><i></i><b>Digital Mohalla</b><span>Neighborhood platform for Pakistani communities</span></a>
+  </div>
+</dialog>
+<dialog id="letter" class="opened" aria-labelledby="letter-t">
+  <div class="post"><button type="button" class="shut" aria-label="Close the letter"><svg><use href="#i-x"/></svg></button>
+    <div class="note">
+      <h3 id="letter-t">Write to me</h3>
+      <p>I'm always open to new opportunities, collaborations, or just a good conversation about AI agents and ideas.</p>
+      <p class="mail"><a href="mailto:areebajd495@gmail.com">areebajd495@gmail.com</a><button type="button" class="copy" data-copy-text="areebajd495@gmail.com"><svg><use href="#i-copy"/></svg><span aria-live="polite">Copy</span></button></p>
+      <p class="links"><a href="https://www.linkedin.com/in/areeba-javed-14a9j05/" target="_blank" rel="noopener">LinkedIn<svg><use href="#i-out"/></svg></a><a href="https://github.com/Areeba444" target="_blank" rel="noopener">GitHub<svg><use href="#i-out"/></svg></a><a href="Areeba_Javed_Resume.pdf" target="_blank" rel="noopener">Resume<svg><use href="#i-down"/></svg></a></p>
+    </div>
+    <div class="pocket" aria-hidden="true"></div>
+  </div>
+</dialog>
+
 <dialog id="viewer" aria-label="Enlarged screen"><button type="button" class="shut" aria-label="Close"><svg><use href="#i-x"/></svg></button><div class="big"></div></dialog>
 
 <script src="js/stage.js"></script>
+<script src="js/places.js"></script>
 <script src="js/site.js"></script>
 </body>
 </html>

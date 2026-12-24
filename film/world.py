@@ -258,7 +258,7 @@ def render(path, w=1920, h=1080, samples=40, transparent=False, exposure=0, look
 
 # ---------- the film set: the camera and her place never change, only the world does
 HER = (1.8, 4.2); CAM = (0, 0, 1.12)
-def her(shadow_only=True, z=0):
+def her(shadow_only=True, z=0, skirt=True):
     m = bpy.data.materials.new('her'); m.use_nodes = True; nt = N(m); im = nt.add('ShaderNodeTexImage'); im.image = bpy.data.images.load(os.path.join(HERE, 'her.png'), check_existing=True)
     tr = nt.add('ShaderNodeBsdfTransparent'); mx = nt.add('ShaderNodeMixShader'); nt.link(im.outputs['Alpha'], mx.inputs[0]); nt.link(tr.outputs[0], mx.inputs[1])
     if shadow_only: nt.link(nt.n['Principled BSDF'].outputs[0], mx.inputs[2])
@@ -267,6 +267,7 @@ def her(shadow_only=True, z=0):
     H = 1.72; h = H*2374/2247; w = H*1588/2247; o = mesh('her', [(-w/2, 0, -H*62/2247), (w/2, 0, -H*62/2247), (w/2, 0, h-H*62/2247), (-w/2, 0, h-H*62/2247)], [(0, 1, 2, 3)], m, sm=False)
     uv = o.data.uv_layers.new(); [setattr(uv.data[i], 'uv', p) for i, p in enumerate([(0, 0), (1, 0), (1, 1), (0, 1)])]
     o.location = (*HER, z); o.visible_camera = not shadow_only; o.visible_glossy = False; o.visible_diffuse = False
+    if not skirt: o.visible_shadow = False; return o
     b = ball(.34, (HER[0], HER[1]+.05, z+.12), mat('skirt', '#a9b99a'), (1, .7, .5)); b.visible_camera = False; b.visible_glossy = False
     return o
 def rig(f=5.6): return camera(CAM, (0, 10, CAM[2]), 32, f, 4.9)

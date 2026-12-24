@@ -8,12 +8,13 @@ let queued = false;
 function update() {
   queued = false;
   // A chapter begins where its first panel comes into view, so the scene changes in the open space before it.
-  const tops = chapters.map(c => $('.panel', c).getBoundingClientRect().top), max = document.documentElement.scrollHeight - innerHeight;
-  const small = innerWidth <= 900, at = line => { let n = 0; tops.forEach((t, i) => { if (t <= line) n = i; }); return n; };
-  const i = at(innerHeight * (small ? 1.3 : 1.12)), n = scrollY >= max - 4 ? chapters.length - 1 : at(innerHeight * .55), id = order.indexOf(chapters[i].dataset.scene);
+  const small = innerWidth <= 900, tops = chapters.map(c => { const card = $('.panel', c), y = (card || c).getBoundingClientRect().top; return card ? y : c.id === 'intro' ? -1e9 : y + innerHeight * (small ? .75 : .57); }), max = document.documentElement.scrollHeight - innerHeight;
+  const at = line => { let n = 0; tops.forEach((t, i) => { if (t <= line) n = i; }); return n; };
+  const i = at(innerHeight * (small ? 1.3 : 1.12)), n = i < 2 ? i : scrollY >= max - 4 ? chapters.length - 1 : at(innerHeight * .55), id = order.indexOf(chapters[i].dataset.scene);
   Stage.want(order[id]); Stage.preload(order[id + 1]); Stage.preload(order[id - 1]);
   const box = chapters[i].getBoundingClientRect(); Stage.dolly(Math.max(-1, Math.min(1, (innerHeight / 2 - box.top) / Math.max(1, box.height) * 2 - 1)));
-  if (small) { const t = tops[i] / innerHeight; Stage.pan(order[id] === 's1' ? 1 : Math.min(1, Math.max(0, (.98 - t) / .36))); }
+  if (small) { const t = tops[i] / innerHeight; Stage.pan(order[id] === 's1' ? 1 : order[id] === 'sa' ? Math.min(1, Math.max(0, scrollY / innerHeight - 1.5)) : Math.min(1, Math.max(0, (.98 - t) / .36))); }
+  Places.tick(); Places.wind();
   sun.style.setProperty('--p', max > 0 ? Math.min(1, scrollY / max).toFixed(4) : 0);
   links.forEach(l => l.ids.includes(chapters[n].id) ? l.a.setAttribute('aria-current', 'true') : l.a.removeAttribute('aria-current'));
 }
@@ -46,6 +47,7 @@ function setSpots(id) {
   place();
 }
 function place() {
+  Places.place();
   const edge = innerWidth > 900 ? $('.panel').getBoundingClientRect().right + 26 : 26;
   shown.forEach(s => { const [x, y] = Stage.toScreen(s.at[0], s.at[1]); s.el.hidden = x < edge || x > innerWidth - 26 || y < 100 || (innerWidth <= 900 && y > innerHeight * .9); s.el.classList.toggle('below', y < 190); s.el.style.left = x + 'px'; s.el.style.top = y + 'px'; });
   const b = Stage.herBox(); Object.assign(her.style, { left: b.x + 'px', top: b.y + 'px', width: b.w + 'px', height: b.h + 'px' });
@@ -58,8 +60,8 @@ addEventListener('pointermove', e => { if (e.pointerType !== 'touch') Stage.poin
 addEventListener('pointerdown', e => { if (e.pointerType === 'touch') Stage.point(e.clientX, e.clientY); }, { passive: true });
 document.addEventListener('pointerleave', () => Stage.rest());
 her.onclick = () => Stage.hop();
-update();
-Stage.init(order.find(id => id === chapters.find((c, i) => i === 0).dataset.scene)).then(() => { her.classList.add('on'); update(); }).catch(() => { update(); });
+Places.prepare(); update();
+Stage.init(Stage.wanted || order[0]).then(() => { her.classList.add('on'); update(); Places.open(); }).catch(() => { Stage.cam(0); Stage.fail(); Places.skip(); update(); });
 
 // ---------- small-screen menu
 const toggle = open => { nav.classList.toggle('open', open); menu.setAttribute('aria-expanded', open); menu.textContent = open ? 'Close' : 'Menu'; };
@@ -88,9 +90,9 @@ $$('.filter button').forEach(b => b.addEventListener('click', () => {
 }));
 
 // ---------- copy the email address
-$('.copy').addEventListener('click', async e => {
-  const b = e.currentTarget, label = $('span', b), icon = $('use', b);
+$$('.copy').forEach(b => b.addEventListener('click', async () => {
+  const label = $('span', b), icon = $('use', b);
   try { await navigator.clipboard.writeText(b.dataset.copyText); label.textContent = 'Copied'; icon.setAttribute('href', '#i-check'); }
   catch { label.textContent = 'Copy not allowed here'; }
   setTimeout(() => { label.textContent = 'Copy'; icon.setAttribute('href', '#i-copy'); }, 2000);
-});
+}));

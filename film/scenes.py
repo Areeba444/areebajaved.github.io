@@ -30,7 +30,8 @@ def fallen(kind, n, size, gk, keep=lambda x, y: True, seed=6, pile=.03):
         o = bpy.data.objects.new('p', q[k % 4].data); o.location = (x, y, GZ(x, y, gk)+pile+.02); o.rotation_euler = (0, 0, r.random()*6); o.scale = (1.4, 1.4, .18); link(o)
 
 def lakeside():
-    for i, (x, y, z) in enumerate([(1.42, 5.7, .85), (1.68, 6.1, .95), (1.2, 6.2, .8), (1.86, 6.6, 1.0), (2.75, 5.6, .9), (2.95, 6.1, 1.0)]): put(sunflower(i % 3), (x, y, -.02), i*.9-.6, z)
+    r = random.Random(17)  # tall daisies on the bank
+    for i in range(34): x = r.choice((1.45, 1.8, 2.85))+r.gauss(0, .24); put(daisy(i % 4, r=.05, h=.34), (x, r.uniform(5.5, 6.8), -.02), r.random()*6, r.uniform(.75, 1.35))
     at(lambda c: dock(c, 6.2, 1.0), (.05, 6.25, .03), -.12); at(rowboat, (2.35, 13.4, -.62), .5, 1.35); at(lamp_post_small, (.66, 6.5, 0), 0)
 def lamp_post_small(c): lamppost(c, 1.35, 2.2)
 def s1():  # opening: the lake in the morning
@@ -38,7 +39,7 @@ def s1():  # opening: the lake in the morning
     mountains((('#6f938c', 185, 42, 1), ('#86a5a9', 260, 74, 2), ('#a5bfc9', 350, 108, 3))); cloud((-95, 330, 122), 2.6, 3); cloud((52, 380, 128), 3.0, 5); cloud((210, 380, 110), 2.2, 8); cloud((-20, 420, 150), 1.7, 11)
     put(tree('blossom', 2, 4.6, 1.15), (4.9, 9.4, -.1), .4, 1.2); trees([(-15, 24, 'green', 1.0), (-22, 27, 'autumn', 1.2), (-10.5, 21, 'olive', .8), (17, 25, 'green', 1.2)], 'lake'); far_trees(['green', 'olive', 'autumn', 'blossom', 'green'])
     lakeside(); keep = boxout((-.62, .68, 6.0, 13))
-    grass(keep=keep); flowers(keep=keep); scatter([sunflower(i) for i in range(3)], 26, (-3.3, 3.3), (5.4, 9), keep=lambda x, y: x > 2.6 or -4 < x < -2.2, seed=8, s=(.75, 1.0))
+    grass(keep=keep); flowers(keep=keep)
 def s2():  # GigBid: the sorting desk
     light(('#5fa6d2', '#b4dae6', '#fbe8d0'), ('#ffdcb0', 4.4, 36, -50), ('#dbe7e2', 30, 320, .7)); valley('meadow', ('#86a25f', '#b2c17e'))
     mountains((('#86a59a', 185, 40, 4), ('#a3bdbd', 270, 66, 5))); cloud((-60, 300, 95), 2.2, 4); cloud((95, 330, 118), 2.6, 9)
