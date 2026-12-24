@@ -1,13 +1,14 @@
 // The stage: pictures rendered in Blender, with Areeba standing in front of them.
 // One fragment shader draws everything. Each scene comes with a small grey "map" image that holds
 // depth, plants, water, floating things and the grass in front of her, so the picture can move.
-// All positions are pixels of the wide 1920 x 1080 picture. The main and About scenes also have an upright
-// picture for phones, which shows another part of the same place; PIC says which part.
+// All positions are pixels of the wide 1920 x 1080 picture. Every scene also has an upright picture for
+// phones, which shows another part of the same place; PIC says which part, and how low the view sits in it.
 const Stage = (() => {
   const FW = 1920, FH = 1080, FEET = [1691, 995], UNIT = 699 / 600, OCC = [1440, 780, 480, 270];
   const canvas = document.querySelector('#stage canvas'), still = document.querySelector('#stage img');
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
   const FULL = [0, 0, FW, FH], PIC = { s1: { dusk: 's1g', tall: [1060, -560, 830, 1800] }, sa: { tall: [1000, -640, 900, 1953] } };
+  for (let i = 2; i < 10; i++) PIC['s' + i] = { tall: [1000, -640, 900, 1953], low: .6 };
   // Light on her: [lit side], [shaded side] for each scene.
   const LIGHT = {
     s1: [[1.05, 1.02, .95], [.92, .97, .95]], s1g: [[1.07, .95, .8], [.86, .84, .82]], sa: [[1.03, .88, .72], [.66, .69, .76]], s2: [[1.05, 1.02, .97], [.94, .97, 1.0]], s3: [[1.07, 1.01, .9], [.9, .93, .92]],
@@ -17,7 +18,7 @@ const Stage = (() => {
   let gl, U = {}, W = 0, H = 0, dpr = 1, ready = false, visible = true, upright = false, eye = { s: 1, x: 0, y: 0, r: FULL };
   const tex = {}, state = { cur: null, next: null, want: 's1', t: 0 };
   const aim = [0, 0], look = [0, 0], par = [0, 0], parAim = [0, 0], spot = [0, 0, 1, 0], spotAim = [0, 0, 1, 0];
-  const near = [0, 0, 0], cam = { e: 0, z: 0, x: 0, y: 0 }; let closer = false, nearAim = 0, dusk = 0, dolly = 0, pan = 0, panAim = 0, tall = false, hopAt = -9, nextBlink = 2, onLayout = () => {}, onScene = () => {};
+  const near = [0, 0, 0], cam = { e: 0, z: 0, x: 0, y: 0 }; let closer = false, nearAim = 0, dusk = 0, dolly = 0, hopAt = -9, nextBlink = 2, onLayout = () => {}, onScene = () => {};
 
   const VS = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
   const FS = `precision highp float;
@@ -73,20 +74,18 @@ void main(){
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, mip && two ? gl.LINEAR_MIPMAP_LINEAR : gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); return t;
   }
-  const file = id => id + (upright && (PIC[id] || {}).tall ? 'p' : ''), T = id => tex[file(id)];
+  const file = id => id + (upright ? 'p' : ''), T = id => tex[file(id)];
   const scene = id => { const f = file(id); return tex[f] || (tex[f] = Promise.all([load(`img/film/${f}.webp`), load(`img/film/${f}-a.webp`)]).then(([c, m]) => {
     tex[f] = { c: texture(c, { mip: true }), m: texture(m) };
-    if ((PIC[id] || {}).dusk) load(`img/film/${PIC[id].dusk}${f === id ? '' : 'p'}.webp`).then(g => { tex[f].g = texture(g, { mip: true }); }).catch(() => {});
+    if (PIC[id].dusk) load(`img/film/${PIC[id].dusk}${f === id ? '' : 'p'}.webp`).then(g => { tex[f].g = texture(g, { mip: true }); }).catch(() => {});
   }).catch(() => { delete tex[f]; })); };
   const has = id => T(id) && T(id).c;
 
   // Where the picture sits on the screen: s = screen pixels for one picture pixel, x and y = the picture point in the top left corner.
-  // On an upright screen, scenes without an upright picture start on the things in them and move across to her as you scroll.
-  const panned = w => { const her = Math.min(FW * .982 - w, 1700 - w * .62), a = Math.max(FW * .018, Math.min(her, 1130 - w / 2)); return a + (her - a) * pan; };
   function view(id, rest) {
-    const r = (upright && (PIC[id] || {}).tall) || FULL, v = { r };
-    if (r !== FULL) { v.s = Math.max(W / r[2], H / r[3]) * 1.03; v.x = r[0] + (r[2] - W / v.s) * .6; v.y = id === 's1' ? Math.max(r[1], Math.min(r[1] + r[3] - H / v.s, FEET[1] + (W < 600 ? 115 : 50) - H / v.s)) : r[1] + (r[3] - H / v.s) * .8; }
-    else { v.s = Math.max(W / FW, H / FH) * 1.035; const w = W / v.s, h = H / v.s; v.x = tall ? panned(w) : (FW - w) * (w < FW * .9 ? .92 : .5); v.y = Math.min(FH - h - 8, (FH - h) * .92); if (id === 'sa') v.x = Math.min(v.x, 466); if (H < 520 && !tall) v.y = Math.max(FEET[1] + 15 - h, Math.min(v.y, 330 - 74 / v.s)); }
+    const r = (upright && PIC[id].tall) || FULL, v = { r };
+    if (r !== FULL) { v.s = Math.max(W / r[2], H / r[3]) * 1.03; v.x = r[0] + (r[2] - W / v.s) * .6; v.y = id === 's1' ? Math.max(r[1], Math.min(r[1] + r[3] - H / v.s, FEET[1] + (W < 600 ? 115 : 50) - H / v.s)) : r[1] + (r[3] - H / v.s) * (PIC[id].low || .8); }
+    else { v.s = Math.max(W / FW, H / FH) * 1.035; const w = W / v.s, h = H / v.s; v.x = (FW - w) * (w < FW * .9 ? .92 : .5); v.y = Math.min(FH - h - 8, (FH - h) * .92); if (id === 'sa') v.x = Math.min(v.x, 466); if (H < 520) v.y = Math.max(FEET[1] + 15 - h, Math.min(v.y, 330 - 74 / v.s)); }
     if (cam.e > 0 && !rest) { // the opening: closer, with the banner in the middle
       const s = v.s * (1 + cam.z * cam.e), w = W / s, h = H / s, fit = (a, lo, hi) => Math.min(Math.max(a, lo), hi);
       v.x += (fit(cam.x - w / 2, r[0] + 30, r[0] + r[2] - w - 30) - v.x) * cam.e; v.y += (fit(cam.y - h * .5, r[1] + 12, r[1] + r[3] - h - 12) - v.y) * cam.e; v.s = s;
@@ -95,7 +94,7 @@ void main(){
   }
   function layout() {
     W = canvas.clientWidth; H = canvas.clientHeight; if (!W || !H) return;
-    tall = W / H < 1.15; upright = W / H < 1.2; eye = view(state.cur || state.want);
+    upright = W / H < 1.2; eye = view(state.cur || state.want);
     dpr = Math.min(devicePixelRatio || 1, W * H > 1.6e6 ? 1.25 : 1.75) * quality;
     canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
     if (ready) { if (state.cur) scene(state.cur); if (state.next && !has(state.next)) state.next = null; } else { const r = eye.r, k = eye.s; still.style.cssText = `inset:auto;object-fit:fill;left:${(r[0] - eye.x) * k}px;top:${(r[1] - eye.y) * k}px;width:${r[2] * k}px;height:${r[3] * k}px`; }
@@ -117,7 +116,6 @@ void main(){
     if (!has(state.cur)) return;
     const c = calm.matches; let moved = cam.e > 0 || closer; closer = cam.e > 0; const k = c ? 1 : Math.min(1, dt * 9), j = c ? 1 : Math.min(1, dt * 3.2);
     for (const i of [0, 1]) { look[i] += (aim[i] - look[i]) * k; par[i] += (parAim[i] - par[i]) * j; }
-    if (tall && Math.abs(panAim - pan) > .0005) { pan += (panAim - pan) * (c ? 1 : Math.min(1, dt * 6)); if (!upright || !(PIC[state.cur] || {}).tall) moved = true; }
     near[2] += (nearAim - near[2]) * (c ? 1 : Math.min(1, dt * 5)); if (Math.abs(nearAim - near[2]) < .002) near[2] = nearAim;
     if (spotAim[3] && !spot[3]) { spot[0] = spotAim[0]; spot[1] = spotAim[1]; spot[2] = spotAim[2]; }
     for (let i = 0; i < 4; i++) spot[i] += (spotAim[i] - spot[i]) * (c ? 1 : Math.min(1, dt * 11)); if (!spotAim[3] && spot[3] < .01) spot[3] = 0;
@@ -128,7 +126,7 @@ void main(){
     const happy = on ? ease(.05, .17, w) * (1 - ease(1.25, 1.4, w)) : 0;
     const hop = on ? -.022 * Math.sin(Math.PI * Math.min(1, w / .18)) * (w < .18) + [.02, .012].reduce((s, a, i) => { const x = (w - .18 - i * .42) / .42; return s + (x > 0 && x < 1 ? a * Math.sin(Math.PI * x) : 0); }, 0) : 0;
     const cur = state.cur, nxt = state.next || cur, A = T(cur), B = T(nxt), e = ease(0, 1, state.t), VA = view(cur), VB = nxt === cur ? VA : view(nxt), mix = (a, b) => a + (b - a) * e;
-    const g = id => (PIC[id] || {}).dusk && T(id).g ? dusk : 0, light = id => { const L = LIGHT[id], d = g(id), M = d && LIGHT[PIC[id].dusk]; return d ? L.map((q, i) => q.map((v, j) => v + (M[i][j] - v) * d)) : L; }, LA = light(cur), LB = light(nxt);
+    const g = id => PIC[id].dusk && T(id).g ? dusk : 0, light = id => { const L = LIGHT[id], d = g(id), M = d && LIGHT[PIC[id].dusk]; return d ? L.map((q, i) => q.map((v, j) => v + (M[i][j] - v) * d)) : L; }, LA = light(cur), LB = light(nxt);
     if (moved || nxt !== cur) { eye = { s: mix(VA.s, VB.s), x: mix(VA.x, VB.x), y: mix(VA.y, VB.y), r: VA.r }; onLayout(); }
     const s = eye.s * dpr, map = (u, v) => gl.uniform4f(u, v.s * dpr, v.x, v.y, 0);
     gl.viewport(0, 0, canvas.width, canvas.height);
@@ -175,7 +173,6 @@ void main(){
     },
     rest() { aim[0] = aim[1] = 0; parAim[0] = parAim[1] = 0; },
     dolly(v) { dolly = v * 14; },
-    pan(v) { panAim = v; if (!ready || !tall) pan = v; },
     spot(x, y, r) { if (x == null) spotAim[3] = 0; else { spotAim[0] = x; spotAim[1] = y; spotAim[2] = r; spotAim[3] = 1; } },
     hop() { const t = performance.now() / 1000; if (t - hopAt > 2.2) hopAt = t; },
     herBox() { if (!W) return { x: 0, y: 0, w: 0, h: 0 }; const [x0, y0] = toScreen(FEET[0] - 150, FEET[1] - 715), [x1, y1] = toScreen(FEET[0] + 150, FEET[1]); return { x: x0, y: y0, w: x1 - x0, h: y1 - y0 }; }

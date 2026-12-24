@@ -1,23 +1,11 @@
-/* The main page (tree and banner) and the About page (bookshop).
-   Lettering: Berkshire Swash for names and signs, Alegreya for reading. Colours come from old paper, ink, leather and chalk. */
-:root { --sign: "Berkshire Swash", "Palatino Linotype", Georgia, serif; --book: "Alegreya", "Palatino Linotype", Georgia, serif; --inkbrown: #38210f; --inksoft: #3a2110; --paper: #e7cd9f; --room: 100vw; }
-.unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-#air { position: fixed; inset: 0; width: 100%; height: 100vh; height: 100lvh; z-index: 5; pointer-events: none; }
-
-/* The top bar is a strip of the same paper */
-.bar { background: url(../img/art/strip.webp) center / 100% 100% no-repeat; box-shadow: none; border-radius: 0; filter: drop-shadow(0 8px 14px rgba(40, 24, 8, .32)); color: var(--inkbrown); padding: 0 16px 0 30px; }
-.mark { font: 400 23px/44px var(--sign); }
-.top nav { font: 500 19px/1 var(--book); } .top nav a { color: var(--inksoft); } .top nav a:hover { color: var(--inkbrown); background: rgba(94, 58, 24, .13); }
-.top nav a[aria-current] { color: var(--inkbrown); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 7px; }
-.top .btn.small { background: #5a3519; border-color: #5a3519; color: #f8e7c4; font: 700 18px/1 var(--book); } .top .btn.small:hover { background: #40240f; border-color: #40240f; }
-.day { display: none; }
-body.looking .top, body.looking .thing, body.looking .hint { opacity: 0; pointer-events: none; }
+/* The places you pass through: the opening banner, the signs, the paper tags, and what opens in the bookshop. */
+body.looking .top, body.looking .thing, body.looking .hint, body.looking .next, body.looking .sign { opacity: 0; pointer-events: none; }
 body.looking #stage img { filter: brightness(.62); }
-body.opening .top { opacity: 0; transform: translateY(-14px); } .top { transition: opacity .7s, transform .7s; }
+body.opening .top { opacity: 0; transform: translateY(-14px); }
 
 /* Sections that are only distance: the scene is the content */
 .place { position: relative; }
-#intro { height: 190vh; } #about { height: 150vh; }
+.place { height: 100vh; } #intro { height: 190vh; }
 .place:not(.here) .boards, .place:not(.here) .thing { visibility: hidden; opacity: 0; }
 
 /* Banner */
@@ -37,6 +25,33 @@ body.opening .top { opacity: 0; transform: translateY(-14px); } .top { transitio
 @keyframes inked { from { opacity: 0; filter: blur(5px); transform: translateY(.06em) rotate(-3deg); } }
 @keyframes sway { from { rotate: -.22deg; } to { rotate: .22deg; } }
 
+/* The paper sign of each place, with its links hanging from it */
+.sign { position: fixed; width: 0; --w: 420px; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity var(--base), visibility var(--base); }
+.here > .sign { opacity: 1; visibility: visible; }
+.here > .sign .sheet { animation: sway 9s ease-in-out infinite alternate, unrollsheet .95s .1s cubic-bezier(.3, .7, .25, 1) both; }
+.here > .sign .roll { animation: unroll .95s .1s cubic-bezier(.3, .7, .25, 1) both; }
+@keyframes unrollsheet { from { clip-path: inset(0 0 66.5% 0); } to { clip-path: inset(0 0 4.1% 0); } }
+@keyframes unroll { from { transform: translateY(calc(var(--w) * .1737)) scaleY(1.5); } to { transform: translateY(calc(var(--w) * .6681)); } }
+.sign .roll { transform: translateY(calc(var(--w) * .6681)); } .sign .sheet { clip-path: inset(0 0 4.1% 0); }
+.here > .sign .ink > *, .here > .sign .ties > * { animation: inked .6s .75s both; } .here > .sign .ties > * { animation-name: tied; animation-delay: .95s; } .here > .sign .ties > * + * { animation-delay: 1.08s; }
+@keyframes tied { from { opacity: 0; transform: translateY(-14px); } }
+.sign .ink { left: 12.5%; right: 12.5%; top: 37.5%; bottom: 10.5%; }
+.sign h2 { font-size: calc(var(--w) * .118); line-height: 1; letter-spacing: -.01em; color: #241206; text-shadow: 0 1px 0 rgba(255, 236, 196, .35); }
+.sign.two h2 { font-size: calc(var(--w) * .098); } #trajectorycoach h2, #mohalla h2 { font-size: calc(var(--w) * .101); white-space: nowrap; }
+.sign .sub { margin-top: .35em; font: 400 clamp(17px, calc(var(--w) * .046), 32px)/1.2 var(--sign); color: #3a1f0c; text-wrap: balance; }
+.sign .meta { margin-top: .5em; font: 500 clamp(15px, calc(var(--w) * .0335), 23px)/1.32 var(--book); color: var(--inkdark); text-wrap: balance; }
+.sign .lead { margin-top: .5em; font-size: clamp(16px, calc(var(--w) * .0385), 26px); line-height: 1.32; }
+.ties { position: absolute; left: 0; right: 0; top: calc(var(--w) * .757); display: flex; justify-content: center; gap: 22px; }
+.ties > * { position: relative; display: inline-flex; align-items: center; gap: 7px; min-height: 44px; margin-top: 14px; padding: 0 18px 0 26px; border: 0; pointer-events: auto; background: var(--paper); color: var(--inkbrown); font: 400 20px/1 var(--sign); text-decoration: none; white-space: nowrap; clip-path: polygon(0 50%, 13px 0, 100% 0, 100% 100%, 13px 100%); transition: background-color var(--base); }
+.ties > *::before { content: ""; position: absolute; left: 12px; top: 50%; width: 7px; height: 7px; margin-top: -3.5px; border-radius: 50%; background: #6b4a26; box-shadow: 0 0 0 2px #b98a4e; }
+.ties > *:hover { background: var(--paper-light); } .ties > *:focus-visible { outline: 3px solid var(--inkbrown); outline-offset: -4px; } .ties svg { width: 16px; height: 16px; }
+.ties { filter: drop-shadow(0 5px 6px rgba(30, 18, 8, .38)); }
+
+/* The way on */
+.next { position: fixed; z-index: 6; left: calc(var(--room) / 2); bottom: 20px; translate: -50% 0; padding: 8px 40px 9px 20px; background: var(--paper); color: var(--inkbrown); font: 400 20px/1.35 var(--sign); text-decoration: none; white-space: nowrap; clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 50%, calc(100% - 16px) 100%, 0 100%); opacity: 0; visibility: hidden; transition: opacity var(--slow), visibility var(--slow), background-color var(--base); }
+.next.here { opacity: 1; visibility: visible; } .next:hover { background: var(--paper-light); }
+.next::after { content: ""; position: absolute; right: 22px; top: 50%; width: 8px; height: 8px; margin-top: -4px; border-radius: 50%; background: #7a4a22; } .next:focus-visible { outline-offset: -4px; }
+
 /* The signpost: the lettering is in the picture, these are the areas you tap */
 .boards a { position: fixed; border-radius: 10px; font-size: 0; pointer-events: auto; transition: opacity var(--base); }
 .boards a:focus-visible { outline: 3px solid #fff; outline-offset: 2px; box-shadow: 0 0 0 6px #38210f; }
@@ -48,6 +63,9 @@ body.opening .top { opacity: 0; transform: translateY(-14px); } .top { transitio
 .thing span { position: absolute; left: 50%; bottom: calc(100% + 6px); translate: -50% 0; padding: 7px 17px 8px; background: var(--paper); color: var(--inkbrown); font: 400 20px/1.25 var(--sign); white-space: nowrap; border-radius: 4px 8px 5px 9px; box-shadow: 0 5px 16px rgba(12, 10, 14, .5), inset 0 0 12px rgba(140, 92, 42, .42); transition: transform var(--base), background-color var(--base); }
 .thing span::after { content: ""; position: absolute; left: 50%; top: 100%; width: 14px; height: 9px; margin-left: -7px; background: #d9bb87; clip-path: polygon(0 0, 100% 0, 50% 100%); }
 .thing[data-open="shelf"] span { bottom: calc(100% + 58px); } .thing[data-open="shelf"] span::after { height: 58px; clip-path: polygon(0 0, 100% 0, 54% 100%, 46% 100%); }
+.thing { color: inherit; text-decoration: none; }
+.thing[data-tag="below"] span { bottom: auto; top: calc(100% + 8px); } .thing[data-tag="below"] span::after { top: auto; bottom: 100%; background: #e3c795; clip-path: polygon(0 100%, 100% 100%, 50% 0); }
+.thing[data-tag="edge"] span { bottom: auto; top: calc(100% - 3px); padding: 3px 9px 4px; font-size: 17px; line-height: 1.1; border-radius: 3px; box-shadow: 0 2px 5px rgba(40, 24, 10, .4), inset 0 0 8px rgba(140, 92, 42, .35); } .thing[data-tag="edge"] span::after { display: none; }
 .thing:hover span, .thing:focus-visible span { transform: translateY(-5px); background: #f4dfb6; }
 .thing:focus-visible { outline: 3px solid #f4dfb6; }
 
@@ -105,15 +123,13 @@ body.opening .top { opacity: 0; transform: translateY(-14px); } .top { transitio
 .post { --pw: min(calc(var(--room) - 60px), calc((100vh - 60px) * .96), 760px); width: var(--pw); aspect-ratio: 1 / 1; background: url(../img/art/env-back.webp) 50% 100% / 100% auto no-repeat; }
 .note { position: absolute; left: 7%; right: 7%; top: 0; height: 80%; padding: 7% 8% 22%; background: url(../img/art/page.webp) center / 100% 100% no-repeat; font-size: clamp(17px, calc(var(--pw) * .0315), 24px); animation: slide .8s .45s cubic-bezier(.2, .8, .25, 1) both; }
 .note h3 { margin-bottom: .4em; } .note a { color: #6e2f22; } .note .mail, .note .links { display: flex; flex-wrap: wrap; align-items: center; gap: 0 18px; }
-.note .mail a { font: 400 1.22em/44px var(--sign); text-underline-offset: 5px; text-decoration-thickness: 2px; } .note .copy { border-color: #a57d4b; color: var(--inkbrown); font: 700 17px/1 var(--book); } .note .copy:hover { border-color: #6e2f22; background: rgba(120, 76, 30, .14); }
-.note .links a { color: #6e2f22; font-size: 1.05em; } .note p + .links { margin-top: .2em; }
+.note .mail a { font: 400 1.22em/44px var(--sign); text-underline-offset: 5px; text-decoration-thickness: 2px; }
+.note .links a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-size: 1.05em; font-weight: 700; text-underline-offset: 5px; } .note .links svg { width: 16px; height: 16px; } .note p + .links { margin-top: .2em; }
 .pocket { position: absolute; left: 0; right: 0; bottom: 0; aspect-ratio: 1500 / 1040; background: url(../img/art/env-front.webp) center / 100% 100% no-repeat; pointer-events: none; }
 @keyframes slide { from { transform: translateY(46%); } }
 
 /* Phones and small upright tablets */
 @media (max-width: 900px) {
-  .bar { padding: 0 12px 0 22px; } .mark { font-size: 21px; } .menu { font: 700 18px/1 var(--book); color: var(--inkbrown); }
-  .top nav { background: url(../img/art/page.webp) center / 100% 100%; border-radius: 6px; box-shadow: none; filter: drop-shadow(0 10px 18px rgba(30, 18, 6, .4)); padding: 16px 14px; font-size: 21px; }
   .hint { font-size: 17px; bottom: 16px; }
 }
 @media (max-width: 760px), (max-height: 520px) {

@@ -1,24 +1,42 @@
-// The main page and the About page: two places instead of two cards.
-// Main: a name on an old paper banner that unrolls from the tree; day turns to evening as you scroll.
-// About: a bookshop; each thing in front of it opens when you tap it.
+// The places you pass through. Each section is one place: a scene, a paper sign, and things that open when you tap them.
+// Main page: her name on an old paper banner that unrolls from the tree; day turns to evening as you scroll.
+// After that, one scroll takes you to the next place.
 const Places = (() => {
   const q = (s, el = document) => el.querySelector(s), qq = (s, el = document) => [...el.querySelectorAll(s)];
-  const intro = q('#intro'), about = q('#about'), banner = q('.banner'), sheet = q('.sheet'), roll = q('.roll'), title = q('.ink h1'), hint = q('.hint'), boards = qq('.boards a'), things = qq('.thing');
-  const calm = Stage.calm, clamp = x => Math.min(1, Math.max(0, x)), ease = (a, b, x) => { x = clamp((x - a) / (b - a)); return x * x * (3 - 2 * x); };
+  const places = qq('.place'), intro = q('#intro'), about = q('#about'), banner = q('.banner'), sheet = q('.sheet'), roll = q('.roll'), title = q('.ink h1'), hint = q('.hint'), next = q('.next'), boards = qq('.boards a'), things = qq('.thing');
+  const calm = Stage.calm, clamp = x => Math.min(1, Math.max(0, x)), ease = (a, b, x) => { x = clamp((x - a) / (b - a)); return x * x * (3 - 2 * x); }, form = () => Stage.upright ? 'tall' : 'wide';
 
-  // Where things are, in pixels of the wide picture: left, top, width, height. "tall" is for the upright pictures.
+  // Where things are, in pixels of the wide picture: left, top, width, height, and where the paper tag goes if not above.
+  // "tall" is for the upright pictures.
   const BOARDS = { wide: [[1204, 420, 232, 72], [1366, 496, 218, 68], [1164, 578, 274, 68], [1366, 650, 206, 66]], tall: [[1151, 292, 274, 84], [1172, 390, 259, 80], [1120, 482, 333, 84], [1177, 576, 248, 82]] };
+  const shelf = (x, y, dx, dy, w, h) => Object.fromEntries(['quiz', 'campus', 'genie', 'fft', 'lpg', 'hen', 'event', 'air', 'git'].map((k, i) => [k, [x + dx * (i % 3) - w / 2, y + dy * Math.floor(i / 3) - h, w, h, 'edge']]));
+  const SHELF = { wide: shelf(1036, 418, 187, 183, 176, 166), tall: shelf(1086, 452, 163, 174, 154, 150) };
   const THINGS = {
-    slate: { wide: [484, 576, 194, 242], tall: [1185, 660, 288, 354] }, book: { wide: [712, 508, 272, 170], tall: [1042, 514, 270, 158] },
-    shelf: { wide: [986, 514, 262, 118], tall: [1292, 368, 254, 104] }, letter: { wide: [1248, 506, 122, 346], tall: [1495, 535, 103, 289] }
+    sa: { slate: { wide: [484, 576, 194, 242], tall: [1185, 660, 288, 354] }, book: { wide: [712, 508, 272, 170], tall: [1042, 514, 270, 158] }, shelf: { wide: [986, 514, 262, 118], tall: [1292, 368, 254, 104] }, letter: { wide: [1248, 506, 122, 346], tall: [1495, 535, 103, 289] } },
+    s2: { 'gb-about': { wide: [1092, 604, 116, 92], tall: [1290, 604, 130, 92] }, 'gb-screens': { wide: [848, 534, 96, 158], tall: [1030, 530, 110, 160] }, 'gb-results': { wide: [1003, 346, 444, 246], tall: [1010, 250, 420, 240] }, 'gb-how': { wide: [1026, 612, 58, 86, 'below'], tall: [1200, 610, 60, 90, 'below'] } },
+    s3: { 'tc-timing': { wide: [932, 556, 74, 130], tall: [1040, 560, 74, 130] }, 'tc-results': { wide: [1014, 496, 204, 204], tall: [1110, 500, 210, 200] }, 'tc-how': { wide: [1276, 500, 124, 122], tall: [1360, 500, 130, 122] }, 'tc-about': { wide: [1282, 624, 112, 70, 'below'], tall: [1365, 624, 120, 60, 'below'] } },
+    s4: { 'tr-about': { wide: [950, 532, 248, 330], tall: [1040, 540, 220, 330] }, 'tr-results': { wide: [890, 120, 250, 300, 'below'], tall: [1010, 60, 260, 290, 'below'] }, 'tr-how': { wide: [1134, 286, 394, 232, 'below'], tall: [1190, 300, 380, 220, 'below'] }, 'tr-screens': { wide: [1300, 100, 200, 100], tall: [1410, 195, 170, 60] } },
+    s5: { 'dm-about': { wide: [890, 350, 330, 270], tall: [1110, 344, 340, 250] }, 'dm-screens': { wide: [1276, 440, 160, 130], tall: [1560, 450, 100, 120] }, 'dm-how': { wide: [960, 680, 510, 100, 'below'], tall: [1140, 670, 520, 100, 'below'] } },
+    s6: Object.fromEntries(Object.keys(SHELF.wide).map(k => [k, { wide: SHELF.wide[k], tall: SHELF.tall[k] }])),
+    s7: { work: { wide: [860, 628, 115, 124], tall: [1060, 620, 120, 130] }, skills: { wide: [1162, 776, 268, 166], tall: [1050, 880, 330, 200] } },
+    s8: { degree: { wide: [1000, 440, 190, 250], tall: [1010, 440, 190, 220] }, film: { wide: [1230, 560, 170, 170], tall: [1280, 540, 160, 160] }, poster: { wide: [800, 540, 170, 150], tall: [1160, 620, 200, 180] } },
+    s9: { email: { wide: [770, 340, 130, 180], tall: [1030, 40, 130, 190] }, linkedin: { wide: [940, 420, 130, 190], tall: [1310, 0, 140, 190] }, github: { wide: [1110, 330, 130, 180], tall: [1060, 480, 140, 190] }, resume: { wide: [1290, 420, 130, 190], tall: [1320, 430, 145, 190] } }
   };
+  // The signs. Wide: middle, width and right limit. Tall: how far down the paper may reach.
+  const SIGNS = {
+    s2: { wide: [390, 660, 800], tall: 200 }, s3: { wide: [400, 660, 860], tall: 380 }, s4: { wide: [400, 660, 860], tall: 20 }, s5: { wide: [380, 660, 860], tall: 330 }, s6: { wide: [430, 640, 900], tall: 190 },
+    s7: { wide: [400, 660, 860], tall: 480 }, s8: { wide: [400, 660, 900], tall: 420 }, s9: { wide: [380, 680, 740], tall: 0 }
+  };
+  const spotOf = b => { const s = b.closest('.place'), t = s && (THINGS[s.dataset.scene] || {})[b.dataset.at || b.dataset.open]; return t && t[form()]; };
   const box = r => { const [x, y] = Stage.toScreen(r[0], r[1]), k = Stage.eye.s; return { x, y, w: r[2] * k, h: r[3] * k }; };
+  const put = (el, b) => Object.assign(el.style, { left: b.x + 'px', top: b.y + 'px', width: b.w + 'px', height: b.h + 'px' });
+  const low = () => q('.bar').getBoundingClientRect().bottom || 70;
 
-  // ---------- the banner
+  // ---------- the banner on the main page
   const DOWEL = .301, END = .959, RATIO = 1192 / 1500;
   let hangs = { x: 0, y: 0, w: 0 }, unrolled = calm.matches ? 1 : 0, opening = null, p = 0;
   function measure() { // where the banner hangs when nothing is moving
-    const v = Stage.view('s1'), W = innerWidth, H = innerHeight, bar = q('.bar').getBoundingClientRect().bottom || 70; let w, x, y;
+    const v = Stage.view('s1'), W = innerWidth, H = innerHeight, bar = low(); let w, x, y;
     if (Stage.upright) { // above her head if there is room, or else beside her and above the signpost
       const top = bar + (H / W > 1.9 ? 30 : 18), over = Math.min(W * 1.03, ((290 - v.y) * v.s - top - 6) / (RATIO * .70)), beside = Math.min((1541 - v.x) * v.s / .93, ((262 - v.y) * v.s - top) / (RATIO * .69));
       w = Math.max(over, beside); x = over >= beside ? (W - w) / 2 : Math.max(0, ((1541 - v.x) * v.s - w * .93) / 2); y = top - DOWEL * RATIO * w; }
@@ -41,7 +59,7 @@ const Places = (() => {
 
   // The opening: close to the banner while it unrolls and the name is written, then the view moves back.
   function prepare() {
-    Stage.layout(); measure(); if (calm.matches || scrollY > 10 || location.hash) { unrolled = 1; banner.classList.add('done'); return; }
+    Stage.layout(); measure(); arrive(); if (calm.matches || scrollY > 10 || location.hash) { unrolled = 1; banner.classList.add('done'); return; }
     const { x, y, w, v } = hangs; opening = { t: 0 }; document.body.classList.add('opening');
     Stage.cam(1, Stage.upright ? .10 : .42, (x + w / 2) / v.s + v.x, (y + w * RATIO * .6) / v.s + v.y); Stage.layout();
   }
@@ -59,66 +77,113 @@ const Places = (() => {
   for (const e of ['wheel', 'touchmove', 'keydown', 'pointerdown']) addEventListener(e, rush, { passive: true });
 
   // ---------- positions
+  function sign(el, tall) { // the paper sign of a place hangs under the top bar
+    const s = q('.sign', el); if (!s) return; const v = Stage.eye, at = SIGNS[el.dataset.scene], W = innerWidth, H = innerHeight, bar = low(), ties = q('.ties', s) ? 62 : 14; let w, x;
+    if (tall) { w = Math.max(262, Math.min(W * .99, 620, ((at.tall - v.y) * v.s - bar - ties - 14) / (RATIO * .70))); x = (W - w) / 2; }
+    else { const [mid, wide, right] = at.wide; w = Math.min(wide * v.s, (H - bar - ties - 40) / (RATIO * .70)); w = Math.min(w, Math.max(300, (right - v.x) * v.s - 12)); x = Math.max((mid - v.x) * v.s - w / 2, 8); }
+    s.style.width = w + 'px'; s.style.setProperty('--w', w + 'px'); s.style.left = x + 'px'; s.style.top = bar + 14 - (DOWEL * RATIO - .035) * w + 'px';
+  }
   function place() {
-    hang(); const tall = Stage.upright ? 'tall' : 'wide', at = Stage.current, still = !Stage.moving;
-    const signs = at === 's1' && still && p < 1.1; intro.classList.toggle('here', signs);
-    if (signs) boards.forEach((a, i) => { const b = box(BOARDS[tall][i]); Object.assign(a.style, { left: b.x + 'px', top: b.y + 'px', width: b.w + 'px', height: b.h + 'px' }); });
-    const shop = at === 'sa' && still; about.classList.toggle('here', shop);
-    if (shop) things.forEach(b => { const r = box(THINGS[b.dataset.open][tall]); Object.assign(b.style, { left: r.x + 'px', top: r.y + 'px', width: r.w + 'px', height: r.h + 'px' }); });
-    const her = Stage.herBox(); document.documentElement.style.setProperty('--room', innerWidth > 900 && !Stage.upright ? Math.min(innerWidth, her.x + her.w * .1) + 'px' : '100vw');
+    hang(); const at = Stage.current, still = !Stage.moving, tall = Stage.upright;
+    for (const el of places) {
+      const here = at === el.dataset.scene && still && (el !== intro || p < 1.1); if (here) { sign(el, tall); qq('.thing', el).forEach(b => { const r = spotOf(b); put(b, box(r)); b.dataset.tag = r[4] || ''; }); if (el === intro) boards.forEach((a, i) => put(a, box(BOARDS[form()][i]))); }
+      el.classList.toggle('here', here);
+    }
+    const her = Stage.herBox(); document.documentElement.style.setProperty('--room', innerWidth > 900 && !tall ? Math.min(innerWidth, her.x + her.w * .1) + 'px' : '100vw');
+    const i = places.findIndex(el => el.dataset.scene === at), to = places[i + 1]; next.classList.toggle('here', i > 0 && still && !trip.on);
+    if (i > 0) { const t = to ? 'Next: ' + to.dataset.name : 'Back to the start'; if (next.textContent !== t) { next.textContent = t; next.href = '#' + (to || intro).id; } }
+    if (wanted && still && !trip.on && places[i] === wanted.el) { const w = wanted; wanted = null; if (w.open) setTimeout(() => show(w.open), 60); }
   }
-  function tick() { p = scrollY / innerHeight; Stage.dusk(ease(.06, .86, p)); hint.classList.toggle('gone', p > .12); place(); }
-  const glow = (el, r) => { const on = () => { const b = r(); Stage.spot(b[0] + b[2] / 2, b[1] + b[3] / 2, Math.max(b[2], b[3]) * .8); }; el.addEventListener('pointerenter', on); el.addEventListener('focus', on); for (const e of ['pointerleave', 'blur']) el.addEventListener(e, () => Stage.spot()); };
-  boards.forEach((a, i) => glow(a, () => BOARDS[Stage.upright ? 'tall' : 'wide'][i])); things.forEach(b => glow(b, () => THINGS[b.dataset.open][Stage.upright ? 'tall' : 'wide']));
+  function tick() {
+    p = scrollY / innerHeight; Stage.dusk(ease(.06, .86, p)); hint.classList.toggle('gone', p > .12);
+    let i = trip.to ? places.indexOf(trip.to) : 0; if (!trip.to) places.forEach((el, k) => { if (el.offsetTop <= scrollY + innerHeight * .55) i = k; });
+    const el = places[i], id = el.dataset.scene, r = el.getBoundingClientRect(); Stage.want(id); for (const k of [i + 1, i - 1]) if (places[k]) Stage.preload(places[k].dataset.scene);
+    Stage.dolly(Math.max(-1, Math.min(1, (innerHeight / 2 - r.top) / Math.max(1, r.height) * 2 - 1)));
+    qq('#nav [href^="#"]').forEach(a => { (a.dataset.for || a.hash.slice(1)).split(' ').includes(el.id) ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); });
+    place();
+  }
+  const glow = (el, r) => { const on = () => { const b = r(); if (b) Stage.spot(b[0] + b[2] / 2, b[1] + b[3] / 2, Math.max(b[2], b[3]) * .8); }; el.addEventListener('pointerenter', on); el.addEventListener('focus', on); for (const e of ['pointerleave', 'blur']) el.addEventListener(e, () => Stage.spot()); };
+  boards.forEach((a, i) => glow(a, () => BOARDS[form()][i])); things.forEach(b => glow(b, () => spotOf(b)));
 
-  // ---------- going to the bookshop: slow enough to see the day end
-  let trip = 0;
-  function travel(to) {
-    const from = scrollY, len = Math.abs(to - from), root = document.documentElement, ms = calm.matches ? 0 : from < innerHeight && len > innerHeight ? 3400 : Math.min(1400, 500 + len * .5), id = ++trip, t0 = performance.now();
-    if (!ms) { root.style.scrollBehavior = 'auto'; scrollTo(0, to); root.style.scrollBehavior = ''; return; }
-    (function step(now) { if (id !== trip) { root.style.scrollBehavior = ''; return; } root.style.scrollBehavior = 'auto'; const x = clamp((now - t0) / ms); scrollTo(0, from + (to - from) * (x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2)); if (x < 1) requestAnimationFrame(step); else root.style.scrollBehavior = ''; })(t0);
+  // ---------- going from place to place
+  const trip = { id: 0, on: false, to: null }; let wanted = null, touching = false, idle = 0, base = 0;
+  function travel(el, quick) {
+    const from = scrollY, to = el.offsetTop, len = Math.abs(to - from), root = document.documentElement, i = places.indexOf(el), night = from < innerHeight && i === 1; // from the tree to the bookshop: slow enough to see the day end
+    const ms = calm.matches || quick ? 0 : night ? 3400 : Math.min(i === 0 && from < innerHeight * 2 ? 1800 : 900, 420 + len * .4), id = ++trip.id, t0 = performance.now();
+    trip.to = night || (i === 0 && from < innerHeight * 2) ? null : el; trip.on = true; root.style.scrollBehavior = 'auto';
+    const done = () => { root.style.scrollBehavior = ''; trip.on = false; trip.to = null; base = scrollY; tick(); };
+    if (!ms) { scrollTo(0, to); done(); return; }
+    tick();
+    (function step(now) { if (id !== trip.id) return; const x = clamp((now - t0) / ms); scrollTo(0, from + (to - from) * (x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2)); if (x < 1) requestAnimationFrame(step); else done(); })(t0);
   }
-  for (const e of ['wheel', 'touchstart']) addEventListener(e, () => { trip++; }, { passive: true });
+  const stop = () => { if (trip.on) { trip.id++; trip.on = false; trip.to = null; document.documentElement.style.scrollBehavior = ''; base = scrollY; later(); } };
+  addEventListener('wheel', stop, { passive: true }); addEventListener('touchstart', () => { touching = true; stop(); }, { passive: true });
+  for (const e of ['touchend', 'touchcancel']) addEventListener(e, () => { touching = false; later(); }, { passive: true });
+
+  // When scrolling stops between two places, carry on to the one you were heading for.
+  const later = () => { clearTimeout(idle); idle = setTimeout(settle, 140); };
+  function settle() {
+    if (trip.on || touching || document.body.classList.contains('looking') || opening) return;
+    const y = scrollY, down = y >= base; let i = 0; places.forEach((el, k) => { if (el.offsetTop <= y + 1) i = k; });
+    const a = places[i].offsetTop, b = places[i + 1] ? places[i + 1].offsetTop : a, f = b > a ? (y - a) / (b - a) : 0;
+    if (Math.abs(y - a) < 3) { base = y; return; }
+    if (i === 0) { if (down ? p > 1.02 : p > 1.2) travel(places[down ? 1 : 0]); else base = y; return; } // the day on the main page is yours to scroll
+    travel(places[down ? (f > .03 && places[i + 1] ? i + 1 : i) : f < .97 ? i : i + 1]);
+  }
+  addEventListener('scroll', () => { if (!trip.on) later(); }, { passive: true });
+
+  // Links to a place, or to something that opens in one
+  const home = d => { const b = q(`.thing[data-open="${d.id}"]`); return b && { el: b.closest('.place'), open: b }; };
+  function go(hash, quick) {
+    const el = hash.length > 1 && document.getElementById(hash.slice(1)); if (!el) return false; const to = el.matches('dialog') ? home(el) : { el: el.closest('.place') }; if (!to || !to.el) return false;
+    wanted = to.open ? to : null; travel(to.el, quick); try { history.replaceState(null, '', to.el === intro ? location.pathname + location.search : hash); } catch { /* not allowed inside some frames */ }
+    return true;
+  }
+  const arrive = () => { if (location.hash) go(location.hash, true); };
   document.addEventListener('click', e => {
-    const a = e.target.closest('a[href="#about"],a[href="#intro"]'); if (!a || e.metaKey || e.ctrlKey) return;
-    e.preventDefault(); travel(a.hash === '#about' ? about.offsetTop : 0); try { history.replaceState(null, '', a.hash === '#about' ? '#about' : location.pathname + location.search); } catch { /* not allowed inside some frames */ }
+    const a = e.target.closest('a[href^="#"]:not(.skip)'); if (!a || e.metaKey || e.ctrlKey) return; e.preventDefault();
+    const d = a.closest('dialog'); if (d) hide(d, () => go(a.hash)); else go(a.hash);
   });
 
   // ---------- the things that open
   let shown = null;
   function show(b) {
-    const d = q('#' + b.dataset.open), r = THINGS[b.dataset.open][Stage.upright ? 'tall' : 'wide'], s = box(r), room = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--room')) || innerWidth;
+    const d = q('#' + b.dataset.open), r = spotOf(b), s = r ? box(r) : (({ left: x, top: y, width: w, height: h }) => ({ x, y, w, h }))(b.getBoundingClientRect()), room = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--room')) || innerWidth;
+    if (d.id === 'piece') api.onPiece(b.dataset.at);
     d.style.setProperty('--x', s.x + s.w / 2 - (Stage.upright || innerWidth <= 900 ? innerWidth : room) / 2 + 'px'); d.style.setProperty('--y', s.y + s.h / 2 - innerHeight / 2 + 'px'); d.classList.remove('out');
-    Stage.spot(); Stage.near(1, r[0] + r[2] / 2, r[1] + r[3] / 2); Stage.point(room / 2, innerHeight * .55); document.body.classList.add('looking'); d.showModal(); d.scrollTop = 0; shown = b;
+    const e = Stage.eye; Stage.spot(); Stage.near(1, (s.x + s.w / 2) / e.s + e.x, (s.y + s.h / 2) / e.s + e.y); Stage.point(room / 2, innerHeight * .55); document.body.classList.add('looking'); d.showModal(); d.scrollTop = 0; shown = b;
   }
   function hide(d, then) {
     if (!d.open || d.classList.contains('out')) return; d.classList.add('out'); document.body.classList.remove('looking'); Stage.near(0);
     setTimeout(() => { d.classList.remove('out'); d.close(); if (then) then(); else if (shown) shown.focus({ preventScroll: true }); Stage.spot(); }, calm.matches ? 0 : 280);
   }
-  things.forEach(b => b.addEventListener('click', () => show(b)));
+  qq('button[data-open]').forEach(b => b.addEventListener('click', () => show(b)));
   qq('dialog.opened').forEach(d => {
     d.addEventListener('cancel', e => { e.preventDefault(); hide(d); });
-    d.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (a) { e.preventDefault(); hide(d, () => q(a.hash).scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth' })); } else if (e.target === d || e.target.closest('.shut')) hide(d); });
+    d.addEventListener('click', e => { if (e.target === d || e.target.closest('.shut')) hide(d); });
   });
 
-  // ---------- leaves in the air: a few by day, more in the evening, and a gust when one place becomes the other
-  const air = q('#air'), ctx = air.getContext('2d'), leaves = [], GREEN = ['#7fa44e', '#a5c26a', '#5f8a40'], GOLD = ['#c99b56', '#a06f3c', '#e0bd7f', '#b98247'];
-  const shape = new Path2D('M-1 0C-.6-.5.2-.62 1 0 .2.62-.6.5-1 0Z'), rib = new Path2D('M-1.25 0Q0 .06.85 0'); let k = 1, going = false, was = false, last = 0;
+  // ---------- leaves in the air: a few by day, more in the evening, blossom in spring, and a gust when the day ends
+  const AIR = { sa: [8, 'GOLD'], s2: [2, 'GREEN'], s3: [3, 'GREEN'], s6: [6, 'GOLD'], s7: [15, 'GOLD'], s8: [13, 'PINK'] };
+  const INKS = { GREEN: ['#7fa44e', '#a5c26a', '#5f8a40'], GOLD: ['#c99b56', '#a06f3c', '#e0bd7f', '#b98247'], PINK: ['#e6bfc6', '#d9a5b0', '#f0d6d6', '#cf98a4'] };
+  const air = q('#air'), ctx = air.getContext('2d'), leaves = [];
+  const shape = new Path2D('M-1 0C-.6-.5.2-.62 1 0 .2.62-.6.5-1 0Z'), petal = new Path2D('M-1 0C-.7-.8.5-.9.8-.25L.62 0 .8.25C.5.9-.7.8-1 0Z'), rib = new Path2D('M-1.25 0Q0 .06.85 0'); let k = 1, going = false, was = false, last = 0;
   const size = () => { k = Math.min(devicePixelRatio || 1, 1.5); air.width = innerWidth * k; air.height = innerHeight * k; };
-  const leaf = (gust, gold) => { const s = (6 + Math.random() * 9) * Math.min(1.25, innerWidth / 1100 + .35); return { x: gust ? -40 - Math.random() * innerWidth * .7 : Math.random() * innerWidth * 1.1 - innerWidth * .2, y: gust ? Math.random() * innerHeight * 1.1 - 60 : -30 - Math.random() * 60, s, vx: gust ? innerWidth * (.75 + Math.random() * .5) : 12 + Math.random() * 26, vy: gust ? 40 + Math.random() * 160 : 26 + Math.random() * 30, a: Math.random() * 6, va: (Math.random() - .5) * (gust ? 9 : 2.2), f: Math.random() * 6, vf: 1 + Math.random() * (gust ? 6 : 2), c: (gold ? GOLD : GREEN)[Math.floor(Math.random() * (gold ? 4 : 3))] }; };
+  const leaf = (gust, ink) => { const pink = ink === 'PINK', s = (pink ? 4 + Math.random() * 5 : 6 + Math.random() * 9) * Math.min(1.25, innerWidth / 1100 + .35), set = INKS[ink]; return { pink, x: gust ? -40 - Math.random() * innerWidth * .7 : Math.random() * innerWidth * 1.1 - innerWidth * .2, y: gust ? Math.random() * innerHeight * 1.1 - 60 : -30 - Math.random() * 60, s, vx: gust ? innerWidth * (.75 + Math.random() * .5) : 12 + Math.random() * 26, vy: gust ? 40 + Math.random() * 160 : 26 + Math.random() * 30, a: Math.random() * 6, va: (Math.random() - .5) * (gust ? 9 : 2.2), f: Math.random() * 6, vf: 1 + Math.random() * (gust ? 6 : 2), c: set[Math.floor(Math.random() * set.length)] }; };
   function blow(now) {
-    const dt = Math.min(.05, (now - last) / 1000 || .016); last = now; const at = Stage.current, d = Stage.evening, m = Stage.moving && Stage.between('s1', 'sa');
-    if (m && !was) for (let i = 0; i < Math.min(80, innerWidth / 16); i++) leaves.push(leaf(true, true)); was = m;
-    const want = at === 's1' ? 3 + d * 13 : at === 'sa' ? 8 : 0; if (!document.body.classList.contains('looking') && leaves.length < want && Math.random() < dt * 2.4) leaves.push(leaf(false, at === 'sa' || Math.random() < d * 1.4));
+    const dt = Math.min(.05, (now - last) / 1000 || .016); last = now; const at = Stage.current, d = Stage.evening, m = Stage.moving && Stage.between('s1', 'sa'), [many, ink] = at === 's1' ? [3 + d * 13, Math.random() < d * 1.4 ? 'GOLD' : 'GREEN'] : AIR[at] || [0];
+    if (m && !was) for (let i = 0; i < Math.min(80, innerWidth / 16); i++) leaves.push(leaf(true, 'GOLD')); was = m;
+    if (!document.body.classList.contains('looking') && leaves.length < many && Math.random() < dt * 2.4) leaves.push(leaf(false, ink));
     ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, air.width, air.height);
     for (let i = leaves.length; i--;) {
       const l = leaves[i]; l.f += l.vf * dt; l.a += l.va * dt; l.x += (l.vx + Math.sin(l.f) * 22) * dt; l.y += (l.vy + Math.cos(l.f * .8) * 14) * dt; if (l.y > innerHeight + 40 || l.x > innerWidth + 60) { leaves.splice(i, 1); continue; }
-      const c = Math.cos(l.a) * l.s * k, s = Math.sin(l.a) * l.s * k, f = .25 + .75 * Math.abs(Math.cos(l.f)); ctx.setTransform(c, s, -s * f, c * f, l.x * k, l.y * k); ctx.fillStyle = l.c; ctx.fill(shape); ctx.strokeStyle = 'rgba(70,44,20,.35)'; ctx.lineWidth = .07; ctx.stroke(rib);
+      const c = Math.cos(l.a) * l.s * k, s = Math.sin(l.a) * l.s * k, f = .25 + .75 * Math.abs(Math.cos(l.f)); ctx.setTransform(c, s, -s * f, c * f, l.x * k, l.y * k); ctx.fillStyle = l.c; ctx.fill(l.pink ? petal : shape); if (!l.pink) { ctx.strokeStyle = 'rgba(70,44,20,.35)'; ctx.lineWidth = .07; ctx.stroke(rib); }
     }
-    if (!document.hidden && (leaves.length || at === 's1' || at === 'sa' || Stage.moving)) requestAnimationFrame(blow); else { going = false; ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, air.width, air.height); }
+    if (!document.hidden && (leaves.length || many || Stage.moving)) requestAnimationFrame(blow); else { going = false; ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, air.width, air.height); }
   }
   const wind = () => { if (!going && !calm.matches && !document.hidden) { going = true; last = performance.now(); requestAnimationFrame(blow); } };
-  size(); addEventListener('resize', () => { size(); measure(); place(); }); document.addEventListener('visibilitychange', wind);
+  size(); addEventListener('resize', () => { size(); measure(); place(); if (!trip.on) later(); }); document.addEventListener('visibilitychange', wind);
 
-  return { prepare, open, place, tick, wind, skip() { if (opening) finish(); else { unrolled = 1; banner.classList.add('done'); } measure(); place(); } };
+  const api = { prepare, open, place, tick, wind, onPiece() {}, skip() { if (opening) finish(); else { unrolled = 1; banner.classList.add('done'); } measure(); place(); } };
+  return api;
 })();
