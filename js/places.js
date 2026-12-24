@@ -154,7 +154,7 @@ const Places = (() => {
     if (trip.on || touching || document.body.classList.contains('looking') || opening) return;
     const y = scrollY, down = y >= base; let i = 0; places.forEach((el, k) => { if (el.offsetTop <= y + 1) i = k; });
     const a = places[i].offsetTop, b = places[i + 1] ? places[i + 1].offsetTop : a, f = b > a ? (y - a) / (b - a) : 0;
-    if (Math.abs(y - a) < 3) { base = y; return; }
+    if (places.some((el, k) => k && Math.abs(y - el.offsetTop) < 8) || y < 3) { base = y; return; } // phones can be off by a pixel or two
     if (i === 0) { if (down ? p > 1.02 : p > 1.2) travel(places[down ? 1 : 0]); else base = y; return; } // the day on the main page is yours to scroll
     travel(places[down ? (f > .03 && places[i + 1] ? i + 1 : i) : f < .97 ? i : i + 1]);
   }
