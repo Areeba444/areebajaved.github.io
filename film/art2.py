@@ -86,11 +86,12 @@ def tray():
         for s in (-1, 1): box((.05, .05, .012), (s*.857, .557, .106), BRASS(), .003, col=c); box((.05, .05, .012), (s*.857, -.557, .106), BRASS(), .003, col=c)
     flat(b, 'tray', 1800, 1240, 1.82, amb=.45)
 def clapboard(part):
-    k, w = PAINT('#2f4a50', .7), PAINT('#eee3cb', .6)
     def stick(c, y, sg):
+        k, w = PAINT('#2f4a50', .7), PAINT('#eee3cb', .6)
         box((1.62, .15, .05), (0, y, .02), w, .008, col=c)
         for i in range(6): x = -.70+i*.27; o = prism([(x-.045*sg-.02, -.074), (x+.075-.045*sg-.0, -.074), (x+.075+.045*sg+.02, .074), (x+.045*sg-.0, .074)][::-1], .004, k, c, 0); o.rotation_euler = (-math.pi/2, 0, 0); o.location = (0, y, .048)
     def b(c):
+        k, w = PAINT('#2f4a50', .7), PAINT('#eee3cb', .6)
         if part == 'arm': stick(c, 0, 1); cyl(.028, .02, (-.76, 0, .045), BRASS(), .006, n=28, col=c)
         else: box((1.62, .92, .04), (0, -.10, 0), k, .012, col=c); stick(c, .42, -1); [box((1.50, .006, .004), (0, y, .022), w, 0, col=c) for y in (.10, -.18)]; [cyl(.016, .012, (sx*.76, -.51, .02), BRASS(), .004, n=20, col=c) for sx in (-1, 1)]
     flat(b, 'clap-'+part, 1800, 1200 if part == 'board' else 220, 1.75, cz=-.02 if part == 'board' else 0, amb=.5)
@@ -118,7 +119,7 @@ def solo(name, build, z, scale, rz=0):
     reset(); c = bpy.data.collections.new('solo'); build(c); put(c, (0, 0, 0), rz); sun('#ffe6c6', 2.9, 44, -44, 8); area((2.4, -2.5, 1.5), (0, 0, z), 26, 2, '#dfe9ee'); cm = bpy.data.cameras.new('cam'); cm.type = 'ORTHO'; cm.ortho_scale = scale; o = link(bpy.data.objects.new('cam', cm)); o.location = (0, -6, z+1.7); o.rotation_euler = (Vector(o.location)-Vector((0, 0, z))).to_track_quat('Z', 'Y').to_euler(); bpy.context.scene.camera = o
     wd = bpy.data.worlds.new('w'); bpy.context.scene.world = wd; wd.use_nodes = True; wd.node_tree.nodes['Background'].inputs[0].default_value = rgba('#fff4e2'); wd.node_tree.nodes['Background'].inputs[1].default_value = .6; render(f'{HERE}/out/solo-{name}.png', 640, 640, 32, True, .2)
 SOLO = {'quiz': (quiz, .14, .40, .1), 'campus': (satchel, .11, .40, .25), 'genie': (genie, .10, .42, .25), 'fft': (abacus, .12, .36, .2), 'lpg': (gascyl, .13, .36, 0), 'hen': (hen, .15, .42, -.2), 'event': (clock, .13, .34, .15), 'air': (toyplane, .11, .44, .95), 'git': (branches, .12, .34, .2),
-    'owl': (owl, .17, .50, .3), 'glass': (hourglass, .17, .44, 0), 'drill': (drill, .11, .36, .35), 'tin': (tin, .05, .28, .2), 'kite': (lambda c: kite(c), -.05, 1.5, 0), 'cart': (cart, 1.0, 2.6, -.2), 'tea': (tea, .09, .40, .3), 'stamp': (stamp, .08, .30, 0)}
+    'owl': (owl, .17, .50, .3), 'glass': (hourglass, .17, .44, 0), 'drill': (drill, .11, .36, .35), 'tin': (tin, .05, .28, .2), 'kite': (lambda c: kite(c), -.05, 1.5, 0), 'cart': (cart, 1.0, 2.6, -.2), 'tea': (tea, .09, .40, .3), 'stamp': (stamp, .08, .30, 0), 'horn': (megaphone, .13, .52, .5)}
 JOBS = {'monitor': monitor, 'case': case, 'balloon-blue': lambda: bigballoon('blue', '#5f8f98', '#efe0c2'), 'balloon-rose': lambda: bigballoon('rose', '#c98f86', '#efe0c2'), 'balloon-gold': lambda: bigballoon('gold', '#d3a867', '#efe0c2'), 'cubby': cubby, 'window': window, 'shutter': shutter, 'charpai': charpai_top, 'truck': truck, 'tray': tray, 'clap-board': lambda: clapboard('board'), 'clap-arm': lambda: clapboard('arm'), 'map': mapp, 'frame': frame, 'ribbon': ribbon}
 if __name__ == '__main__':
     for n in sys.argv[1:] or [*JOBS, *('solo-'+k for k in SOLO)]:

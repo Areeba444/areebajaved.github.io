@@ -14,8 +14,8 @@ const Places = (() => {
   // After the box: where its paper tag goes ("below", or "edge" for the shelf; above if empty), then how far to move the tag right and down.
   const THINGS = {
     sa: { slate: { wide: [484, 576, 194, 242], tall: [1185, 660, 288, 354] }, book: { wide: [712, 508, 272, 170], tall: [1042, 514, 270, 158] }, shelf: { wide: [986, 514, 262, 118], tall: [1292, 368, 254, 104] }, letter: { wide: [1248, 506, 122, 346], tall: [1495, 535, 103, 289] } },
-    s2: { 'gb-about': { wide: [1092, 604, 116, 92], tall: [1345, 605, 118, 110] }, 'gb-screens': { wide: [848, 534, 96, 158], tall: [1065, 540, 100, 175] }, 'gb-results': { wide: [1003, 346, 444, 246], tall: [1020, 330, 440, 200] }, 'gb-how': { wide: [1026, 612, 58, 86, 'below'], tall: [1272, 630, 60, 92, 'below'] } },
-    s3: { 'tc-timing': { wide: [932, 556, 74, 130], tall: [1040, 558, 70, 132, 'below'] }, 'tc-results': { wide: [1014, 496, 204, 204], tall: [1115, 495, 205, 205, '', -20] }, 'tc-how': { wide: [1276, 500, 124, 122], tall: [1370, 500, 115, 120, '', 25] }, 'tc-about': { wide: [1282, 624, 112, 70, 'below'], tall: [1365, 622, 112, 72, 'below', 0, 62] } },
+    s2: { 'gb-about': { wide: [1092, 604, 116, 92], tall: [1345, 605, 118, 110] }, 'gb-screens': { wide: [848, 534, 96, 158, 'below', -38], tall: [1065, 540, 100, 175] }, 'gb-results': { wide: [1003, 346, 444, 246], tall: [1020, 330, 440, 200] }, 'gb-how': { wide: [1026, 612, 58, 86, 'below'], tall: [1272, 630, 60, 92, 'below'] } },
+    s3: { 'tc-timing': { wide: [932, 556, 74, 130], tall: [1040, 558, 70, 132, 'below'] }, 'tc-results': { wide: [1014, 496, 204, 204], tall: [1115, 495, 205, 205, '', -20] }, 'tc-how': { wide: [1276, 500, 124, 122], tall: [1370, 500, 115, 120, '', 25] }, 'tc-about': { wide: [1282, 624, 112, 70, 'below'], tall: [1365, 622, 112, 72, 'below', 0, 46] } },
     s4: { 'tr-about': { wide: [765, 535, 440, 400, '', -140, 155], tall: [1030, 535, 430, 425, '', 110, 245] }, 'tr-results': { wide: [890, 120, 250, 300, 'below'], tall: [1010, 60, 235, 290, 'below'] }, 'tr-how': { wide: [1134, 286, 394, 232, 'below', -70], tall: [1194, 298, 352, 217, 'below'] }, 'tr-screens': { wide: [1366, 500, 168, 66, 'below'], tall: [1410, 195, 160, 55, 'below', 60] } },
     s5: { 'dm-about': { wide: [890, 350, 330, 390], tall: [1107, 345, 345, 340] }, 'dm-screens': { wide: [1276, 440, 160, 130], tall: [1555, 445, 95, 125, 'below'] }, 'dm-how': { wide: [960, 680, 510, 100, 'below'], tall: [1130, 690, 430, 75, 'below'] } },
     s6: Object.fromEntries(Object.keys(SHELF.wide).map(k => [k, { wide: SHELF.wide[k], tall: SHELF.tall[k] }])),
@@ -23,10 +23,11 @@ const Places = (() => {
     s8: { degree: { wide: [1000, 440, 190, 250], tall: [1018, 540, 170, 330] }, film: { wide: [1230, 560, 170, 170], tall: [1285, 590, 157, 160] }, poster: { wide: [800, 540, 170, 150], tall: [1145, 735, 190, 140, 'below'] } },
     s9: { email: { wide: [765, 345, 140, 190, 'below'], tall: [1120, 118, 133, 187, 'below'] }, linkedin: { wide: [945, 420, 140, 195, 'below'], tall: [1384, 70, 139, 190, 'below'] }, github: { wide: [1113, 333, 140, 190, 'below'], tall: [1151, 403, 141, 184, 'below'] }, resume: { wide: [1289, 415, 140, 195, 'below'], tall: [1412, 353, 148, 187, 'below'] } }
   };
-  // The signs. Wide: middle, width and right limit. Tall: how far down the paper and its links may reach.
+  // The signs. Wide: middle, width and right limit; if that leaves too little room, how far down the paper may reach.
+  // Tall: how far down the paper and its links may reach.
   const SIGNS = {
-    s2: { wide: [390, 660, 800], tall: 230 }, s3: { wide: [400, 660, 860], tall: 390 }, s4: { wide: [400, 660, 860], tall: 110 }, s5: { wide: [380, 660, 860], tall: 250 }, s6: { wide: [430, 640, 900], tall: 185 },
-    s7: { wide: [400, 660, 860], tall: 480 }, s8: { wide: [400, 660, 900], tall: 420 }, s9: { wide: [380, 680, 740], tall: 65 }
+    s2: { wide: [390, 660, 1000], tall: 230 }, s3: { wide: [400, 660, 980], tall: 390 }, s4: { wide: [400, 660, 960], tall: 130 }, s5: { wide: [380, 660, 940], tall: 250 }, s6: { wide: [430, 640, 940], tall: 185 },
+    s7: { wide: [400, 660, 1000], tall: 480 }, s8: { wide: [400, 660, 1000], tall: 420 }, s9: { wide: [380, 680, 740, 340], tall: 65 }
   };
   const spotOf = b => { const s = b.closest('.place'), t = s && (THINGS[s.dataset.scene] || {})[b.dataset.at || b.dataset.open]; return t && t[form()]; };
   const box = r => { const [x, y] = Stage.toScreen(r[0], r[1]), k = Stage.eye.s; return { x, y, w: r[2] * k, h: r[3] * k }; };
@@ -79,14 +80,36 @@ const Places = (() => {
 
   // ---------- positions
   function sign(el, tall) { // the paper sign of a place hangs under the top bar
-    const s = q('.sign', el); if (!s) return; const v = Stage.eye, at = SIGNS[el.dataset.scene], W = innerWidth, H = innerHeight, bar = low(), ties = q('.ties', s) ? 62 : 14; let w, x;
-    if (tall) { w = Math.max(262, Math.min(W * .99, 620, ((at.tall - v.y) * v.s - bar - ties - 14) / (RATIO * .70))); x = (W - w) / 2; }
-    else { const [mid, wide, right] = at.wide; w = Math.min(wide * v.s, (H - bar - ties - 40) / (RATIO * .70)); w = Math.min(w, Math.max(300, (right - v.x) * v.s - 12)); x = Math.max((mid - v.x) * v.s - w / 2, 8); }
-    s.style.width = w + 'px'; s.style.setProperty('--w', w + 'px'); s.style.left = x + 'px'; s.style.top = bar + 14 - (DOWEL * RATIO - .035) * w + 'px';
+    const s = q('.sign', el); if (!s) return; const v = Stage.eye, at = SIGNS[el.dataset.scene], W = innerWidth, H = innerHeight, bar = low(), ties = q('.ties', s) ? 62 : 14, wide = px => (px - bar - 14) / (RATIO * .70); let w, x;
+    if (tall) {
+      w = Math.min(W * .99, 620, wide((at.tall - v.y) * v.s - ties), wide((286 - v.y) * v.s)); /* 286: the top of her scarf */ x = (W - w) / 2;
+      if (W >= 700 && w < 440) { w = at.tall < 150 ? 330 : 380; x = W - w - 6; } else if (w < 262) { w = 262; x = (W - w) / 2; } // on an upright tablet it hangs above her
+    } else {
+      const [mid, full, right, down] = at.wide; w = Math.min(full * v.s, wide(H - ties - 26), (right - v.x) * v.s - 12); if (w < 330) w = Math.max(w, down ? wide((down - v.y) * v.s) : Math.min(300, W * .36, wide(H - ties - 26)));
+      x = Math.max((mid - v.x) * v.s - w / 2, 8);
+    }
+    s.style.left = x + 'px'; s.style.top = bar + 14 - (DOWEL * RATIO - .035) * w + 'px'; if (Math.abs(w - (s.w || 0)) < .5) return;
+    s.w = w; s.style.width = w + 'px'; s.style.setProperty('--w', w + 'px'); s.classList.remove('compact', 'bare'); const ink = q('.ink', s), over = () => [...ink.children].reduce((h, c) => h + c.offsetHeight + parseFloat(getComputedStyle(c).marginTop), 0) > ink.clientHeight + 3;
+    if (over()) { s.classList.add('compact'); if (over()) s.classList.add('bare'); } el.classList.toggle('brief', s.classList.contains('compact'));
+    const about = q('.thing', el), more = about && document.getElementById(about.dataset.open); if (more) more.classList.toggle('brief', el.classList.contains('brief'));
   }
   function tag(b, [x, , w, , at = '', dx = 0, dy = 0]) { // the paper tag of a thing: kept on the screen and clear of her
     const s = b.firstElementChild, k = Stage.eye.s, half = s.offsetWidth / 2, mid = Stage.toScreen(x + w / 2 + dx, 0)[0], right = Stage.toScreen(1606, 0)[0], to = Math.max(half + 8, Math.min(mid, right - half)), off = Math.max(12 - half, Math.min(half - 12, mid - dx * k * .5 - to));
     b.dataset.tag = at; s.style.setProperty('--tx', dx * k + to - mid + 'px'); s.style.setProperty('--ty', dy * k + 'px'); s.style.setProperty('--ax', off + 'px');
+  }
+  // Tags that would cover each other, the top bar, the sign's links or the Next tag move just far enough apart.
+  let apartFor = '';
+  function apart(el) {
+    const e = Stage.eye, key = [el.id, innerWidth, innerHeight, e.s.toFixed(4), document.fonts.status].join(); if (key === apartFor) return; apartFor = key;
+    const bs = qq('.thing', el).filter(b => b.dataset.tag !== 'edge'); bs.forEach(b => { b.style.setProperty('--nx', '0px'); b.style.setProperty('--ny', '0px'); });
+    const R = (n, grow = 0) => { const a = n.getBoundingClientRect(); return { l: a.left - grow, r: a.right + grow, t: a.top - grow, b: a.bottom + grow, x: 0, y: 0 }; }, G = 5, edge = Stage.toScreen(1606, 0)[0];
+    const tags = bs.map(b => R(b.firstElementChild)), walls = [...qq('.ties > *', el), next].map(n => R(n)), bar = low() + 5;
+    const move = (a, x, y) => { a.l += x; a.r += x; a.x += x; a.t += y; a.b += y; a.y += y; }, over = (a, b) => [Math.min(a.r, b.r) - Math.max(a.l, b.l) + G, Math.min(a.b, b.b) - Math.max(a.t, b.t) + G];
+    for (let k = 0; k < 12; k++) {
+      tags.forEach((a, i) => tags.slice(i + 1).forEach(b => { const [x, y] = over(a, b); if (x <= 0 || y <= 0) return; if (x < y) { const d = a.l < b.l ? x / 2 : -x / 2; move(a, -d, 0); move(b, d, 0); } else { const d = a.t < b.t ? y / 2 : -y / 2; move(a, 0, -d); move(b, 0, d); } }));
+      tags.forEach(a => { walls.forEach(w => { const [x, y] = over(a, w); if (x > 0 && y > 0) move(a, 0, a.t + a.b < w.t + w.b ? -y : y); }); if (a.t < bar) move(a, 0, bar - a.t); if (a.r > Math.max(edge, 0) && a.x) move(a, edge - a.r, 0); if (a.l < 6) move(a, 6 - a.l, 0); });
+    }
+    bs.forEach((b, i) => { b.style.setProperty('--nx', tags[i].x.toFixed(1) + 'px'); b.style.setProperty('--ny', tags[i].y.toFixed(1) + 'px'); });
   }
   function place() {
     hang(); const at = Stage.current, still = !Stage.moving, tall = Stage.upright;
@@ -96,7 +119,7 @@ const Places = (() => {
     }
     const her = Stage.herBox(); document.documentElement.style.setProperty('--room', innerWidth > 900 && !tall ? Math.min(innerWidth, her.x + her.w * .1) + 'px' : '100vw');
     const i = places.findIndex(el => el.dataset.scene === at), to = places[i + 1]; next.classList.toggle('here', i > 0 && still && !trip.on);
-    if (i > 0) { const t = to ? 'Next: ' + to.dataset.name : 'Back to the start'; if (next.textContent !== t) { next.textContent = t; next.href = '#' + (to || intro).id; } }
+    if (i > 0) { const t = to ? 'Next: ' + to.dataset.name : 'Back to the start'; if (next.textContent !== t) { next.textContent = t; next.href = '#' + (to || intro).id; } if (still) apart(places[i]); }
     if (wanted && still && !trip.on && places[i] === wanted.el) { const w = wanted; wanted = null; if (w.open) setTimeout(() => show(w.open), 60); }
   }
   function tick() {

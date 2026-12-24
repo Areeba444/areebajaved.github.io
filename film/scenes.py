@@ -73,7 +73,7 @@ def s4(tall=False):  # Travel: suitcases, a signpost and a balloon over the lake
     at(lambda c: signpost(c, [('Paris', 1, -.12), ('London', -1, .15), ('Islamabad', 1, .08), ('Rome', -1, -.12)]), (1.25, 6.2, 0) if not tall else (1.50, 6.5, 0), 0, 1.05)
     X, Y = (.35, 5.3) if not tall else (.60, 5.3); at(lambda c: suitcase(c, .74, .44, .24, '#5d8a84', '#8f6b50'), (X, Y, 0), .16); at(lambda c: suitcase(c, .62, .34, .22, '#d9a99c', '#7d5a48'), (X-.02, Y+.02, .45), -.1); at(lambda c: suitcase(c, .46, .25, .2, '#e6cc9c', '#7d5a48'), (X+.03, Y+.03, .8), .2)
     at(lambda c: suitcase(c, .5, .62, .22, '#8fa7bd', '#4e5f6b'), (-.35, 5.5, 0) if not tall else (.95, 4.15, 0), -.22)
-    for p, a, z in (((1.55, 8, 3.05), -1.1, 2.4), ((-.75, 9.5, 3.2), -.8, 2.0), ((-2.6, 9, 3.0), -.9, 2.0)) if not tall else (((2.5, 8, 2.62), -1.1, 2.4), ((.9, 9.5, 4.6), -.8, 2.0), ((4.0, 9, 4.4), -.9, 2.0)): at(plane, p, a, z)
+    for p, a, z in (((2.30, 8, 1.13), -1.1, 2.4), ((-.75, 9.5, 3.2), -.8, 2.0), ((-2.6, 9, 3.0), -.9, 2.0)) if not tall else (((2.5, 8, 2.62), -1.1, 2.4), ((.9, 9.5, 4.6), -.8, 2.0), ((4.0, 9, 4.4), -.9, 2.0)): at(plane, p, a, z)
     keep = boxout((-.65, .8, 5.1, 5.75)) if not tall else boxout((.15, 1.05, 5.05, 5.6), (.6, 1.3, 3.95, 4.4)); grass(keep=keep); flowers(keep=keep, seed=23)
 def s5(tall=False):  # Digital Mohalla: the lane
     light(('#5f93b0', '#b9ccc9', '#ffc894'), ('#ffb978', 3.4, 17, -38), ('#ecd2b8', 18, 200, .75), .8, .3); valley('flat', ('#8b9e66', '#b1b880')); mountains((('#9db3aa', 185, 46, 3), ('#b7c8c6', 270, 72, 6)))
