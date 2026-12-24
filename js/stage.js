@@ -85,7 +85,7 @@ void main(){
   function view(id, rest) {
     const r = (upright && PIC[id].tall) || FULL, v = { r };
     if (r !== FULL) { v.s = Math.max(W / r[2], H / r[3]) * 1.03; v.x = r[0] + (r[2] - W / v.s) * .6; v.y = id === 's1' ? Math.max(r[1], Math.min(r[1] + r[3] - H / v.s, FEET[1] + (W < 600 ? 115 : 50) - H / v.s)) : r[1] + (r[3] - H / v.s) * (PIC[id].low || .8); }
-    else { v.s = Math.max(W / FW, H / FH) * 1.035; const w = W / v.s, h = H / v.s; v.x = (FW - w) * (w < FW * .9 ? .92 : .5); v.y = Math.min(FH - h - 8, (FH - h) * .92); if (id === 'sa') v.x = Math.min(v.x, 466); if (H < 520) v.y = Math.max(FEET[1] + 15 - h, Math.min(v.y, 330 - 74 / v.s)); }
+    else { v.s = Math.max(W / FW, H / FH) * 1.035; const w = W / v.s, h = H / v.s; v.x = (FW - w) * (w < FW * .9 ? .92 : .5); v.y = Math.min(FH - h - 8, (FH - h) * .92); if (PIC[id].low) v.y = Math.max(0, Math.min(v.y, FEET[1] + 22 - h)); if (id === 'sa') v.x = Math.min(v.x, 466); if (H < 520) v.y = Math.max(FEET[1] + 15 - h, Math.min(v.y, 330 - 74 / v.s)); }
     if (cam.e > 0 && !rest) { // the opening: closer, with the banner in the middle
       const s = v.s * (1 + cam.z * cam.e), w = W / s, h = H / s, fit = (a, lo, hi) => Math.min(Math.max(a, lo), hi);
       v.x += (fit(cam.x - w / 2, r[0] + 30, r[0] + r[2] - w - 30) - v.x) * cam.e; v.y += (fit(cam.y - h * .5, r[1] + 12, r[1] + r[3] - h - 12) - v.y) * cam.e; v.s = s;

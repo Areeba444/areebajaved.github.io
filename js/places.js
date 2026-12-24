@@ -10,22 +10,23 @@ const Places = (() => {
   // "tall" is for the upright pictures.
   const BOARDS = { wide: [[1204, 420, 232, 72], [1366, 496, 218, 68], [1164, 578, 274, 68], [1366, 650, 206, 66]], tall: [[1151, 292, 274, 84], [1172, 390, 259, 80], [1120, 482, 333, 84], [1177, 576, 248, 82]] };
   const shelf = (x, y, dx, dy, w, h) => Object.fromEntries(['quiz', 'campus', 'genie', 'fft', 'lpg', 'hen', 'event', 'air', 'git'].map((k, i) => [k, [x + dx * (i % 3) - w / 2, y + dy * Math.floor(i / 3) - h, w, h, 'edge']]));
-  const SHELF = { wide: shelf(1036, 418, 187, 183, 176, 166), tall: shelf(1086, 452, 163, 174, 154, 150) };
+  const SHELF = { wide: shelf(1036, 418, 187, 183, 176, 166), tall: shelf(1086, 456, 182, 173, 170, 158) };
+  // After the box: where its paper tag goes ("below", or "edge" for the shelf; above if empty), then how far to move the tag right and down.
   const THINGS = {
     sa: { slate: { wide: [484, 576, 194, 242], tall: [1185, 660, 288, 354] }, book: { wide: [712, 508, 272, 170], tall: [1042, 514, 270, 158] }, shelf: { wide: [986, 514, 262, 118], tall: [1292, 368, 254, 104] }, letter: { wide: [1248, 506, 122, 346], tall: [1495, 535, 103, 289] } },
-    s2: { 'gb-about': { wide: [1092, 604, 116, 92], tall: [1290, 604, 130, 92] }, 'gb-screens': { wide: [848, 534, 96, 158], tall: [1030, 530, 110, 160] }, 'gb-results': { wide: [1003, 346, 444, 246], tall: [1010, 250, 420, 240] }, 'gb-how': { wide: [1026, 612, 58, 86, 'below'], tall: [1200, 610, 60, 90, 'below'] } },
-    s3: { 'tc-timing': { wide: [932, 556, 74, 130], tall: [1040, 560, 74, 130] }, 'tc-results': { wide: [1014, 496, 204, 204], tall: [1110, 500, 210, 200] }, 'tc-how': { wide: [1276, 500, 124, 122], tall: [1360, 500, 130, 122] }, 'tc-about': { wide: [1282, 624, 112, 70, 'below'], tall: [1365, 624, 120, 60, 'below'] } },
-    s4: { 'tr-about': { wide: [950, 532, 248, 330], tall: [1040, 540, 220, 330] }, 'tr-results': { wide: [890, 120, 250, 300, 'below'], tall: [1010, 60, 260, 290, 'below'] }, 'tr-how': { wide: [1134, 286, 394, 232, 'below'], tall: [1190, 300, 380, 220, 'below'] }, 'tr-screens': { wide: [1300, 100, 200, 100], tall: [1410, 195, 170, 60] } },
-    s5: { 'dm-about': { wide: [890, 350, 330, 270], tall: [1110, 344, 340, 250] }, 'dm-screens': { wide: [1276, 440, 160, 130], tall: [1560, 450, 100, 120] }, 'dm-how': { wide: [960, 680, 510, 100, 'below'], tall: [1140, 670, 520, 100, 'below'] } },
+    s2: { 'gb-about': { wide: [1092, 604, 116, 92], tall: [1345, 605, 118, 110] }, 'gb-screens': { wide: [848, 534, 96, 158], tall: [1065, 540, 100, 175] }, 'gb-results': { wide: [1003, 346, 444, 246], tall: [1020, 330, 440, 200] }, 'gb-how': { wide: [1026, 612, 58, 86, 'below'], tall: [1272, 630, 60, 92, 'below'] } },
+    s3: { 'tc-timing': { wide: [932, 556, 74, 130], tall: [1040, 558, 70, 132, 'below'] }, 'tc-results': { wide: [1014, 496, 204, 204], tall: [1115, 495, 205, 205, '', -20] }, 'tc-how': { wide: [1276, 500, 124, 122], tall: [1370, 500, 115, 120, '', 25] }, 'tc-about': { wide: [1282, 624, 112, 70, 'below'], tall: [1365, 622, 112, 72, 'below', 0, 62] } },
+    s4: { 'tr-about': { wide: [765, 535, 440, 400, '', -140, 155], tall: [1030, 535, 430, 425, '', 110, 245] }, 'tr-results': { wide: [890, 120, 250, 300, 'below'], tall: [1010, 60, 235, 290, 'below'] }, 'tr-how': { wide: [1134, 286, 394, 232, 'below', -70], tall: [1194, 298, 352, 217, 'below'] }, 'tr-screens': { wide: [1366, 500, 168, 66, 'below'], tall: [1410, 195, 160, 55, 'below', 60] } },
+    s5: { 'dm-about': { wide: [890, 350, 330, 390], tall: [1107, 345, 345, 340] }, 'dm-screens': { wide: [1276, 440, 160, 130], tall: [1555, 445, 95, 125, 'below'] }, 'dm-how': { wide: [960, 680, 510, 100, 'below'], tall: [1130, 690, 430, 75, 'below'] } },
     s6: Object.fromEntries(Object.keys(SHELF.wide).map(k => [k, { wide: SHELF.wide[k], tall: SHELF.tall[k] }])),
-    s7: { work: { wide: [860, 628, 115, 124], tall: [1060, 620, 120, 130] }, skills: { wide: [1162, 776, 268, 166], tall: [1050, 880, 330, 200] } },
-    s8: { degree: { wide: [1000, 440, 190, 250], tall: [1010, 440, 190, 220] }, film: { wide: [1230, 560, 170, 170], tall: [1280, 540, 160, 160] }, poster: { wide: [800, 540, 170, 150], tall: [1160, 620, 200, 180] } },
-    s9: { email: { wide: [770, 340, 130, 180], tall: [1030, 40, 130, 190] }, linkedin: { wide: [940, 420, 130, 190], tall: [1310, 0, 140, 190] }, github: { wide: [1110, 330, 130, 180], tall: [1060, 480, 140, 190] }, resume: { wide: [1290, 420, 130, 190], tall: [1320, 430, 145, 190] } }
+    s7: { work: { wide: [860, 628, 115, 124], tall: [1129, 635, 117, 120] }, skills: { wide: [1162, 776, 268, 166], tall: [1064, 845, 320, 195] } },
+    s8: { degree: { wide: [1000, 440, 190, 250], tall: [1018, 540, 170, 330] }, film: { wide: [1230, 560, 170, 170], tall: [1285, 590, 157, 160] }, poster: { wide: [800, 540, 170, 150], tall: [1145, 735, 190, 140, 'below'] } },
+    s9: { email: { wide: [765, 345, 140, 190, 'below'], tall: [1120, 118, 133, 187, 'below'] }, linkedin: { wide: [945, 420, 140, 195, 'below'], tall: [1384, 70, 139, 190, 'below'] }, github: { wide: [1113, 333, 140, 190, 'below'], tall: [1151, 403, 141, 184, 'below'] }, resume: { wide: [1289, 415, 140, 195, 'below'], tall: [1412, 353, 148, 187, 'below'] } }
   };
-  // The signs. Wide: middle, width and right limit. Tall: how far down the paper may reach.
+  // The signs. Wide: middle, width and right limit. Tall: how far down the paper and its links may reach.
   const SIGNS = {
-    s2: { wide: [390, 660, 800], tall: 200 }, s3: { wide: [400, 660, 860], tall: 380 }, s4: { wide: [400, 660, 860], tall: 20 }, s5: { wide: [380, 660, 860], tall: 330 }, s6: { wide: [430, 640, 900], tall: 190 },
-    s7: { wide: [400, 660, 860], tall: 480 }, s8: { wide: [400, 660, 900], tall: 420 }, s9: { wide: [380, 680, 740], tall: 0 }
+    s2: { wide: [390, 660, 800], tall: 230 }, s3: { wide: [400, 660, 860], tall: 390 }, s4: { wide: [400, 660, 860], tall: 110 }, s5: { wide: [380, 660, 860], tall: 250 }, s6: { wide: [430, 640, 900], tall: 185 },
+    s7: { wide: [400, 660, 860], tall: 480 }, s8: { wide: [400, 660, 900], tall: 420 }, s9: { wide: [380, 680, 740], tall: 65 }
   };
   const spotOf = b => { const s = b.closest('.place'), t = s && (THINGS[s.dataset.scene] || {})[b.dataset.at || b.dataset.open]; return t && t[form()]; };
   const box = r => { const [x, y] = Stage.toScreen(r[0], r[1]), k = Stage.eye.s; return { x, y, w: r[2] * k, h: r[3] * k }; };
@@ -83,10 +84,14 @@ const Places = (() => {
     else { const [mid, wide, right] = at.wide; w = Math.min(wide * v.s, (H - bar - ties - 40) / (RATIO * .70)); w = Math.min(w, Math.max(300, (right - v.x) * v.s - 12)); x = Math.max((mid - v.x) * v.s - w / 2, 8); }
     s.style.width = w + 'px'; s.style.setProperty('--w', w + 'px'); s.style.left = x + 'px'; s.style.top = bar + 14 - (DOWEL * RATIO - .035) * w + 'px';
   }
+  function tag(b, [x, , w, , at = '', dx = 0, dy = 0]) { // the paper tag of a thing: kept on the screen and clear of her
+    const s = b.firstElementChild, k = Stage.eye.s, half = s.offsetWidth / 2, mid = Stage.toScreen(x + w / 2 + dx, 0)[0], right = Stage.toScreen(1606, 0)[0], to = Math.max(half + 8, Math.min(mid, right - half)), off = Math.max(12 - half, Math.min(half - 12, mid - dx * k * .5 - to));
+    b.dataset.tag = at; s.style.setProperty('--tx', dx * k + to - mid + 'px'); s.style.setProperty('--ty', dy * k + 'px'); s.style.setProperty('--ax', off + 'px');
+  }
   function place() {
     hang(); const at = Stage.current, still = !Stage.moving, tall = Stage.upright;
     for (const el of places) {
-      const here = at === el.dataset.scene && still && (el !== intro || p < 1.1); if (here) { sign(el, tall); qq('.thing', el).forEach(b => { const r = spotOf(b); put(b, box(r)); b.dataset.tag = r[4] || ''; }); if (el === intro) boards.forEach((a, i) => put(a, box(BOARDS[form()][i]))); }
+      const here = at === el.dataset.scene && still && (el !== intro || p < 1.1); if (here) { sign(el, tall); qq('.thing', el).forEach(b => { const r = spotOf(b); put(b, box(r)); if (r !== THINGS.sa[b.dataset.open]?.[form()]) tag(b, r); }); if (el === intro) boards.forEach((a, i) => put(a, box(BOARDS[form()][i]))); }
       el.classList.toggle('here', here);
     }
     const her = Stage.herBox(); document.documentElement.style.setProperty('--room', innerWidth > 900 && !tall ? Math.min(innerWidth, her.x + her.w * .1) + 'px' : '100vw');

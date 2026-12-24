@@ -47,7 +47,7 @@ function turn(i, way) {
   shownItem = items.indexOf(li); $('.solo', card).src = $('img', li).getAttribute('src'); cardName.textContent = name(i);
   $('.words', card).replaceChildren(cardName, ...[...li.children].slice(2).map(x => x.cloneNode(true)));
   $$('.turn button', card).forEach(b => { b.textContent = name(shownItem + +b.dataset.step); });
-  card.classList.remove('next', 'back'); if (way) { void card.offsetWidth; card.classList.add(way > 0 ? 'next' : 'back'); }
+  card.classList.remove('fore', 'back'); if (way) { void card.offsetWidth; card.classList.add(way > 0 ? 'fore' : 'back'); }
 }
 $$('.turn button', card).forEach(b => b.addEventListener('click', () => turn(shownItem + +b.dataset.step, +b.dataset.step)));
 Places.onPiece = key => turn(items.findIndex(li => li.dataset.prop === key));
