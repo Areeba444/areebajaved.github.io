@@ -29,10 +29,14 @@ def fallen(kind, n, size, gk, keep=lambda x, y: True, seed=6, pile=.03):
         if not clear(x, y) or not keep(x, y): continue
         o = bpy.data.objects.new('p', q[k % 4].data); o.location = (x, y, GZ(x, y, gk)+pile+.02); o.rotation_euler = (0, 0, r.random()*6); o.scale = (1.4, 1.4, .18); link(o)
 
-def lakeside():
+def turn(deg):
+    """Turns everything built so far a little round the camera, so an upright picture looks down the middle of the place."""
+    M = Matrix.Rotation(math.radians(-deg), 4, 'Z'); bpy.context.view_layer.update()
+    for o in [o for o in bpy.context.scene.objects if o.parent is None]: o.matrix_world = M @ o.matrix_world
+def lakeside(D=0):
     r = random.Random(17)  # tall daisies on the bank
-    for i in range(34): x = r.choice((1.45, 1.8, 2.85))+r.gauss(0, .24); put(daisy(i % 4, r=.05, h=.34), (x, r.uniform(5.5, 6.8), -.02), r.random()*6, r.uniform(.75, 1.35))
-    at(lambda c: dock(c, 6.2, 1.0), (.05, 6.25, .03), -.12); at(rowboat, (2.35, 13.4, -.62), .5, 1.35); at(lamp_post_small, (.66, 6.5, 0), 0)
+    for i in range(34): x = r.choice((1.45, 1.8, 2.85))+D+r.gauss(0, .24); put(daisy(i % 4, r=.05, h=.34), (x, r.uniform(5.5, 6.8), -.02), r.random()*6, r.uniform(.75, 1.35))
+    at(lambda c: dock(c, 6.2, 1.0), (.05+D, 6.25, .03), -.12); at(rowboat, (2.35+D, 13.4, -.62), .5, 1.35); at(lamp_post_small, (.66+D, 6.5, 0), 0)
 def lamp_post_small(c): lamppost(c, 1.35, 2.2)
 def s1():  # opening: the lake in the morning
     light(('#559fd0', '#a9d5e8', '#fde2c6'), ('#ffd6a2', 4.6, 27, -60), ('#d5e2e4', 60, 900, .7)); valley('lake', ('#83a05c', '#b0bf7a')); lake()
@@ -40,37 +44,38 @@ def s1():  # opening: the lake in the morning
     put(tree('blossom', 2, 4.6, 1.15), (4.9, 9.4, -.1), .4, 1.2); trees([(-15, 24, 'green', 1.0), (-22, 27, 'autumn', 1.2), (-10.5, 21, 'olive', .8), (17, 25, 'green', 1.2)], 'lake'); far_trees(['green', 'olive', 'autumn', 'blossom', 'green'])
     lakeside(); keep = boxout((-.62, .68, 6.0, 13))
     grass(keep=keep); flowers(keep=keep)
-def s2():  # GigBid: the sorting desk
+def s2(tall=False):  # GigBid: the sorting desk
     light(('#5fa6d2', '#b4dae6', '#fbe8d0'), ('#ffdcb0', 4.4, 36, -50), ('#dbe7e2', 30, 320, .7)); valley('meadow', ('#86a25f', '#b2c17e'))
     mountains((('#86a59a', 185, 40, 4), ('#a3bdbd', 270, 66, 5))); cloud((-60, 300, 95), 2.2, 4); cloud((95, 330, 118), 2.6, 9)
     trees([(-6.5, 13, 'olive', 1.0), (-11, 19, 'green', 1.2), (6.2, 11.5, 'green', 1.1), (10, 18, 'olive', 1.2), (-2.6, 24, 'blossom', 1.1), (3.2, 27, 'green', 1.2), (-17, 28, 'autumn', 1.3), (17, 28, 'autumn', 1.2)], 'meadow'); far_trees(['green', 'olive', 'green', 'autumn'], 'meadow', 50, 7, (36, 75), (1.0, 1.8), 52)
-    at(cabinet, (.98, 6.35, 0), -.12)
-    at(desk, (.22, 4.75, 0), .14, 1.0); g = Matrix.Rotation(.14, 3, 'Z'); D = lambda x, y, z=.7: tuple(Vector((.22, 4.75, 0))+g @ Vector((x, y, z)))
+    at(cabinet, (.98, 6.35, 0) if not tall else (1.06, 6.5, 0), -.12); O = (.22, 4.75, 0) if not tall else (.77, 4.15, 0)
+    at(desk, O, .14, 1.0); g = Matrix.Rotation(.14, 3, 'Z'); D = lambda x, y, z=.7: tuple(Vector(O)+g @ Vector((x, y, z)))
     at(stamp, D(.02, -.12), 0, 1.15); at(pad, D(-.2, -.13), .3); at(lamp, D(-.42, .1), .2, 1.1); at(pencils, D(.44, .14), 0, 1.1)
     for k in range(6): put(envelope(*ENV[k % 5]), D(.3+.004*(k % 2), -.06, .706+k*.0075), .16+.09*((k % 3)-1), 1, math.pi/2)
-    P = [Vector(p) for p in [(-3.4, 12, 4.4), (-.4, 10.5, 4.0), (2.0, 9.0, 3.4), (1.9, 7.4, 2.6), (.95, 6.4, 2.12)]]; r = random.Random(9)
+    P = [Vector(p) for p in [(-3.4, 12, 4.4), (-.4, 10.5, 4.0), (2.0, 9.0, 3.4), (1.9, 7.4, 2.6), (.95, 6.4, 2.12)]] if not tall else [Vector(p) for p in [(3.4, 12, 6.6), (1.1, 10.5, 5.4), (2.3, 9.2, 4.0), (1.9, 7.8, 3.0), (1.05, 6.5, 2.12)]]; r = random.Random(9)
     for k in range(15):
         t = k/14*(len(P)-1); i = min(int(t), len(P)-2); u = t-i; q = [P[max(0, i-1)], P[i], P[i+1], P[min(len(P)-1, i+2)]]; p = .5*((2*q[1])+(q[2]-q[0])*u+(2*q[0]-5*q[1]+4*q[2]-q[3])*u*u+(3*q[1]-q[0]-3*q[2]+q[3])*u**3)
         put(envelope(*ENV[k % 5]), p, r.uniform(-.5, .5), 1.25, r.uniform(-.5, .5), r.uniform(-.7, .7))
-    keep = boxout((-.35, .8, 4.4, 5.1), (.1, 1.85, 6, 6.8)); grass('meadow', keep=keep); flowers('meadow', keep=keep, seed=11)
-def s3():  # TrajectoryCoach: a quiet desk under a tree, and an owl that waits
+    keep = boxout((-.35, .8, 4.4, 5.1), (.1, 1.85, 6, 6.8)) if not tall else boxout((.15, 1.3, 3.8, 4.5), (.2, 1.95, 6.1, 6.9)); grass('meadow', keep=keep); flowers('meadow', keep=keep, seed=11)
+def s3(tall=False):  # TrajectoryCoach: a quiet desk under a tree, and an owl that waits
     light(('#5fa9c6', '#a6d2da', '#fde3ba'), ('#ffcb85', 5.6, 33, -66), ('#f0e6c6', 16, 200, .8)); valley('meadow', ('#809a58', '#b3bd77')); mountains((('#93aea0', 185, 44, 7), ('#aec4be', 270, 70, 2)))
     put(tree('olive', 3, 5.0, 1.45), (3.1, 7.4, -.1), 2.2, 1.35); trees([(-7, 14, 'green', 1.2), (-12, 21, 'olive', 1.3), (-3.2, 21, 'olive', 1.2), (2.5, 25, 'green', 1.2), (9.5, 17, 'green', 1.3), (-19, 27, 'green', 1.3)], 'meadow'); far_trees(['olive', 'green', 'olive', 'blossom'], 'meadow', 60, 9, (34, 78), (1.0, 1.9), 52)
-    a = -.1; O = Vector((.56, 4.95, 0)); g = Matrix.Rotation(a, 3, 'Z'); D = lambda x, y, z=.7: tuple(O+g @ Vector((x, y, z)))
-    at(lambda c: desk(c, 1.5, .66), O, a); at(computer, D(-.12, .06), a+.06, 1.12); at(lambda c: books(c, 4, 2), D(.53, .06), a, 1.0); at(owl, D(.53, .05, .862), a+.4, 1.5); at(hourglass, D(-.55, .04), 0, 1.05); at(mug, D(.3, -.2), 1.0, 1.05)
-    at(lambda c: books(c, 5, 5, .3), (-.42, 4.7, 0), .3, 1.1); at(lambda c: lamppost(c, 2.3, 1.2), (-.62, 7.6, 0))
-    for k in range(9): y = 7.2+k*1.25; x = -.1+.8*math.sin(k*.85); at(lambda c: cyl(.26, .05, (0, 0, 0), mat('stone', '#c9c5b6', .9, col2='#dad6c8', noise=6, bump=.3), .02, n=11, col=c), (x, y, GZ(x, y, 'meadow')-.0), k, 1, 'stone')
-    keep = boxout((-.24, 1.4, 4.6, 5.35), (-.65, -.2, 4.45, 4.95)); grass('meadow', keep=keep, pal=('#6b8648', '#97aa62', '#c6cb87')); flowers('meadow', 300, keep, seed=17)
-def s4():  # Travel: suitcases, a signpost and a balloon over the lake
+    a = -.1; k_ = 1 if not tall else .9; O = Vector((.56, 4.95, 0)) if not tall else Vector((.83, 4.8, 0)); g = Matrix.Rotation(a, 3, 'Z'); D = lambda x, y, z=.7: tuple(O+g @ Vector((x*k_, y, z)))
+    at(lambda c: desk(c, 1.5*k_, .66), O, a); at(computer, D(-.12, .06), a+.06, 1.12); at(lambda c: books(c, 4, 2), D(.53, .06), a, 1.0); at(owl, D(.53, .05, .862), a+.4, 1.5); at(hourglass, D(-.55, .04), 0, 1.05); at(mug, D(.3, -.2), 1.0, 1.05)
+    at(lambda c: books(c, 5, 5, .3), (-.42, 4.7, 0) if not tall else (.44, 3.45, .0), .3, 1.1); at(lambda c: lamppost(c, 2.3, 1.2), (-.62, 7.6, 0) if not tall else (.36, 7.6, 0))
+    for k in range(9): y = 7.2+k*1.25; x = -.1+.8*math.sin(k*.85)+1.0*tall; at(lambda c: cyl(.26, .05, (0, 0, 0), mat('stone', '#c9c5b6', .9, col2='#dad6c8', noise=6, bump=.3), .02, n=11, col=c), (x, y, GZ(x, y, 'meadow')-.0), k, 1, 'stone')
+    keep = boxout((-.24, 1.4, 4.6, 5.35), (-.65, -.2, 4.45, 4.95)) if not tall else boxout((.1, 1.6, 4.45, 5.2), (.2, .7, 3.2, 3.75)); grass('meadow', keep=keep, pal=('#6b8648', '#97aa62', '#c6cb87')); flowers('meadow', 300, keep, seed=17)
+def s4(tall=False):  # Travel: suitcases, a signpost and a balloon over the lake
     light(('#4f9ed6', '#a5d5ea', '#fdeedb'), ('#ffe0b5', 4.8, 40, -48), ('#d6e6ea', 60, 800, .65)); valley('lake', ('#8aa560', '#b8c581')); lake('#86b7c4'); mountains((('#7a9f94', 185, 34, 5), ('#8fb0b4', 260, 62, 6), ('#aec8d1', 350, 96, 4)))
     cloud((-70, 330, 100), 2.8, 6); cloud((150, 360, 92), 2.6, 2); cloud((30, 420, 142), 2.0, 12); trees([(-14, 23, 'olive', 1.0), (15, 24, 'blossom', 1.1), (-21, 26, 'green', 1.2), (8.6, 14, 'green', 1.05)], 'lake'); far_trees(['green', 'green', 'olive', 'autumn'], n=60)
-    at(balloon, (.9, 30, 6.7), .4, 2.2); at(lambda c: balloon(c, ('#dfe9e6', '#d9a98f', '#dfe9e6', '#8fb3a5')), (-13, 62, 15), .9, 2.3); at(lambda c: balloon(c, ('#f3e6d3', '#8fa7bd', '#f3e6d3', '#e3c08d')), (19, 74, 15.5), 0, 2.3)
-    at(lambda c: signpost(c, [('Paris', 1, -.12), ('London', -1, .15), ('Islamabad', 1, .08), ('Rome', -1, -.12)]), (1.25, 6.2, 0), 0, 1.05)
-    at(lambda c: suitcase(c, .74, .44, .24, '#5d8a84', '#8f6b50'), (.35, 5.3, 0), .16); at(lambda c: suitcase(c, .62, .34, .22, '#d9a99c', '#7d5a48'), (.33, 5.32, .45), -.1); at(lambda c: suitcase(c, .46, .25, .2, '#e6cc9c', '#7d5a48'), (.38, 5.33, .8), .2)
-    at(lambda c: suitcase(c, .5, .62, .22, '#8fa7bd', '#4e5f6b'), (-.35, 5.5, 0), -.22)
-    at(plane, (1.55, 8, 3.05), -1.1, 2.4); at(plane, (-.75, 9.5, 3.2), -.8, 2.0); at(plane, (-2.6, 9, 3.0), -.9, 2.0)
-    keep = boxout((-.65, .8, 5.1, 5.75)); grass(keep=keep); flowers(keep=keep, seed=23)
-def s5():  # Digital Mohalla: the lane
+    B = [(.9, 30, 6.7), (-7.6, 62, 13.2), (19, 74, 15.5)] if not tall else [(3.1, 30, 8.0), (9.6, 62, 24), (19, 74, 21)]
+    at(balloon, B[0], .4, 2.2); at(lambda c: balloon(c, ('#dfe9e6', '#d9a98f', '#dfe9e6', '#8fb3a5')), B[1], .9, 2.3); at(lambda c: balloon(c, ('#f3e6d3', '#8fa7bd', '#f3e6d3', '#e3c08d')), B[2], 0, 2.3)
+    at(lambda c: signpost(c, [('Paris', 1, -.12), ('London', -1, .15), ('Islamabad', 1, .08), ('Rome', -1, -.12)]), (1.25, 6.2, 0) if not tall else (1.50, 6.5, 0), 0, 1.05)
+    X, Y = (.35, 5.3) if not tall else (.60, 5.3); at(lambda c: suitcase(c, .74, .44, .24, '#5d8a84', '#8f6b50'), (X, Y, 0), .16); at(lambda c: suitcase(c, .62, .34, .22, '#d9a99c', '#7d5a48'), (X-.02, Y+.02, .45), -.1); at(lambda c: suitcase(c, .46, .25, .2, '#e6cc9c', '#7d5a48'), (X+.03, Y+.03, .8), .2)
+    at(lambda c: suitcase(c, .5, .62, .22, '#8fa7bd', '#4e5f6b'), (-.35, 5.5, 0) if not tall else (.95, 4.15, 0), -.22)
+    for p, a, z in (((1.55, 8, 3.05), -1.1, 2.4), ((-.75, 9.5, 3.2), -.8, 2.0), ((-2.6, 9, 3.0), -.9, 2.0)) if not tall else (((2.5, 8, 2.62), -1.1, 2.4), ((.9, 9.5, 4.6), -.8, 2.0), ((4.0, 9, 4.4), -.9, 2.0)): at(plane, p, a, z)
+    keep = boxout((-.65, .8, 5.1, 5.75)) if not tall else boxout((.15, 1.05, 5.05, 5.6), (.6, 1.3, 3.95, 4.4)); grass(keep=keep); flowers(keep=keep, seed=23)
+def s5(tall=False):  # Digital Mohalla: the lane
     light(('#5f93b0', '#b9ccc9', '#ffc894'), ('#ffb978', 3.4, 17, -38), ('#ecd2b8', 18, 200, .75), .8, .3); valley('flat', ('#8b9e66', '#b1b880')); mountains((('#9db3aa', 185, 46, 3), ('#b7c8c6', 270, 72, 6)))
     pv = mat('paving', '#cdbfa8', .92, col2='#dccfb9', noise=2.5, bump=.2); mesh('lane', [(-9, -2, .004), (9, -2, .004), (9, 60, .004), (-9, 60, .004)], [(0, 1, 2, 3)], pv); r = random.Random(3)
     for j in range(26):
@@ -80,8 +85,9 @@ def s5():  # Digital Mohalla: the lane
     for k, (x, y, a, c) in enumerate(H): at(lambda q: house(q, 3.7, 4.4, 3.4, *c, seed=k+1), (x+(1.2 if x < 0 else -1.2), y, 0), a*(1.0), 1, f'h{k}')
     at(lambda q: house(q, 4.4, 4.7, 3.4, '#e9dcc4', '#fbf6ee', '#5d8a84', 9), (.6, 25, 0), 0, 1, 'hend'); trees([(-7.4, 24, 'green', 1.3), (7, 24, 'olive', 1.3), (-2.9, 29, 'blossom', 1.3), (4.4, 30, 'green', 1.4)], 'flat')
     for k, (y, z) in enumerate([(8.2, 3.7), (11.2, 4.0), (15, 4.2), (19, 4.3)]): bulbs((-3.2, y, z), (3.1, y+.6, z), 14, .55, .042+.006*k, 3.4)
-    at(charpai, (.86, 6.0, .02), -.06); at(tea, (1.22, 5.95, .41), .3, 1.25); at(tin, (.55, 5.92, .41), .2, 1.35); at(lambda c: cyl(.19, .42, (0, 0, 0), WAL(2), .02, col=c), (-.08, 5.15, .02)); at(drill, (-.08, 5.13, .44), .35, 1.55); at(ladder, (-1.3, 8.0, .02), .5, 1.0); at(cart, (.42, 9.6, .02), -.16, 1.05)
+    qx = 0 if not tall else -.30; at(charpai, (.86+qx, 6.0, .02), -.06); at(tea, (1.22+qx, 5.95, .41), .3, 1.25); at(tin, (.55+qx, 5.92, .41), .2, 1.35); S_ = (-.08, 5.15) if not tall else (.02, 4.1); at(lambda c: cyl(.19, .42, (0, 0, 0), WAL(2), .02, col=c), (*S_, .02)); at(drill, (S_[0], S_[1]-.02, .44), .35, 1.55); at(ladder, (-1.3, 8.0, .02) if not tall else (-.72, 8.4, .02), .5, 1.0); at(cart, (.42, 9.6, .02), -.16, 1.05)
     at(bat, (1.76, 5.98, .02), 0); ball(.036, (1.2, 5.3, .06), PAINT('#b9574c', .4)); at(lambda c: kite(c), (.42, 15, 4.75), .2, 1.15); at(lambda c: kite(c, '#5d8a84', '#f4ecdf'), (-.75, 19, 4.95), -.3, 1.3); at(lambda c: pot(c, 1), (2.05, 7.7, .02), 0, 1.3); at(lambda c: pot(c, 2, '#8fa7a0', 'blossom'), (2.75, 6.2, .02), 0, 1.25); at(lambda c: pot(c, 3, '#b9785c', 'blossom'), (-.55, 6.6, .02), 0, 1.2); at(lambda c: pot(c, 4, '#c99a7c'), (1.75, 8.4, .02), 0, 1.5)
+    if tall: turn(8.5)
 def clapper(c):
     k, w = PAINT('#35525a', .5), CREAM(); box((.34, .025, .22), (0, 0, .11), k, .008, col=c); box((.36, .03, .045), (.0, 0, .25), w, .004, col=c); o = box((.36, .03, .045), (.01, 0, .33), w, .004, (0, -.3, 0), col=c)
     for i in range(4):
@@ -141,21 +147,30 @@ def abacus(c):
 def quiz(c): books(c, 2, 3, .24); o = box((.15, .012, .19), (0, .03, .175), CREAM(), .004, (-.18, 0, 0), col=c); t = text('?', (0, .008, .178), .15, mat('ink2', '#2f4a4c', .7), (math.pi/2-.18, 0, 0), .003, FONT); c.objects.link(t); bpy.context.scene.collection.objects.unlink(t)
 def satchel(c): p = mat('leather', '#a8785a', .5, bump=.15, noise=60, coat=.1); q = PAINT('#7d5a48', .5); box((.27, .1, .19), (0, 0, .095), p, .03, seg=5, col=c); box((.275, .03, .13), (0, -.045, .135), p, .014, (.06, 0, 0), col=c); [box((.022, .012, .13), (s*.07, -.068, .1), q, .004, col=c) for s in (-1, 1)]; [box((.03, .012, .022), (s*.07, -.074, .06), BRASS(), .003, col=c) for s in (-1, 1)]; tube([(-.05, 0, .185), (-.04, 0, .23), (.04, 0, .23), (.05, 0, .185)], .009, q, c)
 SHELF = [('quiz', quiz), ('campus', satchel), ('genie', genie), ('fft', abacus), ('lpg', gascyl), ('hen', hen), ('event', clock), ('air', toyplane), ('git', branches)]
-SH = dict(o=(.74, 5.5, 0), a=-.1, W=1.5, z=(.36, .84, 1.32), s=1.56)
-def shelf_spots(): g = Matrix.Rotation(SH['a'], 3, 'Z'); return [(n, tuple(Vector(SH['o'])+g @ Vector((-.5+(i % 3)*.5, -.02, SH['z'][2-i//3])))) for i, (n, _) in enumerate(SHELF)]
+SH = dict(o=(.76, 5.2, 0), a=-.1, W=1.5, z=(.36, .84, 1.32), s=1.56, k=1.12)
+def shelf_spots(): g = Matrix.Rotation(SH['a'], 3, 'Z'); return [(n, tuple(Vector(SH['o'])+SH['k']*(g @ Vector((-.5+(i % 3)*.5, -.02, SH['z'][2-i//3]))))) for i, (n, _) in enumerate(SHELF)]
 def shelf(c):
     o, W = OAK(2), SH['W']
     for s in (-1, 1): box((.05, .34, 1.86), (s*W/2, 0, .93), o, .012, col=c)
     for z in (.36, .84, 1.32): box((W, .34, .04), (0, 0, z-.02), OAK(0), .01, col=c)
     box((W+.16, .42, .05), (0, 0, 1.87), OAK(0), .015, col=c); box((W, .015, 1.5), (0, .165, 1.1), PAINT('#e9ede2', .8), 0, col=c); prism([(-W/2, 0), (W/2, 0), (W/2-.1, .1), (0, .15), (-W/2+.1, .1)], .04, OAK(0), c, -.2).location.z = 1.895
-def s6():  # More projects: nine things on a shelf
+def s6(tall=False):  # More projects: nine things on a shelf
     light(('#6cabc9', '#c3dde0', '#fde2be'), ('#ffd39a', 4.6, 32, -58), ('#e6e4d4', 24, 280, .75)); valley('meadow', ('#92a05f', '#bdbb7c')); mountains((('#93aba1', 185, 38, 8), ('#b1c4c2', 270, 62, 1))); cloud((-50, 300, 88), 2.0, 14); cloud((110, 330, 100), 2.4, 4)
     trees([(-6.4, 12, 'autumn', 1.1), (5.6, 10.5, 'autumn', 1.15), (-11, 18, 'olive', 1.2), (10, 17, 'green', 1.2), (-2.4, 20, 'autumn', 1.1), (3.4, 23, 'olive', 1.2), (-18, 26, 'autumn', 1.3)], 'meadow'); far_trees(['olive', 'autumn', 'green', 'olive'], 'meadow', 56, 12, (34, 76), (1.0, 1.8), 52)
-    at(shelf, SH['o'], SH['a'])
-    for (n, p), (_, b) in zip(shelf_spots(), SHELF): at(b, p, SH['a']+{'genie': .25, 'air': .95, 'hen': -.2}.get(n, 0), SH['s'], 'sh-'+n)
-    at(lambda c: pot(c, 6, '#b9785c'), (-.33, 5.2, 0), 0, 1.2); at(lambda c: pot(c, 8, '#8fa7a0', 'blossom'), (2.9, 6.4, 0), 0, 1.4)
-    keep = boxout((-.1, 1.6, 5.2, 5.9), (-.5, -.15, 5, 5.4)); grass('meadow', keep=keep, pal=('#6f8449', '#9aa661', '#c4c587')); flowers('meadow', 260, keep, seed=29); fallen('autumn', 200, .045, 'meadow', keep); air('autumn', 16, ((-1.5, 3), (4.5, 9), (1.4, 3.2)), .05)
-def s7():  # Experience and skills: the autumn avenue
+    SH.update(o=(.76, 5.2, 0), k=1.12) if not tall else SH.update(o=(.885, 4.85, 0), k=.985); at(shelf, SH['o'], SH['a'], SH['k'])
+    for (n, p), (_, b) in zip(shelf_spots(), SHELF): at(b, p, SH['a']+{'genie': .25, 'air': .95, 'hen': -.2}.get(n, 0), SH['s']*SH['k'], 'sh-'+n)
+    at(lambda c: pot(c, 6, '#b9785c'), (-.42, 5.0, 0) if not tall else (.31, 3.75, 0), 0, 1.2 if not tall else .68); at(lambda c: pot(c, 8, '#8fa7a0', 'blossom'), (2.9, 6.4, 0), 0, 1.4)
+    keep = boxout((-.2, 1.7, 4.9, 5.6), (-.6, -.25, 4.8, 5.2)) if not tall else boxout((0, 1.7, 4.55, 5.2), (.3, .75, 3.5, 3.9)); grass('meadow', keep=keep, pal=('#6f8449', '#9aa661', '#c4c587')); flowers('meadow', 260, keep, seed=29); fallen('autumn', 200, .045, 'meadow', keep); air('autumn', 16, ((-1.5, 3), (4.5, 9), (1.4, 3.2)), .05)
+def toolbox(c):
+    w, d = OAK(0), WAL(2); L, W, H = .62, .3, .15
+    box((L, W, .02), (0, 0, .01), d, .004, col=c)
+    for s in (-1, 1): box((L, .02, H), (0, s*(W/2-.01), H/2), w, .005, col=c); prism([(-W/2, 0), (W/2, 0), (W/2, H), (.045, .36), (-.045, .36), (-W/2, H)], .022, w, c).rotation_euler = (0, 0, math.pi/2)
+    for o, s in zip([o for o in c.objects if o.name.startswith('prism')], (-1, 1)): o.location = (s*(L/2-.0)+.0, 0, 0)
+    cyl(.018, L+.05, (-(L+.05)/2, 0, .325), d, .004, (0, math.pi/2, 0), 20, c); r = random.Random(4)
+    for k, (x, q, h) in enumerate(((-.22, '#b9736c', .30), (-.14, '#5d8a84', .34), (-.06, '#e3c58d', .29), (.03, '#8fa7bd', .33), (.12, '#7d5a48', .28), (.2, '#a9b56a', .31))):
+        y = -.07 if k % 2 else .06; tube([(x, y, .03), (x+r.uniform(-.02, .02), y, h-.08)], .011, OAK(2), c, 4); (cyl(.02, .09, (x, y, h-.09), PAINT(q, .4), .006, n=20, col=c) if k % 3 else box((.075, .03, .035), (x, y, h-.04), mat('steel', '#a9b1b3', .35, metal=.6), .006, col=c))
+    box((.2, .004, .075), (0, -W/2-.002, .078), CREAM(), .003, col=c)
+def s7(tall=False):  # Experience and skills: the autumn avenue
     light(('#7fb2c6', '#d3ddcf', '#ffdcae'), ('#ffd09a', 5.4, 29, -44), ('#eedfc4', 14, 190, .8)); valley('meadow', ('#a39b5c', '#c4b478')); mountains((('#a9b5a4', 185, 40, 9), ('#c3cbc0', 270, 66, 4)))
     cx = lambda y: .98+.022*(y-5)**2*.35-.25*math.sin(y*.22); keep = path(cx, .95, 'meadow')
     for k in range(9):
@@ -163,29 +178,40 @@ def s7():  # Experience and skills: the autumn avenue
         for s in (-1, 1): x = cx(y)+s*(3.3+.12*k); put(tree(['autumn', 'autumn', 'olive', 'autumn', 'blossom', 'autumn'][(k*2+(s > 0)) % 6], 1+(k+(s > 0)) % 3, 4.6, 1.1), (x, y, GZ(x, y, 'meadow')-.1), k*2.1+s, 1.12)
     far_trees(['autumn', 'olive', 'autumn', 'green'], 'meadow', 60, 3, (30, 76), (1.0, 1.8), 52)
     for y, s in ((7.6, -1), (14.5, 1), (21, -1)): at(lamppost, (cx(y)+s*1.25, y, GZ(cx(y)+s*1.25, y, 'meadow')), 0, 1, 'lpost')
-    at(bench, (.1, 5.7, 0), .22); at(satchel, (-.18, 5.6, .45), .32, 1.25); at(lambda c: books(c, 3, 4, .24), (.36, 5.72, .45), .25); at(mug, (.62, 5.72, .45), .8, 1.1)
-    k2 = lambda x, y: keep(x, y) and boxout((-.65, .85, 5.4, 6.0))(x, y); grass('meadow', keep=k2, pal=('#76874b', '#a3a963', '#cfc88c')); fallen('autumn', 620, .05, 'meadow'); air('autumn', 34, ((-2.4, 3.2), (4.2, 11), (.9, 3.6)), .055)
-def s8():  # Education and leadership: spring
+    if tall: turn(7)
+    b = Vector((.1, 5.7, 0)) if not tall else Vector((.98, 5.5, 0)); g = Matrix.Rotation(.22, 3, 'Z'); D = lambda x, y, z: tuple(b+Vector((x, y, z)))
+    at(bench, b, .22); at(satchel, D(-.28, -.1, .45), .32, 1.45); at(lambda c: books(c, 3, 4, .24), D(.26, .02, .45), .25); at(mug, D(.52, .02, .45), .8, 1.1)
+    T = (.98, 5.0, .01) if not tall else (.62, 3.95, .01); at(toolbox, T, -.18, 1.12)
+    k2 = lambda x, y: keep(x, y) and (boxout((-.65, .85, 5.4, 6.0)) if not tall else boxout((.25, 1.75, 5.2, 5.85), (.25, 1.0, 3.7, 4.25)))(x, y); grass('meadow', keep=k2, pal=('#76874b', '#a3a963', '#cfc88c')); fallen('autumn', 620, .05, 'meadow'); air('autumn', 34, ((-2.4, 3.2), (4.2, 11), (.9, 3.6)), .055)
+def megaphone(c):
+    p, q = PAINT('#c9786c', .35), CREAM(); lathe([(.035, 0), (.045, .02), (.05, .08), (.075, .17), (.125, .27), (.15, .30), (.155, .30), (.128, .262), (.07, .16), (.03, .06)], (.17, 0, .135), p, 48, (0, -math.pi/2+.12, 0), col=c)
+    lathe([(.148, .285), (.158, .300), (.150, .308), (.140, .292)], (.17, 0, .135), q, 48, (0, -math.pi/2+.12, 0), col=c); lathe([(.028, -.045), (.042, -.045), (.036, 0), (.04, .02), (.02, .02)], (.17, 0, .135), q, 32, (0, -math.pi/2+.12, 0), col=c)
+    tube([(.09, 0, .10), (.10, 0, .02), (.05, 0, .01), (.02, 0, .10)], .011, mat('mhandle', '#4e5f6b', .5), c)
+def s8(tall=False):  # Education and leadership: spring
     light(('#63aada', '#bcdfec', '#fdeee2'), ('#ffe6cb', 4.4, 38, -52), ('#ecebe8', 16, 210, .75)); valley('meadow', ('#8fab69', '#bccb8e')); mountains((('#9bb7b0', 185, 40, 2), ('#b9cfd2', 270, 64, 8))); cloud((-40, 300, 92), 2.2, 15); cloud((80, 330, 112), 2.4, 7)
     cx = lambda y: .9-.35*math.sin(y*.2); keep = path(cx, .7, 'meadow', '#d8cbb4', '#e6dcc8')
     for k in range(8):
         y = 8.4+k*4.8
         for s in (-1, 1): x = cx(y)+s*(3.5+.15*k); put(tree('blossom', 1+(k+(s > 0)) % 3, 4.6, 1.15), (x, y, GZ(x, y, 'meadow')-.1), k*1.9+s, 1.1)
     far_trees(['blossom', 'green', 'olive', 'green'], 'meadow', 60, 5, (30, 76), (1.0, 1.8), 52)
-    at(lambda c: (cyl(.3, .06, (0, 0, .68), mat('stone', '#d8d3c6', .9, col2='#e6e2d6', noise=6, bump=.2), .02, col=c), lathe([(.2, 0), (.2, .06), (.12, .1), (.1, .35), (.12, .62), (.2, .68)], (0, 0, 0), mat('stone', '#d8d3c6', .9, col2='#e6e2d6', noise=6, bump=.2), 32, col=c)), (.42, 5.4, 0), 0, 1.05); z = .775
-    at(lambda c: books(c, 5, 3, .34), (.42, 5.4, z), .15); at(gradcap, (.42, 5.4, z+.205), .1, 1.25); at(lambda c: cyl(.26, .4, (0, 0, 0), mat('stone', '#d8d3c6', .9, col2='#e6e2d6', noise=6, bump=.2), .03, col=c), (1.18, 5.7, 0)); at(clapper, (1.18, 5.68, .4), -.15, 1.2); at(lambda c: pot(c, 5, '#c99a7c', 'blossom'), (-.28, 5.7, 0), 0, 1.3)
-    bunting((-3.0, 8.6, 3.0), (.9, 9.2, 2.85), 14, .3); bunting((.9, 9.2, 2.85), (4.4, 8.6, 3.0), 14, .3)
-    k2 = lambda x, y: keep(x, y) and boxout((.1, .75, 5.1, 5.75), (-.45, -.1, 5.45, 5.95), (.92, 1.44, 5.4, 6))(x, y); grass('meadow', keep=k2, pal=('#66894f', '#90ae6b', '#bdcf92')); flowers('meadow', 420, k2, seed=37); fallen('blossom', 330, .022, 'meadow'); air('blossom', 60, ((-2.4, 3.2), (3.4, 11), (.8, 3.6)), .024)
-def s9():  # Contact: the same lake at dusk, with paper lanterns
+    if tall: turn(7)
+    PX, PY = (.42, 5.4) if not tall else (.50, 5.5); CX, CY = (1.18, 5.7) if not tall else (1.36, 5.75); MX, MY = (-.28, 5.35) if not tall else (.63, 3.75)
+    at(lambda c: (cyl(.3, .06, (0, 0, .68), mat('stone', '#d8d3c6', .9, col2='#e6e2d6', noise=6, bump=.2), .02, col=c), lathe([(.2, 0), (.2, .06), (.12, .1), (.1, .35), (.12, .62), (.2, .68)], (0, 0, 0), mat('stone', '#d8d3c6', .9, col2='#e6e2d6', noise=6, bump=.2), 32, col=c)), (PX, PY, 0), 0, 1.05); z = .77575
+    ST = lambda: mat('stone', '#d8d3c6', .9, col2='#e6e2d6', noise=6, bump=.2)
+    at(lambda c: books(c, 5, 3, .34), (PX, PY, z), .15); at(gradcap, (PX, PY, z+.205), .1, 1.25); at(lambda c: cyl(.26, .4, (0, 0, 0), ST(), .03, col=c), (CX, CY, 0)); at(clapper, (CX, CY-.02, .4), -.15, 1.35)
+    at(lambda c: cyl(.21, .30, (0, 0, 0), ST(), .03, col=c), (MX, MY, 0)); at(megaphone, (MX, MY, .30), .5, 1.3); at(lambda c: pot(c, 5, '#c99a7c', 'blossom'), (-.80, 6.3, 0) if not tall else (.15, 6.6, 0), 0, 1.3)
+def s9(tall=False):  # Contact: the same lake at dusk, with paper lanterns
     light(('#1f5a80', '#7fb0b8', '#ffbd8c'), ('#ffb27a', 1.2, 10, -40), ('#a8b4ac', 40, 620, .8), .8, .34); valley('lake', ('#5f7f58', '#86986a')); lake('#5f8a96'); mountains((('#4d7278', 185, 34, 1), ('#65878d', 260, 56, 2), ('#8aa3a5', 350, 80, 3)))
     put(tree('blossom', 2, 4.6, 1.15), (4.9, 9.4, -.1), .4, 1.2); trees([(-15, 24, 'green', 1.0), (-22, 27, 'autumn', 1.2), (-10.5, 21, 'olive', .8), (17, 25, 'green', 1.2)], 'lake'); far_trees(['green', 'olive', 'autumn', 'blossom', 'green'])
-    lakeside(); r = random.Random(21); L = lambda p, s, g=1.5: at(lambda c: lantern_paper(c, g), p, r.random()*6, s, 'lant')
+    D = 0 if not tall else .55; lakeside(D); r = random.Random(21); L = lambda p, s, g=1.5: at(lambda c: lantern_paper(c, g), p, r.random()*6, s, 'lant')
     for k in range(46):
         y = 9+70*r.random()**1.4; x = r.uniform(-.62, .66)*y; z = 1.2+r.uniform(.1, .30)*y; L((x, y, z), r.uniform(1.0, 1.6)*(1+y*.012)).rotation_euler = (r.uniform(-.12, .12), r.uniform(-.12, .12), 0)
     for k in range(15): y = 12+34*r.random(); L((r.uniform(-.5, .4)*y, y, -.49), r.uniform(1.0, 1.4))
-    for p in ((-.2, 6.6, .06), (.66, 8.1, .06), (.28, 10.4, .06)): L(p, .95)
-    L((2.2, 13.2, -.2), .95); area((-1, 7, 2.6), (1.4, 4.6, .8), 60, 1.6, '#ffc48a')
-    keep = boxout((-.62, .68, 6.0, 13)); grass(keep=keep, pal=('#4f7048', '#749058', '#a3b379')); flowers(keep=keep)
+    for p in ((-.2, 6.6, .06), (.66, 8.1, .06), (.28, 10.4, .06)): L((p[0]+D, p[1], p[2]), .95)
+    L((2.2+D, 13.2, -.2), .95); area((-1, 7, 2.6), (1.4, 4.6, .8), 60, 1.6, '#ffc48a')
+    for x, y, z in (((-.38, 5.2, 1.42), (.16, 5.0, 1.18), (.68, 5.2, 1.46), (1.17, 5.0, 1.20)) if not tall else ((.42, 5.2, 1.85), (1.22, 5.2, 1.98), (.50, 5.0, .98), (1.26, 5.0, 1.12))): L((x, y, z), 1.30, 1.7)  # the four that open: e-mail, LinkedIn, GitHub, resume
+    if tall: turn(3)
+    keep = boxout((-.62+D, .68+D, 6.0, 13)); grass(keep=keep, pal=('#4f7048', '#749058', '#a3b379')); flowers(keep=keep)
 EXPO = dict(s1=.15, s2=.1, s3=.05, s4=.1, s5=.1, s6=.1, s7=.05, s8=.05, s9=.35)
 if __name__ == '__main__':
     q = sys.argv[1]

@@ -103,7 +103,7 @@ def signpost(c, arms, H=2.05):
     cyl(.045, H, (0, 0, 0), WAL(2), .02, col=c); ball(.06, (0, 0, H+.02), BRASS(), col=c); z = H-.2; pal = ['#f0e3d0', '#a9c3b5', '#e3bdb2', '#b8cfd8', '#ecd5a6']
     for k, (s, d, a) in enumerate(arms):
         L = .34+.045*len(s); m = Matrix.Rotation(a, 3, 'Z'); pts = [(0, -.075), (L*d, -.075), ((L+.09)*d, 0), (L*d, .075), (0, .075)]; pts = pts if d > 0 else pts[::-1]
-        pts = [(x-.07*d, y) for x, y in pts]; o = prism(pts, .03, PAINT(pal[k % 5], .6), c, -.075); o.location = (0, 0, z); o.rotation_euler = (0, 0, a); t = text(s, m @ Vector(((L/2)*d-.03*d, -.082, 0))+Vector((0, 0, z-.005)), .1, mat('ink2', '#2f4a4c', .7), (math.pi/2, 0, a), .002, FONT); c.objects.link(t); bpy.context.scene.collection.objects.unlink(t); z -= .21
+        pts = [(x-.07*d, y) for x, y in pts]; o = prism(pts, .03, PAINT(pal[k % 5], .6), c, -.075); o.location = (0, 0, z); o.rotation_euler = (0, 0, a); t = text(s, m @ Vector(((L/2)*d-.03*d, -.082, 0))+Vector((0, 0, z-.005)), .125, mat('ink2', '#2f4a4c', .7), (math.pi/2, 0, a), .0002, FONT.replace('VarelaRound', 'BerkshireSwash')); c.objects.link(t); bpy.context.scene.collection.objects.unlink(t); z -= .21
 def balloon(c, pal=('#f3e6d3', '#6f9ea0', '#f3e6d3', '#d9a79f')):
     R_ = 1.0; prof = [(R_*max(.0, math.sin(t))*(1 if t < 1.6 else 1-(t-1.6)*.09), .25-R_*1.12*math.cos(math.pi-t) if False else math.cos(t)*R_*1.08) for t in np.linspace(.02, 2.55, 34)]; n = 64; v, f, mi = [], [], []
     for r, z in prof:
