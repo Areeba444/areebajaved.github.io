@@ -20,7 +20,7 @@ const Places = (() => {
     s5: { 'dm-about': { wide: [890, 350, 330, 390], tall: [1107, 345, 345, 340] }, 'dm-screens': { wide: [1276, 440, 160, 130], tall: [1555, 445, 95, 125, 'below'] }, 'dm-how': { wide: [960, 680, 510, 100, 'below'], tall: [1130, 690, 430, 75, 'below'] } },
     s6: Object.fromEntries(Object.keys(SHELF.wide).map(k => [k, { wide: SHELF.wide[k], tall: SHELF.tall[k] }])),
     s7: { work: { wide: [860, 628, 115, 124], tall: [1129, 635, 117, 120] }, skills: { wide: [1162, 776, 268, 166], tall: [1064, 845, 320, 195] } },
-    s8: { degree: { wide: [1000, 440, 190, 250], tall: [1018, 540, 170, 330] }, film: { wide: [1230, 560, 170, 170], tall: [1285, 590, 157, 160] }, poster: { wide: [800, 540, 170, 150], tall: [1145, 735, 190, 140, 'below'] } },
+    s8: { degree: { wide: [990, 540, 205, 360], tall: [1018, 540, 170, 330] }, film: { wide: [1235, 594, 165, 165], tall: [1285, 590, 157, 160] }, poster: { wide: [787, 672, 170, 140], tall: [1145, 735, 190, 140, 'below'] } },
     s9: { email: { wide: [765, 345, 140, 190, 'below'], tall: [1120, 118, 133, 187, 'below'] }, linkedin: { wide: [945, 420, 140, 195, 'below'], tall: [1384, 70, 139, 190, 'below'] }, github: { wide: [1113, 333, 140, 190, 'below'], tall: [1151, 403, 141, 184, 'below'] }, resume: { wide: [1289, 415, 140, 195, 'below'], tall: [1412, 353, 148, 187, 'below'] } }
   };
   // The signs. Wide: middle, width and right limit; if that leaves too little room, how far down the paper may reach.
