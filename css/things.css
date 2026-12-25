@@ -41,7 +41,7 @@
 .tabs { position: relative; display: flex; justify-content: center; gap: 12px; margin-top: 14px; }
 .tabs button { min-height: 44px; padding: 0 20px; border: 0; background: #c9a875; color: var(--inkbrown); font: 400 20px/1 var(--sign); border-radius: 4px 9px 5px 8px; box-shadow: 0 5px 12px rgba(12, 10, 14, .45); transition: background-color var(--base), transform var(--base); }
 .tabs button[aria-pressed="true"], .tabs button:hover { background: var(--paper-light); } .tabs button[aria-pressed="true"] { transform: translateY(-3px); }
-.tabs .zoom { width: 48px; padding: 0; display: grid; place-items: center; } .tabs .zoom svg { width: 21px; height: 21px; }
+.tabs .zoom { flex: none; width: 48px; padding: 0; display: grid; place-items: center; } .tabs .zoom svg { width: 21px; height: 21px; }
 .tabs button:focus-visible { outline: 3px solid var(--cream); }
 
 /* TrajectoryCoach: a book and a computer */
@@ -101,6 +101,7 @@
 .shutter { position: absolute; left: 13.9%; top: 13.8%; width: 36.1%; height: 70.8%; background: url(../img/art/shutter.webp) center / 100% 100%; transform-origin: 0 50%; animation: opens 1.1s .55s cubic-bezier(.5, .05, .25, 1) both; pointer-events: none; }
 .shutter.two { left: 50%; transform-origin: 100% 50%; animation-name: opens2; scale: 1; background-image: url(../img/art/shutter.webp); }
 @keyframes opens { from { transform: rotateY(0); } to { transform: rotateY(-152deg); } } @keyframes opens2 { from { transform: rotateY(0); } to { transform: rotateY(152deg); } }
+@media (min-width: 760px) { .window .tabs { margin-inline: min(0px, (100% - 660px) / 2); } }
 .from { width: fit-content; margin: 10px auto 0; padding: 3px 14px 5px; border-radius: 5px 8px 4px 9px; text-align: center; text-wrap: balance; color: var(--cream); font-size: 18px; background: rgba(28, 18, 10, .62); }
 
 .charpai { --ar: 1800 / 1240; background-image: url(../img/art/charpai.webp); font-size: clamp(18px, 2.2cqw, 26px); line-height: 1.36; }
