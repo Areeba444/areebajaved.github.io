@@ -138,7 +138,7 @@ def lantern_paper(c, glow=5, logo=None):
     m = bpy.data.materials.new('paperglow'); m.use_nodes = True; nt = N(m); b = nt.n['Principled BSDF']; tc = nt.add('ShaderNodeTexCoord'); s = nt.add('ShaderNodeSeparateXYZ'); cr = nt.add('ShaderNodeValToRGB'); e = cr.color_ramp.elements; e[0].color = rgba('#ffb45e'); e[1].color = rgba('#d8733c'); e[0].position = .1; e[1].position = .95
     nt.link(tc.outputs['Generated'], s.inputs[0]); nt.link(s.outputs[2], cr.inputs[0]); col = cr.outputs[0]; b.inputs['Emission Strength'].default_value = glow
     if logo:  # painted on the side that faces you: ink lets less of the light through
-        W, H = .214, .206; o = nt.add('ShaderNodeSeparateXYZ'); nt.link(tc.outputs['Object'], o.inputs[0]); uv = nt.add('ShaderNodeCombineXYZ')
+        W, H = .172, .206; o = nt.add('ShaderNodeSeparateXYZ'); nt.link(tc.outputs['Object'], o.inputs[0]); uv = nt.add('ShaderNodeCombineXYZ')
         def ma(op, x, y=0, z=0):
             q = nt.add('ShaderNodeMath'); q.operation = op
             for i, v in enumerate((x, y, z)): (nt.link(v, q.inputs[i]) if hasattr(v, 'node') else setattr(q.inputs[i], 'default_value', v))
@@ -151,7 +151,7 @@ def lantern_paper(c, glow=5, logo=None):
     nt.link(col, b.inputs['Base Color']); nt.link(col, b.inputs['Emission Color'])
     lathe([(.105, 0), (.125, .06), (.15, .2), (.155, .3), (.13, .37), (.07, .405), (0, .412)] if not logo else smooth_lantern(), (0, 0, 0), m, 20 if not logo else 72, col=c); cyl(.108, .012, (0, 0, -.006), WAL(0), .004, col=c)
 def smooth_lantern():
-    """The same outline with softer turns, for the big ones close by."""
+    """The same outline with softer turns, for the ones close by."""
     z = np.linspace(0, .412, 40); r = np.interp(z, [0, .06, .2, .3, .37, .405, .412], [.105, .125, .15, .155, .13, .07, .0]); k = np.ones(5)/5; q = np.convolve(np.pad(r, 2, 'edge'), k, 'valid'); q[0], q[-1] = .105, 0; q[-2] = min(q[-2], .055); return [(float(a), float(b)) for a, b in zip(q, z)]
 def bench(c, W=1.35):
     for k in range(4): box((W, .085, .028), (0, -.16+k*.1, .43), OAK(0), .01, col=c)

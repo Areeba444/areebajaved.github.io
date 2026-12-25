@@ -21,7 +21,7 @@ const Places = (() => {
     s6: Object.fromEntries(Object.keys(SHELF.wide).map(k => [k, { wide: SHELF.wide[k], tall: SHELF.tall[k] }])),
     s7: { work: { wide: [860, 628, 115, 124], tall: [1129, 635, 117, 120] }, skills: { wide: [1162, 776, 268, 166], tall: [1064, 845, 320, 195] } },
     s8: { degree: { wide: [990, 540, 205, 360], tall: [1018, 540, 170, 330] }, film: { wide: [1235, 594, 165, 165], tall: [1285, 590, 157, 160] }, poster: { wide: [787, 672, 170, 140], tall: [1145, 735, 190, 140, 'below'] } },
-    s9: { email: { wide: [752, 346, 196, 262, 'none'], tall: [1033, 100, 182, 244, 'none'] }, linkedin: { wide: [1000, 256, 196, 262, 'none'], tall: [1307, 142, 182, 244, 'none'] }, github: { wide: [1284, 316, 196, 262, 'none'], tall: [1065, 398, 182, 244, 'none'] } }
+    s9: { email: { wide: [765, 346, 140, 184, 'none'], tall: [1120, 117, 136, 188, 'none'] }, linkedin: { wide: [961, 262, 140, 184, 'none'], tall: [1384, 69, 139, 190, 'none'] }, github: { wide: [1158, 322, 140, 184, 'none'], tall: [1153, 402, 137, 184, 'none'] } }
   };
   // The signs. Wide: middle, width and right limit; if that leaves too little room, how far down the paper may reach.
   // Tall: how far down the paper and its links may reach.

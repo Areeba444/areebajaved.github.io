@@ -33,10 +33,10 @@ def turn(deg):
     """Turns everything built so far a little round the camera, so an upright picture looks down the middle of the place."""
     M = Matrix.Rotation(math.radians(-deg), 4, 'Z'); bpy.context.view_layer.update()
     for o in [o for o in bpy.context.scene.objects if o.parent is None]: o.matrix_world = M @ o.matrix_world
-def lakeside(D=0, lamp=.66):
+def lakeside(D=0):
     r = random.Random(17)  # tall daisies on the bank
     for i in range(34): x = r.choice((1.45, 1.8, 2.85))+D+r.gauss(0, .24); put(daisy(i % 4, r=.05, h=.34), (x, r.uniform(5.5, 6.8), -.02), r.random()*6, r.uniform(.75, 1.35))
-    at(lambda c: dock(c, 6.2, 1.0), (.05+D, 6.25, .03), -.12); at(rowboat, (2.35+D, 13.4, -.62), .5, 1.35); at(lamp_post_small, (lamp+D, 6.5, 0), 0)
+    at(lambda c: dock(c, 6.2, 1.0), (.05+D, 6.25, .03), -.12); at(rowboat, (2.35+D, 13.4, -.62), .5, 1.35); at(lamp_post_small, (.66+D, 6.5, 0), 0)
 def lamp_post_small(c): lamppost(c, 1.35, 2.2)
 def s1():  # opening: the lake in the morning
     light(('#559fd0', '#a9d5e8', '#fde2c6'), ('#ffd6a2', 4.6, 27, -60), ('#d5e2e4', 60, 900, .7)); valley('lake', ('#83a05c', '#b0bf7a')); lake()
@@ -208,16 +208,19 @@ def s8(tall=False):  # Education and leadership: spring
 def s9(tall=False):  # Contact: the same lake at dusk, with paper lanterns
     light(('#1f5a80', '#7fb0b8', '#ffbd8c'), ('#ffb27a', 1.2, 10, -40), ('#a8b4ac', 40, 620, .8), .8, .34); valley('lake', ('#5f7f58', '#86986a')); lake('#5f8a96'); mountains((('#4d7278', 185, 34, 1), ('#65878d', 260, 56, 2), ('#8aa3a5', 350, 80, 3)))
     put(tree('blossom', 2, 4.6, 1.15), (4.9, 9.4, -.1), .4, 1.2); trees([(-15, 24, 'green', 1.0), (-22, 27, 'autumn', 1.2), (-10.5, 21, 'olive', .8), (17, 25, 'green', 1.2)], 'lake'); far_trees(['green', 'olive', 'autumn', 'blossom', 'green'])
-    D = 0 if not tall else .55; lakeside(D, .66 if tall else 1.075); r = random.Random(21); L = lambda p, s, g=1.5: at(lambda c: lantern_paper(c, g), p, r.random()*6, s, 'lant')
+    D = 0 if not tall else .55; lakeside(D); r = random.Random(21); L = lambda p, s, g=1.5: at(lambda c: lantern_paper(c, g), p, r.random()*6, s, 'lant')
+    signs = ((835, 346), (1031, 262), (1228, 322)) if not tall else ((1187, 117), (1452, 69), (1221, 402))
+    def clear(x, y, z, s):  # no small lantern half hidden behind one of the three that open
+        k = 1706.7/y; cx, b = 960+k*x, 540-k*(z-1.12); return tall or not any(abs(cx-a) < 74+.155*s*k and b > c-6 and b-.412*s*k < c+190 for a, c in signs)
     for k in range(46):
-        y = 9+70*r.random()**1.4; x = r.uniform(-.62, .66)*y; z = 1.2+r.uniform(.1, .30)*y; L((x, y, z), r.uniform(1.0, 1.6)*(1+y*.012)).rotation_euler = (r.uniform(-.12, .12), r.uniform(-.12, .12), 0)
+        y = 9+70*r.random()**1.4; x = r.uniform(-.62, .66)*y; z = 1.2+r.uniform(.1, .30)*y; s = r.uniform(1.0, 1.6)*(1+y*.012); L((x, y, z if clear(x, y, z, s) else -90), s).rotation_euler = (r.uniform(-.12, .12), r.uniform(-.12, .12), 0)
     for k in range(15): y = 12+34*r.random(); L((r.uniform(-.5, .4)*y, y, -.49), r.uniform(1.0, 1.4))
     for p in ((-.2, 6.6, .06), (.66, 8.1, .06), (.28, 10.4, .06)): L((p[0]+D, p[1], p[2]), .95)
     L((2.2+D, 13.2, -.2), .95); area((-1, 7, 2.6), (1.4, 4.6, .8), 60, 1.6, '#ffc48a')
     if tall: turn(3)
     X = lambda px, y: (px-960)/1706.7*y
-    for (px, top), s, tw, logo in zip(((850, 346), (1098, 256), (1382, 316)) if not tall else ((1124, 100), (1398, 142), (1156, 398)), (1.85, 1.85, 1.85) if not tall else (1.72, 1.72, 1.72), (.10, -.06, .08), ('mail', 'linkedin', 'github')):  # the three that open, each with its sign
-        y = 5.0; x = X(px, y); z = 1.12+(540-top)/1706.7*y-.412*s; at(lambda c: lantern_paper(c, 1.7, logo), (x, y, z), math.atan2(-x, y)+tw, s, 'lant-'+logo)
+    for (px, top), s, tw, logo in zip(signs, (1.30, 1.30, 1.30), (.10, -.06, .08), ('mail', 'linkedin', 'github')):  # the three that open, each with its sign
+        y = 5.1; x = X(px, y); z = 1.12+(540-top)/1706.7*y-.412*s; at(lambda c: lantern_paper(c, 1.7, logo), (x, y, z), math.atan2(-x, y)+tw, s, 'lant-'+logo)
     keep = boxout((-.62+D, .68+D, 6.0, 13)); grass(keep=keep, pal=('#4f7048', '#749058', '#a3b379')); flowers(keep=keep)
 EXPO = dict(s1=.15, s2=.1, s3=.05, s4=.1, s5=.1, s6=.1, s7=.05, s8=.05, s9=.35)
 if __name__ == '__main__':
