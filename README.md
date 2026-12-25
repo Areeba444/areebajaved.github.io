@@ -17,7 +17,7 @@ One scroll moves one place forward. Nothing scrolls over a scene: a paper sign s
 | More projects | Shelf with nine objects | A card for each object, and a catalogue with a filter |
 | Experience and skills | Autumn avenue | Letters from work, tray of tools |
 | Education and leadership | Blossom path | Diploma, clapperboard, poster |
-| Contact | Lake with lanterns | The lanterns are links |
+| Contact | Lake with lanterns | Three lanterns with painted logos: email opens the letter, LinkedIn and GitHub are links |
 
 - **Areeba stands in front of every scene.** Her eyes follow the cursor and she blinks. Click her and she smiles.
 - **`js/stage.js`** draws the scene in one WebGL shader. Next to each picture (`img/film/s1.webp`) there is a small grey map (`s1-a.webp`) with depth, plants, water, floating things and the grass in front of her, so leaves sway and the view shifts with the cursor.
@@ -36,6 +36,7 @@ Without WebGL the page shows a still of each scene (`img/film/still-*.webp`). Wi
 ```
 cd film
 export PYTHONHASHSEED=0
+python logos.py                      # only for s9: the logos painted on the lanterns
 python rest.py draft s4 s4p          # quick look, out/s4-d.png (p is the upright picture)
 python rest.py final s4 s4p          # full size, with the maps of what moves
 python finish.py s4 s4p              # painted finish; writes web/s4.webp, s4-a.webp, still-s4.webp

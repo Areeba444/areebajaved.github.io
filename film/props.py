@@ -134,10 +134,25 @@ def dock(c, L=4.6, W=1.05):
     for s in (-1, 1): box((.06, L, .08), (s*(W/2-.12), L/2-.08, -.06), WAL(1), .01, col=c)
     for y in (.1, L*.5, L-.2):
         for s in (-1, 1): cyl(.055, 1.9, (s*(W/2+.02), y, -1.5), WAL(2), .02, col=c); cyl(.062, .03, (s*(W/2+.02), y, .4), CREAM(), .01, col=c)
-def lantern_paper(c, glow=5):
+def lantern_paper(c, glow=5, logo=None):
     m = bpy.data.materials.new('paperglow'); m.use_nodes = True; nt = N(m); b = nt.n['Principled BSDF']; tc = nt.add('ShaderNodeTexCoord'); s = nt.add('ShaderNodeSeparateXYZ'); cr = nt.add('ShaderNodeValToRGB'); e = cr.color_ramp.elements; e[0].color = rgba('#ffb45e'); e[1].color = rgba('#d8733c'); e[0].position = .1; e[1].position = .95
-    nt.link(tc.outputs['Generated'], s.inputs[0]); nt.link(s.outputs[2], cr.inputs[0]); nt.link(cr.outputs[0], b.inputs['Base Color']); nt.link(cr.outputs[0], b.inputs['Emission Color']); b.inputs['Emission Strength'].default_value = glow
-    lathe([(.105, 0), (.125, .06), (.15, .2), (.155, .3), (.13, .37), (.07, .405), (0, .412)], (0, 0, 0), m, 20, col=c); cyl(.108, .012, (0, 0, -.006), WAL(0), .004, col=c)
+    nt.link(tc.outputs['Generated'], s.inputs[0]); nt.link(s.outputs[2], cr.inputs[0]); col = cr.outputs[0]; b.inputs['Emission Strength'].default_value = glow
+    if logo:  # painted on the side that faces you: ink lets less of the light through
+        W, H = .214, .206; o = nt.add('ShaderNodeSeparateXYZ'); nt.link(tc.outputs['Object'], o.inputs[0]); uv = nt.add('ShaderNodeCombineXYZ')
+        def ma(op, x, y=0, z=0):
+            q = nt.add('ShaderNodeMath'); q.operation = op
+            for i, v in enumerate((x, y, z)): (nt.link(v, q.inputs[i]) if hasattr(v, 'node') else setattr(q.inputs[i], 'default_value', v))
+            return q.outputs[0]
+        # round the paper: equal steps along the curve, so the sign is not squeezed at the sides
+        ang = ma('ARCTAN2', o.outputs[0], ma('MULTIPLY', o.outputs[1], -1)); nt.link(ma('MULTIPLY_ADD', ang, .150/W, .5), uv.inputs[0]); nt.link(ma('MULTIPLY_ADD', o.outputs[2], 1/W, .5-H/W), uv.inputs[1])
+        im = nt.add('ShaderNodeTexImage'); im.image = bpy.data.images.load(f'{HERE}/out/logo-{logo}.png'); im.image.colorspace_settings.name = 'Non-Color'; im.extension = 'CLIP'; nt.link(uv.outputs[0], im.inputs[0])
+        mx = nt.add('ShaderNodeMix'); mx.data_type = 'RGBA'; A = [i for i in mx.inputs if i.type == 'RGBA']; nt.link(im.outputs[0], mx.inputs[0]); nt.link(col, A[0]); A[1].default_value = rgba('#4a1f12'); col = [q for q in mx.outputs if q.type == 'RGBA'][0]
+        nt.link(ma('MULTIPLY_ADD', im.outputs[0], -glow*.86, glow), b.inputs['Emission Strength'])
+    nt.link(col, b.inputs['Base Color']); nt.link(col, b.inputs['Emission Color'])
+    lathe([(.105, 0), (.125, .06), (.15, .2), (.155, .3), (.13, .37), (.07, .405), (0, .412)] if not logo else smooth_lantern(), (0, 0, 0), m, 20 if not logo else 72, col=c); cyl(.108, .012, (0, 0, -.006), WAL(0), .004, col=c)
+def smooth_lantern():
+    """The same outline with softer turns, for the big ones close by."""
+    z = np.linspace(0, .412, 40); r = np.interp(z, [0, .06, .2, .3, .37, .405, .412], [.105, .125, .15, .155, .13, .07, .0]); k = np.ones(5)/5; q = np.convolve(np.pad(r, 2, 'edge'), k, 'valid'); q[0], q[-1] = .105, 0; q[-2] = min(q[-2], .055); return [(float(a), float(b)) for a, b in zip(q, z)]
 def bench(c, W=1.35):
     for k in range(4): box((W, .085, .028), (0, -.16+k*.1, .43), OAK(0), .01, col=c)
     for k in range(3): box((W, .025, .085), (0, .2+k*.02, .56+k*.115), OAK(0), .01, (-.16, 0, 0), col=c)
