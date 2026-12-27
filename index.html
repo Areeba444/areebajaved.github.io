@@ -104,7 +104,6 @@
     <button type="button" class="thing" data-open="gb-screens"><span>Screens</span></button>
     <button type="button" class="thing" data-open="gb-results"><span>Results</span></button>
     <button type="button" class="thing" data-open="gb-how"><span>How it works</span></button>
-    <button type="button" class="thing" data-open="gb-fixed"><span>What I fixed</span></button>
   </section>
 
   <section id="trajectorycoach" class="place s3" data-scene="s3" data-name="TrajectoryCoach">
@@ -310,9 +309,10 @@
     <div class="art">
         <div class="shot"><img src="img/gigbid-proposal.webp" width="1284" height="786" loading="lazy" alt="A drafted proposal in GigBid, with each claim highlighted and linked to the past project it comes from"></div>
         <div class="shot" hidden><img src="img/gigbid-jobs.webp" width="1800" height="1103" loading="lazy" alt="GigBid's list of job posts, with one open beside a Draft a proposal button"></div>
-        <div class="shot" hidden><img src="img/gigbid-results.webp" width="1800" height="1103" loading="lazy" alt="GigBid's test results page, showing false claims caught and true claims wrongly flagged"></div>
+        <div class="shot" hidden><img src="img/gigbid-safety.webp" width="1800" height="1103" loading="lazy" alt="GigBid's test results for unsafe job posts: 19 of 20 disguised attacks blocked, 7 of 8 scams blocked, 1 of 16 clean posts wrongly blocked"></div>
+        <div class="shot" hidden><img src="img/gigbid-claims.webp" width="1800" height="1103" loading="lazy" alt="GigBid's test results for the claim checker, 24 of 24 false claims caught, and for finding past projects, Recall@5 up from 0.67 to 0.77"></div>
     </div>
-    <div class="tabs" role="group" aria-label="Screens"><button type="button" aria-pressed="true">Proposal</button><button type="button" aria-pressed="false">Jobs</button><button type="button" aria-pressed="false">Test results</button><button type="button" class="zoom" aria-label="Enlarge this screen"><svg><use href="#i-zoom"/></svg></button></div>
+    <div class="tabs" role="group" aria-label="Screens"><button type="button" aria-pressed="true">Proposal</button><button type="button" aria-pressed="false">Jobs</button><button type="button" aria-pressed="false">Safety tests</button><button type="button" aria-pressed="false">Claim tests</button><button type="button" class="zoom" aria-label="Enlarge this screen"><svg><use href="#i-zoom"/></svg></button></div>
   </figure>
 </dialog>
 <dialog id="gb-how" class="opened" aria-labelledby="gb-how-t">
@@ -326,22 +326,6 @@
         <li>Two MCP servers. One reads the portfolio, the other submits only with a signed human approval.</li>
     </ul>
     <p class="tags">LangGraph, MCP, FastAPI, Groq, Hybrid RAG, Docker, Render</p>
-  </div>
-</dialog>
-<dialog id="gb-fixed" class="opened" aria-labelledby="gb-fixed-t">
-  <div class="leaflet wide"><button type="button" class="shut" aria-label="Close the sheet"><svg><use href="#i-x"/></svg></button>
-    <h3 id="gb-fixed-t">What was wrong and how I fixed it</h3>
-    <p>GigBid began as coursework, and its results were made up or never measured. I withdrew them, rebuilt the agent and measured again.</p>
-    <table class="fixes">
-      <thead><tr><th scope="col">Before</th><th scope="col">Now</th></tr></thead>
-      <tbody>
-        <tr><td>It never called a model. Proposals came from one template.</td><td>Each draft makes six checked model calls.</td></tr>
-        <tr><td>Pressing Reject still sent the proposal.</td><td>Approval covers one exact text and price, checked in code.</td></tr>
-        <tr><td>The attack test used attacks written to match its own rules.</td><td>On new attacks those rules alone blocked 0 of 20. With a model check added, 19 of 20.</td></tr>
-        <tr><td>The 200 test jobs were 40 different texts.</td><td>102 real job posts, split into development and test.</td></tr>
-      </tbody>
-    </table>
-    <a class="go" href="https://github.com/Areeba444/gigbid/blob/main/docs/WHAT_WAS_WRONG.md" target="_blank" rel="noopener">Read the full write-up<svg><use href="#i-out"/></svg></a>
   </div>
 </dialog>
 <dialog id="tc-about" class="opened" aria-labelledby="tc-about-t">

@@ -10,7 +10,7 @@ One scroll moves one place forward. Nothing scrolls over a scene: a paper sign s
 | --- | --- | --- |
 | Main page | Old tree in a daisy meadow. Her name is on a paper banner that unrolls, scrolling turns the day into a golden evening, and the signpost is the menu | |
 | About | Bookshop at dusk | Chalkboard, book, four volumes, letterbox |
-| GigBid | Desk and letter cabinet | Letter, results in the cabinet, screens, how it works, what was wrong and how it was fixed |
+| GigBid | Desk and letter cabinet | Letter, results in the cabinet, screens, how it works |
 | TrajectoryCoach | Desk under a tree, with an owl | Books, computer screen, hourglass, owl |
 | Travel Itinerary Agent | Suitcases, balloons and a signpost | Suitcase, balloons, map, paper plane with the screens |
 | Digital Mohalla | Mohalla lane | Truck, window with the screens, charpai |

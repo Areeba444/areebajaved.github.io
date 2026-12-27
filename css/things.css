@@ -16,7 +16,6 @@
 .leaflet h3 { margin-bottom: .55em; } .leaflet .tags { margin-top: 1.1em; padding-top: .8em; border-top: 2px dotted #a57d4b; }
 .leaflet > .solo { position: absolute; right: 5%; top: -34px; width: 148px; } .leaflet > .solo + h3 { padding-right: 120px; }
 .leaflet.wide { width: min(calc(var(--room) - 60px), 900px); } .leaflet p + .plate { margin: 1.1em 0 .6em; }
-.fixes { width: 100%; margin: 1em 0 .5em; border-collapse: collapse; text-align: left; } .fixes th { width: 50%; padding-bottom: .3em; font: 400 1.12em/1.2 var(--sign); color: var(--rust); } .fixes td { padding: .5em 0 .55em; border-top: 2px dotted #a57d4b; vertical-align: top; line-height: 1.35; } .fixes :is(th, td):first-child { padding-right: 1.4em; }
 .plate { display: block; width: 100%; height: auto; font-family: var(--book); }
 .plate text { fill: var(--inkbrown); font-size: 27px; } .plate .k { font: 400 28px var(--sign); }
 .plate .ax { stroke: #a57d4b; stroke-width: 2.5; } .plate .ev { stroke: #6d8a76; stroke-width: 7; stroke-linecap: round; fill: none; } .plate .gap { stroke: var(--rust); stroke-width: 3; fill: none; } .plate .q { fill: var(--rust); }
