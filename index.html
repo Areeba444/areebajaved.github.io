@@ -104,6 +104,7 @@
     <button type="button" class="thing" data-open="gb-screens"><span>Screens</span></button>
     <button type="button" class="thing" data-open="gb-results"><span>Results</span></button>
     <button type="button" class="thing" data-open="gb-how"><span>How it works</span></button>
+    <button type="button" class="thing" data-open="gb-fixed"><span>What I fixed</span></button>
   </section>
 
   <section id="trajectorycoach" class="place s3" data-scene="s3" data-name="TrajectoryCoach">
@@ -239,7 +240,7 @@
       <p>I'm a CS student at FAST NUCES, Islamabad (graduating May 2027), specializing in Agentic AI and LLM Engineering. I build multi-agent systems with LangGraph, hybrid RAG pipelines, MCP tool servers and prompt-injection defenses, and I benchmark everything I ship.</p>
     </div>
     <div class="page right">
-      <p>Whether it's a 9-node autonomous freelancer copilot, a metacognitive tutoring agent grounded in AIED research, or a sandboxed booking agent that defends against prompt injection, I care about measuring what agents actually do, not just getting them to run.</p>
+      <p>Whether it's a freelancer copilot that sends nothing without human approval, a metacognitive tutoring agent grounded in AIED research, or a sandboxed booking agent that defends against prompt injection, I care about measuring what agents actually do, not just getting them to run.</p>
       <p>Beyond AI, I've shipped full-stack apps and automation workflows, and I love good communication as much as good code.</p>
     </div>
     <div class="cover" aria-hidden="true"></div>
@@ -283,8 +284,8 @@
     <div class="note">
       <span class="stamp" aria-hidden="true"></span>
       <h3 id="gb-about-t">What it does</h3>
-      <p>A 9-node LangGraph agent that evaluates freelance jobs, writes evidence-grounded proposals with hybrid RAG and claim-level grounding verification, and waits for human approval before sending.</p>
-      <p>Benchmarked against single-agent and supervisor baselines.</p>
+      <p>A LangGraph agent that reads freelance job posts, turns down the bad ones and drafts proposals from proven past work. A person approves every proposal before it is sent.</p>
+      <p>The freelancers and the marketplace are simulated.</p>
       <p class="brief-only">Individual project, Agentic AI course, Fall 2026. Live on Render.</p>
     </div>
     <div class="pocket" aria-hidden="true"></div>
@@ -294,9 +295,12 @@
   <div class="cubby"><button type="button" class="shut" aria-label="Close the results"><svg><use href="#i-x"/></svg></button>
     <h3 id="gb-results-t" class="unseen">GigBid results</h3>
     <dl>
-      <div><dt>6.8 → 3.9 s</dt><dd>p95 latency against a single ReAct agent, on 50 jobs</dd></div>
-      <div><dt>41 → 65%</dt><dd>reply rate in a simulated client A/B test (n&nbsp;=&nbsp;200, p&nbsp;&lt;&nbsp;0.001)</dd></div>
-      <div><dt>0.42 → 0.04</dt><dd>unsupported claims per proposal, over 50 proposals (LLM-judged, κ&nbsp;=&nbsp;0.79)</dd></div>
+      <div><dt>19 of 20</dt><dd>injection attacks blocked</dd><dd class="care">Small set, written with AI help.</dd></div>
+      <div><dt>7 of 8</dt><dd>scams blocked</dd><dd class="care">Very small set.</dd></div>
+      <div><dt>1 of 16</dt><dd>clean posts wrongly blocked</dd><dd class="care">The posts were deliberately suspicious-looking.</dd></div>
+      <div><dt>24 of 24</dt><dd>false claims caught</dd><dd class="care">The errors were planted, so may be easier to spot.</dd></div>
+      <div><dt>0.67 → 0.77</dt><dd>Recall@5 when finding past projects</dd><dd class="care">Compared with Gemini's picks, not a person's.</dd></div>
+      <div><dt>Under 1 cent</dt><dd>model cost per draft</dd><dd class="care">From a few runs, at estimated list prices.</dd></div>
     </dl>
   </div>
 </dialog>
@@ -304,10 +308,11 @@
   <figure class="shots frame"><button type="button" class="shut" aria-label="Close the screens"><svg><use href="#i-x"/></svg></button>
     <h3 id="gb-screens-t" class="unseen">GigBid screens</h3>
     <div class="art">
-        <div class="shot"><img src="img/gigbid-proposal.webp" width="1800" height="1103" loading="lazy" alt="GigBid's Proposal Studio, showing a drafted proposal beside the approval buttons"></div>
-        <div class="shot" hidden><img src="img/gigbid-messages.webp" width="1800" height="1103" loading="lazy" alt="GigBid's client messages, each with a suggested reply waiting for approval"></div>
+        <div class="shot"><img src="img/gigbid-proposal.webp" width="1284" height="786" loading="lazy" alt="A drafted proposal in GigBid, with each claim highlighted and linked to the past project it comes from"></div>
+        <div class="shot" hidden><img src="img/gigbid-jobs.webp" width="1800" height="1103" loading="lazy" alt="GigBid's list of job posts, with one open beside a Draft a proposal button"></div>
+        <div class="shot" hidden><img src="img/gigbid-results.webp" width="1800" height="1103" loading="lazy" alt="GigBid's test results page, showing false claims caught and true claims wrongly flagged"></div>
     </div>
-    <div class="tabs" role="group" aria-label="Screens"><button type="button" aria-pressed="true">Proposals</button><button type="button" aria-pressed="false">Client messages</button><button type="button" class="zoom" aria-label="Enlarge this screen"><svg><use href="#i-zoom"/></svg></button></div>
+    <div class="tabs" role="group" aria-label="Screens"><button type="button" aria-pressed="true">Proposal</button><button type="button" aria-pressed="false">Jobs</button><button type="button" aria-pressed="false">Test results</button><button type="button" class="zoom" aria-label="Enlarge this screen"><svg><use href="#i-zoom"/></svg></button></div>
   </figure>
 </dialog>
 <dialog id="gb-how" class="opened" aria-labelledby="gb-how-t">
@@ -315,11 +320,28 @@
     <img class="solo" src="img/art/solo-stamp.webp" width="640" height="640" alt="" loading="lazy">
     <h3 id="gb-how-t">How it works</h3>
     <ul class="notes">
-        <li>Risk and fit analysis run in parallel and meet at a barrier.</li>
-        <li>Hybrid retrieval combines BM25, dense search and cross-encoder reranking.</li>
-        <li>3 MCP servers with injection quarantine, idempotency keys and a human approval gate. All 9 attacks were caught in a 10-case test.</li>
+        <li>A scam and injection check runs in parallel with the job analysis and the match to past projects.</li>
+        <li>Past projects are found with BM25 and embeddings together. A reranker added only about 0.01, so I left it out.</li>
+        <li>One model writes the draft and a second model checks every claim against its source.</li>
+        <li>Two MCP servers. One reads the portfolio, the other submits only with a signed human approval.</li>
     </ul>
-    <p class="tags">LangGraph, MCP, FastAPI, Groq, Hybrid RAG, Grounding, Render</p>
+    <p class="tags">LangGraph, MCP, FastAPI, Groq, Hybrid RAG, Docker, Render</p>
+  </div>
+</dialog>
+<dialog id="gb-fixed" class="opened" aria-labelledby="gb-fixed-t">
+  <div class="leaflet wide"><button type="button" class="shut" aria-label="Close the sheet"><svg><use href="#i-x"/></svg></button>
+    <h3 id="gb-fixed-t">What was wrong and how I fixed it</h3>
+    <p>GigBid began as coursework, and its results were made up or never measured. I withdrew them, rebuilt the agent and measured again.</p>
+    <table class="fixes">
+      <thead><tr><th scope="col">Before</th><th scope="col">Now</th></tr></thead>
+      <tbody>
+        <tr><td>It never called a model. Proposals came from one template.</td><td>Each draft makes six checked model calls.</td></tr>
+        <tr><td>Pressing Reject still sent the proposal.</td><td>Approval covers one exact text and price, checked in code.</td></tr>
+        <tr><td>The attack test used attacks written to match its own rules.</td><td>On new attacks those rules alone blocked 0 of 20. With a model check added, 19 of 20.</td></tr>
+        <tr><td>The 200 test jobs were 40 different texts.</td><td>102 real job posts, split into development and test.</td></tr>
+      </tbody>
+    </table>
+    <a class="go" href="https://github.com/Areeba444/gigbid/blob/main/docs/WHAT_WAS_WRONG.md" target="_blank" rel="noopener">Read the full write-up<svg><use href="#i-out"/></svg></a>
   </div>
 </dialog>
 <dialog id="tc-about" class="opened" aria-labelledby="tc-about-t">

@@ -58,6 +58,17 @@ def cubby():
         prism([(-.93, 0), (.93, 0), (.80, .06), (.30, .085), (0, .15), (-.30, .085), (-.80, .06)][::-1], .06, o, c, 0).rotation_euler = (-math.pi/2, 0, 0); q = [x for x in c.objects if x.name.startswith('prism')][0]; q.location = (0, .372, .02)
         for k in range(3): box((.24, .042, .006), (-.62+k*.62, -.345, .153), BRASS(), .003, col=c); box((.215, .03, .003), (-.62+k*.62, -.345, .157), CREAM(), .001, col=c)
     flat(b, 'cubby', 1900, 960, 2.0, cz=.04, amb=.42)
+def cubby6():
+    def b(c):
+        o = OAK(0); B = .4425
+        box((1.84, .90, .02), (0, 0, -.12), mat('cubback', '#5b4230', .9), 0, col=c)
+        for s in (-1, 1): box((1.92, .055, .30), (0, s*(B+.0275), 0), o, .012, col=c)
+        box((1.84, .05, .27), (0, 0, 0), o, .010, col=c)
+        for k in range(4): box((.05, .90, .28), (-.93+k*.62, 0, 0), o, .010, col=c)
+        prism([(-.93, 0), (.93, 0), (.80, .06), (.30, .085), (0, .15), (-.30, .085), (-.80, .06)][::-1], .06, o, c, 0).rotation_euler = (-math.pi/2, 0, 0); q = [x for x in c.objects if x.name.startswith('prism')][0]; q.location = (0, B+.0545, .02)
+        for y, z in ((-B-.0275, .153), (0, .138)):
+            for k in range(3): box((.24, .042, .006), (-.62+k*.62, y, z), BRASS(), .003, col=c); box((.215, .03, .003), (-.62+k*.62, y, z+.004), CREAM(), .001, col=c)
+    flat(b, 'cubby6', 1900, 1200, 2.0, cz=.075, amb=.42)
 def window():
     def b(c):
         fr = PAINT('#eee0c4', .6); W, Hh = 1.30, .92; rails(c, W, Hh, .075, .09, fr, .02, .016); rails(c, W+.002, Hh+.002, .018, .12, PAINT('#c98f6f', .7), .0, .006); box((1.66, .085, .16), (0, -.565, .05), fr, .018, col=c); prism([(-.80, .0), (.80, .0), (.72, .075), (-.72, .075)][::-1], .07, fr, c).rotation_euler = (-math.pi/2, 0, 0); [setattr(x, 'location', (0, .535, .03)) for x in c.objects if x.name.startswith('prism')]
@@ -117,10 +128,10 @@ def ribbon():
 def solo(name, build, z, scale, rz=0):
     """One object on its own, seen a little from above."""
     reset(); c = bpy.data.collections.new('solo'); build(c); put(c, (0, 0, 0), rz); sun('#ffe6c6', 2.9, 44, -44, 8); area((2.4, -2.5, 1.5), (0, 0, z), 26, 2, '#dfe9ee'); cm = bpy.data.cameras.new('cam'); cm.type = 'ORTHO'; cm.ortho_scale = scale; o = link(bpy.data.objects.new('cam', cm)); o.location = (0, -6, z+1.7); o.rotation_euler = (Vector(o.location)-Vector((0, 0, z))).to_track_quat('Z', 'Y').to_euler(); bpy.context.scene.camera = o
-    wd = bpy.data.worlds.new('w'); bpy.context.scene.world = wd; wd.use_nodes = True; wd.node_tree.nodes['Background'].inputs[0].default_value = rgba('#fff4e2'); wd.node_tree.nodes['Background'].inputs[1].default_value = .6; render(f'{HERE}/out/solo-{name}.png', 640, 640, 32, True, .2)
+    wd = bpy.data.worlds.new('w'); bpy.context.scene.world = wd; wd.use_nodes = True; wd.node_tree.nodes['Background'].inputs[0].default_value = rgba('#fff4e2'); wd.node_tree.nodes['Background'].inputs[1].default_value = .6; render(f'/home/user/film/out/solo-{name}.png', 640, 640, 32, True, .2)
 SOLO = {'quiz': (quiz, .14, .40, .1), 'campus': (satchel, .11, .40, .25), 'genie': (genie, .10, .42, .25), 'fft': (abacus, .12, .36, .2), 'lpg': (gascyl, .13, .36, 0), 'hen': (hen, .15, .42, -.2), 'event': (clock, .13, .34, .15), 'air': (toyplane, .11, .44, .95), 'git': (branches, .12, .34, .2),
     'owl': (owl, .17, .50, .3), 'glass': (hourglass, .17, .44, 0), 'drill': (drill, .11, .36, .35), 'tin': (tin, .05, .28, .2), 'kite': (lambda c: kite(c), -.05, 1.5, 0), 'cart': (cart, 1.0, 2.6, -.2), 'tea': (tea, .09, .40, .3), 'stamp': (stamp, .08, .30, 0), 'horn': (megaphone, .13, .52, .5)}
-JOBS = {'monitor': monitor, 'case': case, 'balloon-blue': lambda: bigballoon('blue', '#5f8f98', '#efe0c2'), 'balloon-rose': lambda: bigballoon('rose', '#c98f86', '#efe0c2'), 'balloon-gold': lambda: bigballoon('gold', '#d3a867', '#efe0c2'), 'cubby': cubby, 'window': window, 'shutter': shutter, 'charpai': charpai_top, 'truck': truck, 'tray': tray, 'clap-board': lambda: clapboard('board'), 'clap-arm': lambda: clapboard('arm'), 'map': mapp, 'frame': frame, 'ribbon': ribbon}
+JOBS = {'monitor': monitor, 'case': case, 'balloon-blue': lambda: bigballoon('blue', '#5f8f98', '#efe0c2'), 'balloon-rose': lambda: bigballoon('rose', '#c98f86', '#efe0c2'), 'balloon-gold': lambda: bigballoon('gold', '#d3a867', '#efe0c2'), 'cubby': cubby, 'cubby6': cubby6, 'window': window, 'shutter': shutter, 'charpai': charpai_top, 'truck': truck, 'tray': tray, 'clap-board': lambda: clapboard('board'), 'clap-arm': lambda: clapboard('arm'), 'map': mapp, 'frame': frame, 'ribbon': ribbon}
 if __name__ == '__main__':
     for n in sys.argv[1:] or [*JOBS, *('solo-'+k for k in SOLO)]:
         try: (solo(n[5:], *SOLO[n[5:]]) if n.startswith('solo-') else JOBS[n]())

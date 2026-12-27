@@ -46,7 +46,7 @@ def art():
 def things():
     """The objects of the project pages, straight from the pictures."""
     S = lambda n, w, q=84: Image.open(f'out/{n}.png').resize((w, round(Image.open(f'out/{n}.png').height*w/Image.open(f'out/{n}.png').width)), Image.LANCZOS).save(f'web/{n}.webp', quality=q, method=6)
-    for n, w in {'monitor': 1500, 'case': 1500, 'cubby': 1500, 'window': 1500, 'charpai': 1500, 'truck': 1500, 'tray': 1500, 'map': 1500, 'frame': 1500, 'clap-board': 1400, 'clap-arm': 1400, 'shutter': 540, 'ribbon': 360, 'balloon-blue': 640, 'balloon-rose': 640, 'balloon-gold': 640}.items(): os.path.exists(f'out/{n}.png') and S(n, w, 82)
+    for n, w in {'monitor': 1500, 'case': 1500, 'cubby6': 1500, 'window': 1500, 'charpai': 1500, 'truck': 1500, 'tray': 1500, 'map': 1500, 'frame': 1500, 'clap-board': 1400, 'clap-arm': 1400, 'shutter': 540, 'ribbon': 360, 'balloon-blue': 640, 'balloon-rose': 640, 'balloon-gold': 640}.items(): os.path.exists(f'out/{n}.png') and S(n, w, 82)
     import glob; [S(os.path.basename(f)[:-4], 440, 84) for f in glob.glob('out/solo-*.png')]
 if __name__ == '__main__':
     for n in sys.argv[1:]:
